@@ -1,18 +1,93 @@
-//! exact rationals on i128, reduced, denominator positive
+//! Exact rationals on `i128`, reduced, denominator positive.
+use std::fmt::{Display, Formatter, Result as FmtResult};
 use std::ops::{Div, Mul};
 
-/// n/d in lowest terms
+/// `n/d` in lowest terms.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Ratio {
-    pub n: i128,
+    /// The denominator.
     pub d: i128,
+    /// The numerator.
+    pub n: i128,
 }
 
+impl Display for Ratio {
+    fn fmt(&self, f: &mut Formatter<'_>) -> FmtResult {
+        match self.d {
+            1 => write!(f, "{}", self.n),
+            _ => write!(f, "{}/{}", self.n, self.d),
+        }
+    }
+}
+
+impl Div for Ratio {
+    type Output = Self;
+
+    fn div(self, rhs: Self) -> Self {
+        Self::new(self.n * rhs.d, self.d * rhs.n)
+    }
+}
+
+impl Mul for Ratio {
+    type Output = Self;
+
+    fn mul(self, rhs: Self) -> Self {
+        Self::new(self.n * rhs.n, self.d * rhs.d)
+    }
+}
+
+impl Ratio {
+    /// `2^3·5^-2·7`, or `0`.
+    pub fn factored(self) -> String {
+        if self.n == 0 {
+            return "0".into();
+        }
+        let mut parts: Vec<(i128, i32)> = primes(self.n.abs())
+            .into_iter()
+            .map(|(p, e)| (p, e as i32))
+            .chain(primes(self.d).into_iter().map(|(p, e)| (p, -(e as i32))))
+            .collect();
+        parts.sort_unstable();
+        let sign = if self.n < 0 { "-" } else { "" };
+        let body = parts
+            .iter()
+            .map(|&(p, e)| {
+                if e == 1 {
+                    p.to_string()
+                } else {
+                    format!("{p}^{e}")
+                }
+            })
+            .collect::<Vec<_>>()
+            .join("·");
+        format!("{sign}{}", if body.is_empty() { "1".into() } else { body })
+    }
+
+    /// The integer `n` when `d = 1`.
+    pub fn integer(self) -> Option<i128> {
+        (self.d == 1).then_some(self.n)
+    }
+
+    /// `n/d` reduced by the gcd, the sign carried by `n`.
+    pub fn new(n: i128, d: i128) -> Self {
+        let g = gcd(n, d) * d.signum();
+        Self { d: d / g, n: n / g }
+    }
+
+    /// The integer square root when `self` is a perfect square.
+    pub fn root(self) -> Option<i128> {
+        let n = self.integer()?;
+        let r = (n.max(0) as f64).sqrt().round() as i128;
+        (r * r == n).then_some(r)
+    }
+}
+
+/// Greatest common divisor, non-negative.
 fn gcd(a: i128, b: i128) -> i128 {
     if b == 0 { a.abs() } else { gcd(b, a % b) }
 }
 
-/// prime factorisation by trial division, smallest first
+/// Prime factorisation by trial division, smallest first.
 pub fn primes(mut n: i128) -> Vec<(i128, u32)> {
     let mut out = vec![];
     let mut p = 2;
@@ -31,76 +106,6 @@ pub fn primes(mut n: i128) -> Vec<(i128, u32)> {
         out.push((n, 1));
     }
     out
-}
-
-impl Ratio {
-    pub fn new(n: i128, d: i128) -> Self {
-        let g = gcd(n, d) * d.signum();
-        Ratio { n: n / g, d: d / g }
-    }
-
-    /// the integer n when d = 1
-    pub fn integer(self) -> Option<i128> {
-        (self.d == 1).then_some(self.n)
-    }
-
-    /// the integer square root when self is a perfect square
-    pub fn root(self) -> Option<i128> {
-        let n = self.integer()?;
-        let r = (n.max(0) as f64).sqrt().round() as i128;
-        (r * r == n).then_some(r)
-    }
-
-    /// 2^3·5^-2·7, or 0
-    pub fn factored(self) -> String {
-        if self.n == 0 {
-            return "0".into();
-        }
-        let mut parts: Vec<(i128, i32)> = primes(self.n.abs())
-            .into_iter()
-            .map(|(p, e)| (p, e as i32))
-            .chain(primes(self.d).into_iter().map(|(p, e)| (p, -(e as i32))))
-            .collect();
-        parts.sort();
-        let sign = if self.n < 0 { "-" } else { "" };
-        let body = parts
-            .iter()
-            .map(|&(p, e)| {
-                if e == 1 {
-                    p.to_string()
-                } else {
-                    format!("{p}^{e}")
-                }
-            })
-            .collect::<Vec<_>>()
-            .join("·");
-        format!("{sign}{}", if body.is_empty() { "1".into() } else { body })
-    }
-}
-
-impl Mul for Ratio {
-    type Output = Ratio;
-
-    fn mul(self, o: Ratio) -> Ratio {
-        Ratio::new(self.n * o.n, self.d * o.d)
-    }
-}
-
-impl Div for Ratio {
-    type Output = Ratio;
-
-    fn div(self, o: Ratio) -> Ratio {
-        Ratio::new(self.n * o.d, self.d * o.n)
-    }
-}
-
-impl std::fmt::Display for Ratio {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        match self.d {
-            1 => write!(f, "{}", self.n),
-            _ => write!(f, "{}/{}", self.n, self.d),
-        }
-    }
 }
 
 #[cfg(test)]

@@ -1,29 +1,205 @@
-//! exact L-polynomials of E: y² + xy = x³ − t⁶ over F5(t) and its quadratic twists, their BSD
-//! invariants (`bsd`) and the Yun–Zhang prediction for the Heegner–Drinfeld self-intersection (`yz`)
-use rayon::prelude::*;
-use std::collections::HashMap;
-use std::sync::{Arc, Mutex, OnceLock};
-
-pub mod bsd;
-pub mod ratio;
+//! Exact L-polynomials of `E: y² + xy = x³ − t⁶` over `F5(t)` and its quadratic twists.
+//!
+//! Their BSD invariants live in `bsd`, and the Yun–Zhang prediction for the Heegner–Drinfeld
+//! self-intersection in `yz`.
+mod bsd;
+mod ratio;
 pub mod sweep;
-pub mod yz;
+mod yz;
 
-/// coefficients low first, trailing zeros trimmed
-pub type Poly = Vec<u8>;
+use rayon::prelude::{IntoParallelRefIterator as _, ParallelIterator as _};
+use std::collections::HashMap;
+use std::iter::repeat_with;
+use std::sync::{Arc, Mutex, OnceLock, PoisonError};
 
+static ADD: OnceLock<Vec<u16>> = OnceLock::new();
+static CACHE: OnceLock<Mutex<HashMap<u32, Arc<Ek>>>> = OnceLock::new();
 const INV: [u8; 5] = [0, 1, 3, 2, 4];
+
+/// Coefficients low first, trailing zeros trimmed.
+pub(crate) type Poly = Vec<u8>;
+
+/// The curve over `F_Q`: its traces `a_t` at every finite `t` and the tables that evaluate twists.
+#[derive(Debug)]
+pub(crate) struct Ek {
+    /// `a` at ∞: `Y² = X³ + 4`.
+    pub ainf: i32,
+    /// `a_t` of E at every finite `t ∈ F_Q`.
+    pub at: Vec<i32>,
+    /// The field `F_Q`.
+    pub f: Field,
+    /// `mt[((d−1)·4 + i−1)·Q + t] = d·t^i`.
+    pub mt: Vec<u32>,
+}
+
+/// `F_{5^k}` with elements as base-5 numbers, multiplied through discrete logs.
+#[derive(Debug)]
+pub(crate) struct Field {
+    /// The quadratic character: 0 at 0, ±1 by the parity of the log.
+    pub chi: Vec<i8>,
+    /// Powers of the primitive element, the period written twice.
+    pub exp: Vec<u32>,
+    /// Discrete logs of the nonzero elements.
+    pub log: Vec<u32>,
+    /// The field order `5^k`.
+    pub q: usize,
+}
+
+impl Ek {
+    /// Whether the fibre at `t ∈ F_Q` is singular: Δ = t⁶(1 − 2t⁶) vanishes, `t = 0` or `t⁶ = 3`.
+    pub fn bad(&self, t: usize) -> bool {
+        t == 0 || self.f.pow(t as u32, 6) == 3
+    }
+
+    /// `c_k` for `E^D`: Σ over `P¹(F_Q)` of `χ(D(t))·a_t`, ∞ weighed by `χ(lead D)` when
+    /// `deg D` is even, else 0.
+    pub fn ck(&self, d: &[u8]) -> i64 {
+        let finite: i64 = (0..self.f.q)
+            .map(|t| i64::from(self.f.chi[self.eval(d, t) as usize]) * i64::from(self.at[t]))
+            .sum();
+        if d.len() % 2 == 1 {
+            finite + i64::from(self.f.chi[d[d.len() - 1] as usize]) * i64::from(self.ainf)
+        } else {
+            finite
+        }
+    }
+
+    /// `D(t)` for `t ∈ F_Q`.
+    pub fn eval(&self, d: &[u8], t: usize) -> u32 {
+        d.iter()
+            .enumerate()
+            .skip(1)
+            .filter(|&(_, &di)| di != 0)
+            .fold(u32::from(d[0]), |v, (i, &di)| {
+                add(v, self.mt[((di as usize - 1) * 4 + i - 1) * self.f.q + t])
+            })
+    }
+
+    /// The curve over `F_{5^k}`, its traces counted once per distinct `4t⁶`.
+    #[expect(
+        clippy::single_call_fn,
+        reason = "lazy: `ek` builds it only on a cache miss"
+    )]
+    pub fn new(k: u32) -> Self {
+        let q = 5usize.pow(k);
+        // α^k = tail for the first tail making α primitive; elements are base-5 numbers in
+        // powers of α
+        let f = {
+            let top = 5u32.pow(k - 1);
+            let mut tail = 0;
+            loop {
+                tail += 1;
+                let mut tm = [0u32; 5];
+                for d in 1..5 {
+                    tm[d] = add(tm[d - 1], tail);
+                }
+                let mut exp = Vec::with_capacity(2 * (q - 1));
+                let mut v = 1u32;
+                let mut ok = true;
+                for i in 0..q - 1 {
+                    exp.push(v);
+                    v = add((v % top) * 5, tm[(v / top) as usize]);
+                    if v == 0 || (v == 1 && i + 2 < q) {
+                        ok = false;
+                        break;
+                    }
+                }
+                if ok && v == 1 {
+                    let copy = exp.clone();
+                    exp.extend(copy);
+                    let mut log = vec![0u32; q];
+                    for (i, &e) in exp.iter().take(q - 1).enumerate() {
+                        log[e as usize] = i as u32;
+                    }
+                    let chi = (0..q)
+                        .map(|a| {
+                            if a == 0 {
+                                0
+                            } else {
+                                1 - 2 * (log[a] & 1) as i8
+                            }
+                        })
+                        .collect();
+                    break Field { chi, exp, log, q };
+                }
+            }
+        };
+        let tab = addtab();
+        let (gh, gl): (Vec<usize>, Vec<usize>) = (0..q as u32)
+            .map(|x| {
+                // x³ + 4x² = x²(x + 4)
+                let g = f.mul(f.mul(x, x), add(x, 4));
+                ((g / 625) as usize, (g % 625) as usize)
+            })
+            .unzip();
+        let cs: Vec<u32> = (0..q as u32).map(|t| f.mul(4, f.pow(t, 6))).collect();
+        let mut seen = vec![false; q];
+        for &c in &cs {
+            seen[c as usize] = true;
+        }
+        let list: Vec<usize> = (0..q).filter(|&c| seen[c]).collect();
+        let traces: Vec<(usize, i32)> = list
+            .par_iter()
+            .map(|&c| {
+                let (ch, cl) = (c / 625, c % 625);
+                let lo: Vec<u32> = (0..625).map(|y| u32::from(tab[cl * 625 + y])).collect();
+                let hi: Vec<u32> = (0..625)
+                    .map(|y| u32::from(tab[ch * 625 + y]) * 625)
+                    .collect();
+                let s: i32 = gh
+                    .iter()
+                    .zip(&gl)
+                    .map(|(&h, &l)| i32::from(f.chi[(hi[h] + lo[l]) as usize]))
+                    .sum();
+                (c, -s)
+            })
+            .collect();
+        let mut atab = vec![0i32; q];
+        for (c, a) in traces {
+            atab[c] = a;
+        }
+        let at = cs.iter().map(|&c| atab[c as usize]).collect();
+        let ainf = -(0..q as u32)
+            .map(|x| i32::from(f.chi[add(f.pow(x, 3), 4) as usize]))
+            .sum::<i32>();
+        let mt = (1..=4u32)
+            .flat_map(|d| (1..=4u32).flat_map(move |i| (0..q as u32).map(move |t| (d, i, t))))
+            .map(|(d, i, t)| f.mul(d, f.pow(t, i)))
+            .collect();
+        Self { ainf, at, f, mt }
+    }
+}
+
+impl Field {
+    /// Product of two elements.
+    pub fn mul(&self, a: u32, b: u32) -> u32 {
+        if a == 0 || b == 0 {
+            0
+        } else {
+            self.exp[(self.log[a as usize] + self.log[b as usize]) as usize]
+        }
+    }
+
+    /// `a^e`.
+    pub fn pow(&self, a: u32, e: u32) -> u32 {
+        if a == 0 {
+            0
+        } else {
+            self.exp[((self.log[a as usize] as u64 * u64::from(e)) % (self.q as u64 - 1)) as usize]
+        }
+    }
+}
 
 // ─── F5[t] ──────────────────────────────────────────────────────────────────────────────────────
 
-pub fn trim(mut a: Poly) -> Poly {
-    while a.last() == Some(&0) {
-        a.pop();
-    }
+/// Drops trailing zero coefficients.
+pub(crate) fn trim(mut a: Poly) -> Poly {
+    a.truncate(a.iter().rposition(|&c| c != 0).map_or(0, |i| i + 1));
     a
 }
 
-pub fn pmul(a: &[u8], b: &[u8]) -> Poly {
+/// Product in `F5[t]`.
+pub(crate) fn pmul(a: &[u8], b: &[u8]) -> Poly {
     if a.is_empty() || b.is_empty() {
         return vec![];
     }
@@ -36,7 +212,8 @@ pub fn pmul(a: &[u8], b: &[u8]) -> Poly {
     trim(c)
 }
 
-pub fn pdivrem(a: &[u8], b: &[u8]) -> (Poly, Poly) {
+/// Quotient and remainder of `a` by `b` in `F5[t]`.
+pub(crate) fn pdivrem(a: &[u8], b: &[u8]) -> (Poly, Poly) {
     let mut r = a.to_vec();
     let bl = b.len();
     if r.len() < bl {
@@ -54,28 +231,21 @@ pub fn pdivrem(a: &[u8], b: &[u8]) -> (Poly, Poly) {
     (trim(q), trim(r))
 }
 
-pub fn pgcd(mut a: Poly, mut b: Poly) -> Poly {
-    while !b.is_empty() {
-        let r = pdivrem(&a, &b).1;
-        a = b;
-        b = r;
-    }
-    a
+/// The `d` base-5 digits of `n`, low first.
+pub(crate) fn digits(mut n: usize, d: usize) -> Poly {
+    repeat_with(|| {
+        let r = (n % 5) as u8;
+        n /= 5;
+        r
+    })
+    .take(d)
+    .collect()
 }
 
-pub fn digits(mut n: usize, d: usize) -> Poly {
-    (0..d)
-        .map(|_| {
-            let r = (n % 5) as u8;
-            n /= 5;
-            r
-        })
-        .collect()
-}
-
-/// irreducible factors with multiplicity, trial division by monic polys of degree ≤ `maxdeg`; the
-/// remainder, if any, is irreducible when its degree is below 2·(maxdeg + 1)
-pub fn factor(p: &[u8], maxdeg: usize) -> Vec<Poly> {
+/// Irreducible factors with multiplicity, by trial division by monic polys of degree ≤ `maxdeg`.
+///
+/// The remainder, if any, is irreducible when its degree is below `2·(maxdeg + 1)`.
+pub(crate) fn factor(p: &[u8], maxdeg: usize) -> Vec<Poly> {
     let mut rest = p.to_vec();
     let mut out = vec![];
     for d in 1..=maxdeg {
@@ -99,8 +269,15 @@ pub fn factor(p: &[u8], maxdeg: usize) -> Vec<Poly> {
     out
 }
 
-/// the bad closed places: t, then the irreducible factors of 1 − 2t⁶
-pub fn sigma() -> Vec<Poly> {
+/// The bad closed places: `t`, then the irreducible factors of `1 − 2t⁶`.
+#[cfg_attr(
+    not(test),
+    expect(
+        clippy::single_call_fn,
+        reason = "the sweep is the one call; the unit tests are the second"
+    )
+)]
+pub(crate) fn sigma() -> Vec<Poly> {
     let mut f = factor(&[1, 0, 0, 0, 0, 0, 3], 3);
     f.sort();
     let mut v = vec![vec![0, 1]];
@@ -108,7 +285,8 @@ pub fn sigma() -> Vec<Poly> {
     v
 }
 
-pub fn powmod(r: &[u8], mut e: usize, m: &[u8]) -> Poly {
+/// `r^e` modulo `m`.
+pub(crate) fn powmod(r: &[u8], mut e: usize, m: &[u8]) -> Poly {
     let mut base = pdivrem(r, m).1;
     let mut acc = vec![1u8];
     while e > 0 {
@@ -121,8 +299,8 @@ pub fn powmod(r: &[u8], mut e: usize, m: &[u8]) -> Poly {
     acc
 }
 
-/// 'R' if p | D, else 'S' or 'I' by whether D mod p is a square in F5[t]/p
-pub fn place_class(d: &[u8], p: &[u8]) -> char {
+/// `'R'` if `p | D`, else `'S'` or `'I'` by whether `D mod p` is a square in `F5[t]/p`.
+pub(crate) fn place_class(d: &[u8], p: &[u8]) -> char {
     let r = pdivrem(d, p).1;
     if r.is_empty() {
         return 'R';
@@ -134,26 +312,36 @@ pub fn place_class(d: &[u8], p: &[u8]) -> char {
     }
 }
 
-fn squarefree(p: &[u8]) -> bool {
-    let d: Poly = trim(
-        p.iter()
-            .enumerate()
-            .skip(1)
-            .map(|(i, &c)| (i as u8 * c) % 5)
-            .collect(),
-    );
-    pgcd(p.to_vec(), d).len() == 1
-}
-
-/// squarefree D of degree 1..=4 up to squares of constants (leading coefficient 1 or 2)
-pub fn twists() -> Vec<Poly> {
+/// Squarefree `D` of degree `1..=4` up to squares of constants (leading coefficient 1 or 2).
+#[cfg_attr(
+    not(test),
+    expect(
+        clippy::single_call_fn,
+        reason = "the sweep is the one call; the unit test is the second"
+    )
+)]
+pub(crate) fn twists() -> Vec<Poly> {
     let mut v = vec![];
     for dg in 1..=4usize {
         for lead in [1u8, 2] {
             for low in 0..5usize.pow(dg as u32) {
                 let mut p = digits(low, dg);
                 p.push(lead);
-                if squarefree(&p) {
+                // squarefree: gcd(p, p′) is a constant
+                let mut dp: Poly = trim(
+                    p.iter()
+                        .enumerate()
+                        .skip(1)
+                        .map(|(i, &c)| (i as u8 * c) % 5)
+                        .collect(),
+                );
+                let mut g = p.clone();
+                while !dp.is_empty() {
+                    let r = pdivrem(&g, &dp).1;
+                    g = dp;
+                    dp = r;
+                }
+                if g.len() == 1 {
                     v.push(p);
                 }
             }
@@ -162,9 +350,18 @@ pub fn twists() -> Vec<Poly> {
     v
 }
 
-/// degree of L(E^D): conductor degree − 4, where a place of Σ dividing D goes from exponent 1 to 2,
-/// any other zero of D and an odd ∞ add 2 per degree
-pub fn degree(d: &[u8], sig: &[Poly]) -> usize {
+/// Degree of `L(E^D)`: conductor degree − 4.
+///
+/// A place of Σ dividing `D` goes from exponent 1 to 2; any other zero of `D` and an odd ∞ add
+/// 2 per degree.
+#[cfg_attr(
+    not(test),
+    expect(
+        clippy::single_call_fn,
+        reason = "the sweep is the one call; the unit test is the second"
+    )
+)]
+pub(crate) fn degree(d: &[u8], sig: &[Poly]) -> usize {
     let dg = d.len() - 1;
     let g: usize = sig
         .iter()
@@ -176,9 +373,7 @@ pub fn degree(d: &[u8], sig: &[Poly]) -> usize {
 
 // ─── F_{5^k} ────────────────────────────────────────────────────────────────────────────────────
 
-static ADD: OnceLock<Vec<u16>> = OnceLock::new();
-
-/// digit-wise sums mod 5 of every pair of 4-digit numbers
+/// Digit-wise sums mod 5 of every pair of 4-digit numbers.
 fn addtab() -> &'static [u16] {
     ADD.get_or_init(|| {
         let mut t = vec![0u16; 625 * 625];
@@ -198,189 +393,35 @@ fn addtab() -> &'static [u16] {
     })
 }
 
-/// element addition: digits are independent mod 5, so the low 4 and the rest add separately
-pub fn add(a: u32, b: u32) -> u32 {
+/// Element addition: digits are independent mod 5, so the low 4 and the rest add separately.
+pub(crate) fn add(a: u32, b: u32) -> u32 {
     let t = addtab();
     let h = u32::from(t[((a / 625) * 625 + b / 625) as usize]);
     let l = u32::from(t[((a % 625) * 625 + b % 625) as usize]);
     h * 625 + l
 }
 
-pub struct Field {
-    pub q: usize,
-    exp: Vec<u32>,
-    log: Vec<u32>,
-    pub chi: Vec<i8>,
-}
-
-impl Field {
-    /// α^k = tail for the first tail making α primitive; elements are base-5 numbers in powers of α
-    pub fn new(k: u32) -> Self {
-        let q = 5usize.pow(k);
-        let top = 5u32.pow(k - 1);
-        let mut tail = 0;
-        loop {
-            tail += 1;
-            let mut tm = [0u32; 5];
-            for d in 1..5 {
-                tm[d] = add(tm[d - 1], tail);
-            }
-            let mut exp = Vec::with_capacity(2 * (q - 1));
-            let mut v = 1u32;
-            let mut ok = true;
-            for i in 0..q - 1 {
-                exp.push(v);
-                v = add((v % top) * 5, tm[(v / top) as usize]);
-                if v == 0 || (v == 1 && i + 2 < q) {
-                    ok = false;
-                    break;
-                }
-            }
-            if ok && v == 1 {
-                let copy = exp.clone();
-                exp.extend(copy);
-                let mut log = vec![0u32; q];
-                for (i, &e) in exp.iter().take(q - 1).enumerate() {
-                    log[e as usize] = i as u32;
-                }
-                let chi = (0..q)
-                    .map(|a| {
-                        if a == 0 {
-                            0
-                        } else {
-                            1 - 2 * (log[a] & 1) as i8
-                        }
-                    })
-                    .collect();
-                return Field { q, exp, log, chi };
-            }
-        }
-    }
-
-    pub fn mul(&self, a: u32, b: u32) -> u32 {
-        if a == 0 || b == 0 {
-            0
-        } else {
-            self.exp[(self.log[a as usize] + self.log[b as usize]) as usize]
-        }
-    }
-
-    fn pow(&self, a: u32, e: u32) -> u32 {
-        if a == 0 {
-            0
-        } else {
-            self.exp[((self.log[a as usize] as u64 * u64::from(e)) % (self.q as u64 - 1)) as usize]
-        }
-    }
-}
-
 // ─── fibre traces of E ──────────────────────────────────────────────────────────────────────────
 
-pub struct Ek {
-    pub f: Field,
-    /// a_t of E at every finite t ∈ F_Q
-    pub at: Vec<i32>,
-    /// a at ∞: Y² = X³ + 4
-    pub ainf: i32,
-    /// mt[((d−1)·4 + i−1)·Q + t] = d·t^i
-    mt: Vec<u32>,
+/// The cached curve over `F_{5^k}`.
+pub(crate) fn ek(k: u32) -> Arc<Ek> {
+    let mut m = CACHE
+        .get_or_init(Default::default)
+        .lock()
+        .unwrap_or_else(PoisonError::into_inner);
+    Arc::clone(m.entry(k).or_insert_with(|| Arc::new(Ek::new(k))))
 }
 
-impl Ek {
-    pub fn new(k: u32) -> Self {
-        let f = Field::new(k);
-        let q = f.q;
-        let tab = addtab();
-        let (mut gh, mut gl) = (Vec::with_capacity(q), Vec::with_capacity(q));
-        for x in 0..q as u32 {
-            // x³ + 4x² = x²(x + 4)
-            let g = f.mul(f.mul(x, x), add(x, 4));
-            gh.push((g / 625) as usize);
-            gl.push((g % 625) as usize);
-        }
-        let cs: Vec<u32> = (0..q as u32).map(|t| f.mul(4, f.pow(t, 6))).collect();
-        let mut seen = vec![false; q];
-        for &c in &cs {
-            seen[c as usize] = true;
-        }
-        let list: Vec<usize> = (0..q).filter(|&c| seen[c]).collect();
-        let traces: Vec<(usize, i32)> = list
-            .par_iter()
-            .map(|&c| {
-                let (ch, cl) = (c / 625, c % 625);
-                let lo: Vec<u32> = (0..625).map(|y| u32::from(tab[cl * 625 + y])).collect();
-                let hi: Vec<u32> = (0..625)
-                    .map(|y| u32::from(tab[ch * 625 + y]) * 625)
-                    .collect();
-                let mut s = 0i32;
-                for (&h, &l) in gh.iter().zip(&gl) {
-                    s += i32::from(f.chi[(hi[h] + lo[l]) as usize]);
-                }
-                (c, -s)
-            })
-            .collect();
-        let mut atab = vec![0i32; q];
-        for (c, a) in traces {
-            atab[c] = a;
-        }
-        let at = cs.iter().map(|&c| atab[c as usize]).collect();
-        let ainf = -(0..q as u32)
-            .map(|x| i32::from(f.chi[add(f.pow(x, 3), 4) as usize]))
-            .sum::<i32>();
-        let mut mt = Vec::with_capacity(16 * q);
-        for d in 1..=4u32 {
-            for i in 1..=4u32 {
-                mt.extend((0..q as u32).map(|t| f.mul(d, f.pow(t, i))));
-            }
-        }
-        Ek { f, at, ainf, mt }
-    }
-
-    /// D(t) for t ∈ F_Q
-    pub fn eval(&self, d: &[u8], t: usize) -> u32 {
-        let mut v = u32::from(d[0]);
-        for (i, &di) in d.iter().enumerate().skip(1) {
-            if di != 0 {
-                v = add(v, self.mt[((di as usize - 1) * 4 + i - 1) * self.f.q + t]);
-            }
-        }
-        v
-    }
-
-    /// whether the fibre at t ∈ F_Q is singular: Δ = t⁶(1 − 2t⁶) vanishes, t = 0 or t⁶ = 3
-    pub fn bad(&self, t: usize) -> bool {
-        t == 0 || self.f.pow(t as u32, 6) == 3
-    }
-
-    /// c_k for E^D: Σ over P¹(F_Q) of χ(D(t))·a_t, ∞ weighed by χ(lead D) when deg D is even, else 0
-    pub fn ck(&self, d: &[u8]) -> i64 {
-        let mut s = 0i64;
-        for t in 0..self.f.q {
-            s += i64::from(self.f.chi[self.eval(d, t) as usize]) * i64::from(self.at[t]);
-        }
-        if d.len() % 2 == 1 {
-            s += i64::from(self.f.chi[d[d.len() - 1] as usize]) * i64::from(self.ainf);
-        }
-        s
-    }
-}
-
-static CACHE: OnceLock<Mutex<HashMap<u32, Arc<Ek>>>> = OnceLock::new();
-
-pub fn ek(k: u32) -> Arc<Ek> {
-    let mut m = CACHE.get_or_init(Default::default).lock().unwrap();
-    m.entry(k).or_insert_with(|| Arc::new(Ek::new(k))).clone()
-}
-
-/// c_1 … c_kmax for E^D
-pub fn sums(d: &[u8], kmax: u32) -> Vec<i64> {
+/// `c_1 … c_kmax` for `E^D`.
+#[cfg(test)]
+pub(crate) fn sums(d: &[u8], kmax: u32) -> Vec<i64> {
     (1..=kmax).map(|k| ek(k).ck(d)).collect()
 }
 
 // ─── L-polynomials ──────────────────────────────────────────────────────────────────────────────
 
-/// coefficients of exp(Σ s_k T^k / k) by Newton's identities
-pub fn newton(s: &[i64]) -> Result<Vec<i128>, String> {
+/// Coefficients of `exp(Σ s_k T^k / k)` by Newton's identities.
+pub(crate) fn newton(s: &[i64]) -> Result<Vec<i128>, String> {
     let mut b = vec![1i128];
     for k in 1..=s.len() {
         let acc: i128 = (1..=k).map(|i| i128::from(s[i - 1]) * b[k - i]).sum();
@@ -392,8 +433,8 @@ pub fn newton(s: &[i64]) -> Result<Vec<i128>, String> {
     Ok(b)
 }
 
-/// ε and the whole degree-n polynomial from b_0..b_m via b_{n−j} = ε·5^{n−2j}·b_j
-pub fn complete(b: &[i128], n: usize, w2: usize) -> Result<(i128, Vec<i128>), String> {
+/// ε and the whole degree-n polynomial from `b_0..b_m` via `b_{n−j} = ε·5^{n−2j}·b_j`.
+pub(crate) fn complete(b: &[i128], n: usize, w2: usize) -> Result<(i128, Vec<i128>), String> {
     let m = b.len() - 1;
     let ok = |e: i128| {
         (0..=n / 2)
@@ -418,13 +459,20 @@ pub fn complete(b: &[i128], n: usize, w2: usize) -> Result<(i128, Vec<i128>), St
     Ok((e, full))
 }
 
-/// order of vanishing at T = 1/5: how often (1 − 5T) divides
-pub fn vanishing(b: &[i128]) -> usize {
+/// Order of vanishing at `T = 1/5`: how often `1 − 5T` divides.
+#[cfg_attr(
+    not(test),
+    expect(
+        clippy::single_call_fn,
+        reason = "the sweep is the one call; the unit tests are the second"
+    )
+)]
+pub(crate) fn vanishing(b: &[i128]) -> usize {
     stripped(b).0
 }
 
-/// the order of vanishing at T = 1/5 and L divided by (1 − 5T) that often
-pub fn stripped(b: &[i128]) -> (usize, Vec<i128>) {
+/// The order of vanishing at `T = 1/5` and `L` divided by `1 − 5T` that often.
+pub(crate) fn stripped(b: &[i128]) -> (usize, Vec<i128>) {
     let mut b = b.to_vec();
     let mut order = 0;
     while b.len() > 1 {
@@ -441,8 +489,8 @@ pub fn stripped(b: &[i128]) -> (usize, Vec<i128>) {
     (order, b)
 }
 
-/// L(1/5) = N / 5^n with N = Σ b_i·5^{n−i}
-pub fn at_centre(b: &[i128]) -> i128 {
+/// `L(1/5) = N / 5^n` with `N = Σ b_i·5^{n−i}`.
+pub(crate) fn at_centre(b: &[i128]) -> i128 {
     let n = b.len() - 1;
     b.iter()
         .enumerate()
@@ -450,8 +498,8 @@ pub fn at_centre(b: &[i128]) -> i128 {
         .sum()
 }
 
-/// N / 5^e reduced
-pub fn rat(mut num: i128, mut e: u32) -> String {
+/// `N / 5^e` reduced.
+pub(crate) fn rat(mut num: i128, mut e: u32) -> String {
     if num == 0 {
         return "0".into();
     }
@@ -466,7 +514,8 @@ pub fn rat(mut num: i128, mut e: u32) -> String {
     }
 }
 
-pub fn fmt(d: &[u8]) -> String {
+/// `D` as `t^3+2t+3`, high degree first.
+pub(crate) fn fmt(d: &[u8]) -> String {
     let mut parts = vec![];
     for (i, &c) in d.iter().enumerate().rev() {
         if c == 0 {
@@ -489,13 +538,6 @@ pub fn fmt(d: &[u8]) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    fn l_of(d: &[u8], n: usize) -> Vec<i128> {
-        let m = n.div_ceil(2) + 1;
-        complete(&newton(&sums(d, m as u32)).unwrap(), n, 2)
-            .unwrap()
-            .1
-    }
 
     #[test]
     fn known_l() {
@@ -532,7 +574,12 @@ mod tests {
 
     #[test]
     fn constant_twist_vanishes_at_centre() {
-        let l = l_of(&[2], 3);
+        let l = {
+            let m = 3usize.div_ceil(2) + 1;
+            complete(&newton(&sums(&[2], m as u32)).unwrap(), 3, 2)
+                .unwrap()
+                .1
+        };
         assert_eq!(l, [1, 5, -25, -125]);
         assert!(vanishing(&l) >= 1);
     }
@@ -544,11 +591,6 @@ mod tests {
         assert_eq!(rat(250, 4), "2/5^1");
         assert_eq!(place_class(&[2], &[0, 1]), 'I');
     }
-}
-
-#[cfg(test)]
-mod more_tests {
-    use super::*;
 
     #[test]
     fn errors_and_bad_fibres() {
