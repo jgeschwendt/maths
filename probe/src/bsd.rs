@@ -1,27 +1,33 @@
-//! the arithmetic invariants of E^D: D·Y² = x³ + 4x² + 4t⁶ over F5(t), with D squarefree and prime
-//! to the bad places t, t²+3, t²+2t+3, t²+3t+3, and |Sha| from the refined BSD formula
+//! The arithmetic invariants of `E^D: D·Y² = x³ + 4x² + 4t⁶` over `F5(t)`.
 //!
-//! The formula, Ulmer, "On the Brauer–Siegel ratio for abelian varieties over function fields",
-//! Algebra Number Theory 13 (2019), arXiv:1806.01961, §2.1 (BSD, item 3; parts 1 and 2 imply it,
-//! cited there to Kato–Trihan):
+//! `D` is squarefree and prime to the bad places `t`, `t²+3`, `t²+2t+3`, `t²+3t+3`, and `|Sha|`
+//! comes from the refined BSD formula.
 //!
-//!   L*(A) = Reg(A)·|Sha(A)| / H(A) · τ(A) / (q^{dim A·(g_C − 1)} · |A(K)_tor|·|Â(K)_tor|)
+//! The formula is Ulmer, "On the Brauer–Siegel ratio for abelian varieties over function
+//! fields", Algebra Number Theory 13 (2019), arXiv:1806.01961, §2.1 (BSD, item 3; parts 1 and 2
+//! imply it, cited there to Kato–Trihan):
 //!
-//! with H(A) = q^{deg ω}, τ(A) = ∏_v c_v where c_v counts the components of the Néron fibre at v
-//! defined over k_v, Reg built from the Néron–Tate height divided by log q, and
-//! L*(A) = (log q)^{-r}/r! · d^r/ds^r L(A, s) at s = 1 (the leading coefficient in T = q^{-s}).
-//! Here A = E is self-dual, q = 5, C = P¹ so g_C = 0, dim = 1:
+//! ```text
+//! L*(A) = Reg(A)·|Sha(A)| / H(A) · τ(A) / (q^{dim A·(g_C − 1)} · |A(K)_tor|·|Â(K)_tor|)
+//! ```
 //!
-//!   |Sha|·Reg = L*·|tors|²·q^{deg ω − 1} / τ
+//! with `H(A) = q^{deg ω}`, `τ(A) = ∏_v c_v` where `c_v` counts the components of the Néron fibre
+//! at `v` defined over `k_v`, `Reg` built from the Néron–Tate height divided by `log q`, and
+//! `L*(A) = (log q)^{-r}/r! · d^r/ds^r L(A, s)` at `s = 1` (the leading coefficient in
+//! `T = q^{-s}`). Here `A = E` is self-dual, `q = 5`, `C = P¹` so `g_C = 0`, `dim = 1`:
+//!
+//! ```text
+//! |Sha|·Reg = L*·|tors|²·q^{deg ω − 1} / τ
+//! ```
 use crate::ratio::Ratio;
-use crate::*;
+use crate::{Poly, digits, ek, factor, pdivrem, place_class, pmul, powmod, trim};
 
-/// gcd
+/// The gcd.
 fn gcd(a: u64, b: u64) -> u64 {
     if b == 0 { a } else { gcd(b, a % b) }
 }
 
-/// a + b in F5[t]
+/// `a + b` in `F5[t]`.
 fn padd(a: &[u8], b: &[u8]) -> Poly {
     trim(
         (0..a.len().max(b.len()))
@@ -30,7 +36,16 @@ fn padd(a: &[u8], b: &[u8]) -> Poly {
     )
 }
 
-/// the roots of x³ + 4x² + 4t⁶ in F5[t]/v, v irreducible and prime to Σ (E has good reduction at v)
+/// The roots of `x³ + 4x² + 4t⁶` in `F5[t]/v`, `v` irreducible and prime to Σ.
+///
+/// `E` has good reduction at `v`.
+#[cfg_attr(
+    not(test),
+    expect(
+        clippy::single_call_fn,
+        reason = "`tamagawa` is the one call; the unit test is the second"
+    )
+)]
 pub fn roots(v: &[u8]) -> u64 {
     let dv = v.len() - 1;
     let t6 = powmod(&[0, 1], 6, v);
@@ -45,29 +60,54 @@ pub fn roots(v: &[u8]) -> u64 {
         .count() as u64
 }
 
-/// ∏ c_v for E^D. At t = 0, E is I₆ split; D(0) a non-square makes it non-split, c = 6 or 2
-/// (Ulmer, arXiv:1101.1939, 8.2 and 8.3 define split, the I_n values of c_v are Tate's table).
-/// The three quadratic places are I₁, c = 1. At v | D, E good, the twist is I₀* and
-/// c_v = 1 + #roots of E's reduced cubic in k_v. At ∞ E is good with reduced cubic X³ + 4, one
-/// root in F5, so an odd deg D gives I₀* there with c = 2
+/// `∏ c_v` for `E^D`.
+///
+/// At `t = 0`, E is I₆ split; `D(0)` a non-square makes it non-split, `c = 6` or `2` (Ulmer,
+/// arXiv:1101.1939, 8.2 and 8.3 define split, the `I_n` values of `c_v` are Tate's table). The
+/// three quadratic places are I₁, `c = 1`. At `v | D`, E good, the twist is I₀* and
+/// `c_v = 1 + #roots` of E's reduced cubic in `k_v`. At ∞ E is good with reduced cubic `X³ + 4`,
+/// one root in `F5`, so an odd `deg D` gives I₀* there with `c = 2`.
+#[cfg_attr(
+    not(test),
+    expect(
+        clippy::single_call_fn,
+        reason = "the sweep is the one call; the unit test is the second"
+    )
+)]
 pub fn tamagawa(d: &[u8]) -> u64 {
     let c0 = if place_class(d, &[0, 1]) == 'S' { 6 } else { 2 };
     let cinf = 1 + d.len().is_multiple_of(2) as u64;
     c0 * cinf * factor(d, 2).iter().map(|v| 1 + roots(v)).product::<u64>()
 }
 
-/// deg ω = Σ_v e(F_v)·deg v / 12 by Noether's formula, e(I_n) = n, e(I₀*) = 6: I₆ at t, I₁ at the
-/// three quadratics (total degree 6), I₀* at the places of D (total degree deg D) and at ∞ when
-/// deg D is odd
-pub fn deg_omega(d: &[u8]) -> usize {
+/// `deg ω = Σ_v e(F_v)·deg v / 12` by Noether's formula, `e(I_n) = n`, `e(I₀*) = 6`.
+///
+/// I₆ at `t`, I₁ at the three quadratics (total degree 6), I₀* at the places of `D` (total degree
+/// `deg D`) and at ∞ when `deg D` is odd.
+#[cfg_attr(
+    not(test),
+    expect(
+        clippy::single_call_fn,
+        reason = "the sweep is the one call; the unit test is the second"
+    )
+)]
+pub const fn deg_omega(d: &[u8]) -> usize {
     let dg = d.len() - 1;
     (6 + 6 + 6 * dg + 6 * (dg % 2)) / 12
 }
 
-/// the part of #E^D(F_Q) common to every good fibre t₀ ∈ F_Q, Q = 5^k ≤ 5^kmax, with the factors
-/// of 5 removed: E(K)_tor injects into each such E^D_{t₀}(F_Q) at the prime-to-5 part (Ulmer,
-/// arXiv:1101.1939, Ex. 8.6), and has no 5-torsion because j(E) ∉ K⁵ (ibid. Prop. 7.3: a pole of
-/// order 1 at each quadratic place)
+/// The part of `#E^D(F_Q)` common to every good fibre `t₀ ∈ F_Q`, `Q = 5^k ≤ 5^kmax`, prime to 5.
+///
+/// `E(K)_tor` injects into each such `E^D_{t₀}(F_Q)` at the prime-to-5 part (Ulmer,
+/// arXiv:1101.1939, Ex. 8.6), and has no 5-torsion because `j(E) ∉ K⁵` (ibid. Prop. 7.3: a pole
+/// of order 1 at each quadratic place).
+#[cfg_attr(
+    not(test),
+    expect(
+        clippy::single_call_fn,
+        reason = "the sweep is the one call; the unit test is the second"
+    )
+)]
 pub fn torsion_bound(d: &[u8], kmax: u32) -> u64 {
     let mut g = (1..=kmax).fold(0, |g, k| {
         let e = ek(k);
@@ -86,7 +126,14 @@ pub fn torsion_bound(d: &[u8], kmax: u32) -> u64 {
     g
 }
 
-/// |Sha|·Reg = L*·|tors|²·5^{deg ω − 1}/τ, divided by Reg
+/// `|Sha|·Reg = L*·|tors|²·5^{deg ω − 1}/τ`, divided by `Reg`.
+#[cfg_attr(
+    not(test),
+    expect(
+        clippy::single_call_fn,
+        reason = "the sweep is the one call; the unit test is the second"
+    )
+)]
 pub fn sha(lstar: Ratio, tors: u64, tau: u64, degw: usize, reg: Ratio) -> Ratio {
     let num = Ratio::new(
         i128::from(tors).pow(2) * 5i128.pow(degw as u32 - 1),
