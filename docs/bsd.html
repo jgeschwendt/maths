@@ -47,8 +47,8 @@
 
 <header class="stack">
   <p class="eyebrow">the Birch–Swinnerton-Dyer conjecture</p>
-  <p class="lead docs-lead">The problem is modelled in code, and every figure below is drawn from
-    numbers computed by that code and checked against published values.</p>
+  <p class="lead docs-lead">The problem is modelled in code, and every plotted figure below is drawn
+    from numbers that code computes; the status table says how each is checked.</p>
   <nav class="row docs-toc" aria-label="sections">
     <a class="pill" href="#bsd">bsd</a>
     <a class="pill" href="#status">status</a>
@@ -295,10 +295,9 @@ build_2(curve where depth == 2) -> (Point, Point)   // independent</pre>
       Heegner points of 6c, each the last moved by σ, add to a corner, zero; added once, twice … five
       times by their place in σ's orbit, Kolyvagin's derivative, they land off every corner.</figcaption>
   </figure>
-  <p class="docs-note">That last landing is a floating-point computation: it suggests the derived
-    class is not zero, as Jetchev–Lauter–Stein found for this curve with D = −7 and ℓ = 5 by a
-    computation they call not provably correct. It is not a proof, and not itself a rational
-    point.</p>
+  <p class="docs-note">That last landing is floating point: it suggests the derived class is not
+    zero, as Jetchev–Lauter–Stein found for this curve with D = −7 and ℓ = 5 by a computation they
+    call not provably correct. The class is not itself a rational point.</p>
 </section>
 
 <!-- ※ explore-family -->
@@ -450,8 +449,7 @@ for (const root of document.querySelectorAll('[data-dial]')) wire(root);</script
   <p class="docs-lead">At a double zero the known constructions produce Selmer classes — shadows of
     points — not the two independent points themselves. Closing that gap is the problem at its first
     open case.</p>
-  <p>The open step, stated plainly: <strong>over Q, what plays the role of the second leg?</strong> The
-    rest of this section explains the question.</p>
+  <p>The open step, stated plainly: <strong>over Q, what plays the role of the second leg?</strong></p>
   <p><strong>Why the machine stops at one.</strong> The machine of 5 works on a curve, the modular
     curve X<sub>0</sub>(N), and the Heegner point is one point on it. Gross–Zagier says L′(E, 1) is the
     height of that point, a single length. A double zero asks for an area, the regulator of 6b, and a
@@ -545,7 +543,7 @@ derivative_2(L, 1) == area(P, Q)   <span class="snippet-note"># = Ω·Reg on 389
           case Logan–Weinstein prove 2-modular; this is our reading of their Thm 1.2.4. No published
           work carries 2-modularity along a cover such as u = t⁶.</li>
         <li><strong>The twists close BSD over F′.</strong> The cycle lives over F′ = F(√D), where
-          BSD needs the twist as well. For the 401 twists above, BSD holds for E over F′, so a generator
+          BSD needs the twist as well. For the 401 twists below, BSD holds for E over F′, so a generator
           of the ∧² line there is a multiple of P ∧ Q.</li>
         <li><strong>The caveat.</strong> Over F<sub>25</sub>(t) the rank splits over a dihedral tower
           into rank-one Heegner phenomena (Darmon). On this curve P and Q may each be reachable at rank
@@ -578,8 +576,8 @@ derivative_2(L, 1) == area(P, Q)   <span class="snippet-note"># = Ω·Reg on 389
   <header>
     <h2 class="h2">Reproduce</h2>
   </header>
-  <pre class="snippet">mise run check   <span class="snippet-note"># every published-value check, offline, in seconds</span>
-mise run docs    <span class="snippet-note"># re-render every computed figure into this page</span></pre>
+  <pre class="snippet">mise run check   <span class="snippet-note"># every published-value check, the probe's and learn/'s tests, offline</span>
+mise run docs    <span class="snippet-note"># sweep the twists, re-render every computed figure into this page</span></pre>
 </section>
 
 <footer class="docs-foot">© 2026 Joshua Geschwendt · text, figures and data
@@ -590,8 +588,8 @@ mise run docs    <span class="snippet-note"># re-render every computed figure in
 </main>
 
 <script>
-/* The theme contract, verbatim from jgeschwendt/ui docs.js — same localStorage
-   key, so a theme chosen on the ui pages is the theme this one opens in. */
+/* The theme contract of jgeschwendt/ui theme.js — same localStorage key, so a
+   theme chosen on the ui pages is the theme this one opens in. */
 const THEME_KEY = "ui-theme";
 function applyTheme(mode) {
   const root = document.documentElement;
