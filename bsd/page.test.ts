@@ -6,7 +6,7 @@ const html = await Bun.file(page).text();
 const byText = (x: string, y: string): number => x.localeCompare(y);
 
 describe('the page', () => {
-  test('docs/index.html is current with its figures: `mise run docs` rewrites it', () => {
+  test('docs/bsd.html is current with its figures: `mise run docs` rewrites it', () => {
     expect(render(html) === html).toBe(true);
   });
 
@@ -22,6 +22,38 @@ describe('the page', () => {
     expect(Object.values(figures).filter((draw) => /#[\da-f]{3}\b|rgb|hsl/iu.test(draw()))).toEqual(
       [],
     );
+  });
+});
+
+const names = ['bsd.html', 'hodge.html', 'index.html', 'yang-mills.html'];
+const pages = await Promise.all(names.map(async (name) => Bun.file(new URL(name, page)).text()));
+
+describe('the site', () => {
+  test('the cover and the problem pages share one head, appbar, footer and script, byte for byte', () => {
+    const shell = pages.map(
+      (text) =>
+        text.slice(0, text.indexOf('<main')).replace(/<title>[^<]*<\/title>/u, '') +
+        text.slice(text.indexOf('<footer class="docs-foot"')),
+    );
+    expect(shell[0]).toContain('<nav class="appbar-nav"');
+    expect(shell.filter((one) => one !== shell[0])).toEqual([]);
+  });
+
+  test('every link between the pages lands on a page, and on a section of it when it names one', () => {
+    const targets = new Set(
+      pages.flatMap((text, at) => [
+        names[at],
+        ...(text.match(/ id=["'][\w-]+["']/gu) ?? []).map(
+          (id) => `${names[at]}#${id.slice(5, -1)}`,
+        ),
+      ]),
+    );
+    const lost = pages.flatMap((text, at) =>
+      (text.match(/ href="(?:[\w-]+\.html)?(?:#[\w-]+)?"/gu) ?? [])
+        .map((href) => href.slice(7, -1))
+        .filter((to) => !targets.has(to.startsWith('#') ? names[at] + to : to)),
+    );
+    expect(lost).toEqual([]);
   });
 });
 

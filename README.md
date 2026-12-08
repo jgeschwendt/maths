@@ -1,3 +1,3 @@
 # maths
 
-Open problems in mathematics, probed by computation—starting with the Birch–Swinnerton-Dyer conjecture.
+Open problems in mathematics, probed by computation: the Birch–Swinnerton-Dyer conjecture, Yang–Mills and the mass gap, and the Hodge conjecture.
