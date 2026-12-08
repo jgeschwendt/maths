@@ -5,8 +5,12 @@ bun = "1.4.4"
 hk = { version = "2.12.0", workflow = "release.yml" }
 # the oxlint and oxfmt launchers run under node
 node = "24"
+# learn/'s interpreter; uv resolves its packages against this one and never downloads another
+python = "3.13.15"
 # the probe's pin, with the components its gate runs
 rust = { version = "1.100.0", components = "clippy,llvm-tools,rustfmt" }
+# learn/'s package manager: `uv.lock` pins numpy, cypari2 and the gate's ruff, mypy and pytest
+uv = "0.13.13"
 
 [tasks.check]
 description = "the gate hk's pre-push and CI run: format, lint, types, the probe (fmt, clippy, tests at 100 % lines), the suite at 100 % coverage (docs/bsd.html current with its figures and the four pages sharing one shell included), the stele graph"
@@ -17,6 +21,10 @@ run = [
   "cargo fmt --manifest-path probe/Cargo.toml --check",
   "cargo clippy --manifest-path probe/Cargo.toml --all-targets -- -D warnings",
   "cargo llvm-cov --manifest-path probe/Cargo.toml --fail-uncovered-lines 0",
+  "uv --directory learn run --locked ruff format --check",
+  "uv --directory learn run --locked ruff check",
+  "uv --directory learn run --locked mypy",
+  "uv --directory learn run --locked pytest",
   "bun test --coverage",
   "stele check",
   "stele emit --check",
@@ -27,4 +35,12 @@ description = "sweep the twists into bsd/twists.tsv, then render every computed 
 run = [
   "run-loaded --reason \"bsd twists\" -- cargo run --release --manifest-path probe/Cargo.toml -- bsd/twists.tsv",
   "bun --eval \"const { page, render } = await import('./bsd/page.ts'); await Bun.write(page, render(await Bun.file(page).text()));\"",
+]
+
+[tasks.learn]
+description = "fetch Cremona's allgens to conductor 100 000 into ~/.cache/maths/ecdata, then compute every sample, train the models and controls, and write learn/results.json and learn/positions.tsv"
+run = [
+  "learn/fetch.sh ~/.cache/maths/ecdata 10",
+  "run-loaded --reason \"learn: PARI over 268k curves, then training\" --for 30 -- uv --directory learn run --locked python -m learn.run --data ~/.cache/maths/ecdata --out .",
+  "bunx oxfmt learn/results.json",
 ]

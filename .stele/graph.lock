@@ -3,42 +3,47 @@
   "landmarks": {
     "bsd": {
       "file": "docs/bsd.html",
-      "line": 64,
+      "line": 65,
       "node": "docs"
     },
     "explore-derivative": {
       "file": "docs/bsd.html",
-      "line": 219,
+      "line": 222,
       "node": "docs"
     },
     "explore-family": {
       "file": "docs/bsd.html",
-      "line": 236,
+      "line": 239,
       "node": "docs"
     },
     "explore-hands": {
       "file": "docs/bsd.html",
-      "line": 293,
+      "line": 296,
+      "node": "docs"
+    },
+    "explore-learn": {
+      "file": "docs/bsd.html",
+      "line": 315,
       "node": "docs"
     },
     "explore-sister": {
       "file": "docs/bsd.html",
-      "line": 275,
+      "line": 278,
       "node": "docs"
     },
     "open-step": {
       "file": "docs/bsd.html",
-      "line": 312,
+      "line": 380,
       "node": "docs"
     },
     "reproduce": {
       "file": "docs/bsd.html",
-      "line": 443,
+      "line": 511,
       "node": "docs"
     },
     "status": {
       "file": "docs/bsd.html",
-      "line": 176,
+      "line": 177,
       "node": "docs"
     }
   },
@@ -54,6 +59,7 @@
       },
       "contains": [
         "docs",
+        "learn",
         "probe"
       ],
       "declared": {
@@ -84,6 +90,26 @@
       "id": "docs",
       "kind": "container",
       "purpose": "the site (GitHub Pages), the only prose source — `index.html` the cover; `bsd.html` BSD in computed figures, claim statuses, the open step; `yang-mills.html`, `hodge.html` the statement and status"
+    },
+    "learn": {
+      "budget": null,
+      "claims": [],
+      "commands": {
+        "check": "mise run check",
+        "learn": "mise run learn"
+      },
+      "contains": [],
+      "declared": {
+        "allow": [],
+        "decided_by": [],
+        "depends": []
+      },
+      "extracted": {
+        "imports": []
+      },
+      "id": "learn",
+      "kind": "container",
+      "purpose": "teach a machine to look — predict where a curve's generators sit on its real torus from L-function data alone; PARI and numpy under mise and uv; `mise run learn` writes the summary"
     },
     "probe": {
       "budget": null,
