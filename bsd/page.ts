@@ -14,7 +14,7 @@ import { sisterWorld } from './figure-sister.ts';
 import { twists } from './figure-twists.ts';
 
 /**
-Every computed figure by the id of its markers in docs/index.html
+Every computed figure by the id of its markers in docs/bsd.html
 */
 const figures: Readonly<Record<string, () => string>> = {
   'bigger-world': biggerWorld,
@@ -43,8 +43,8 @@ const render = (html: string): string =>
   );
 
 /**
-docs/index.html; `mise run docs` writes `render` of it back
+docs/bsd.html; `mise run docs` writes `render` of it back
 */
-const page = new URL('../docs/index.html', import.meta.url);
+const page = new URL('../docs/bsd.html', import.meta.url);
 
 export { figures, page, render };

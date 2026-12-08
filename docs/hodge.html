@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en" class="ui">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The Hodge conjecture · maths</title>
+<link rel="stylesheet" href="https://gigantic.dev/ui/ui.css" />
+<link rel="stylesheet" href="https://gigantic.dev/ui/docs.css" />
+<link rel="stylesheet" href="page.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23476349'/%3E%3Cpath d='M12 2.5C9 4 8 6 8 8s1 4 4 5.5M4.5 5.5c1.2 0 2 1.1 2 2.5s-.8 2.5-2 2.5-2-1.1-2-2.5.8-2.5 2-2.5z' fill='none' stroke='white' stroke-width='1.5'/%3E%3C/svg%3E" />
+</head>
+<body data-page="design">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="curve" viewBox="0 0 16 16"><path d="M12 2.5C9 4 8 6 8 8s1 4 4 5.5M4.5 5.5c1.2 0 2 1.1 2 2.5s-.8 2.5-2 2.5-2-1.1-2-2.5.8-2.5 2-2.5z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+<symbol id="diamond" viewBox="0 0 16 16"><path d="M8 2l6 6-6 6-6-6zM8 7.25v1.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+<symbol id="gap" viewBox="0 0 16 16"><path d="M2 13.5h12M2 6.5h12M2 3.5h12" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+<!-- Phosphor Icons (regular), MIT (c) 2023 Phosphor Icons — via jgeschwendt/ui icons/ -->
+<symbol id="ph-circle-half" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm8,16.37a86.4,86.4,0,0,1,16,3V212.67a86.4,86.4,0,0,1-16,3Zm32,9.26a87.810,87.810,0,0,1,16,10.54V195.83a87.810,87.810,0,0,1-16,10.54ZM40,128a88.11,88.11,0,0,1,80-87.63V215.63A88.11,88.11,0,0,1,40,128Zm160,50.54V77.46a87.82,87.82,0,0,1,0,101.08Z"/></symbol>
+<symbol id="ph-moon" viewBox="0 0 256 256" fill="currentColor"><path d="M233.54,142.230a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.910,37A104,104,0,0,0,136,224a103.090,103.090,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.910A8,8,0,0,0,233.54,142.230ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.920-1.06A89,89,0,0,1,188.9,190.34Z"/></symbol>
+<symbol id="ph-sun" viewBox="0 0 256 256" fill="currentColor"><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></symbol>
+</svg>
+
+<header class="appbar">
+  <h1 class="appbar-title">
+    <a href="./"><svg class="icon" aria-hidden="true"><use href="#curve" /></svg>maths</a>
+  </h1>
+  <nav class="appbar-nav" aria-label="problems">
+    <a class="pill" href="bsd.html">bsd</a>
+    <a class="pill" href="yang-mills.html">yang–mills</a>
+    <a class="pill" href="hodge.html">hodge</a>
+  </nav>
+  <span class="spacer"></span>
+  <div class="segmented" role="group" aria-label="theme">
+    <button type="button" data-theme-set="light" aria-pressed="false" title="light">
+      <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-sun" /></svg>light
+    </button>
+    <button type="button" data-theme-set="auto" aria-pressed="true" title="follow the system">
+      <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-circle-half" /></svg>auto
+    </button>
+    <button type="button" data-theme-set="dark" aria-pressed="false" title="dark">
+      <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-moon" /></svg>dark
+    </button>
+  </div>
+</header>
+
+<main class="docs-shell" data-container>
+
+<header class="stack">
+  <p class="eyebrow">the Hodge conjecture</p>
+  <p class="lead docs-lead">The problem as the Clay Mathematics Institute states it. A literature
+    survey is under way and nothing has been computed.</p>
+  <nav class="row docs-toc" aria-label="sections">
+    <a class="pill" href="#problem">problem</a>
+    <a class="pill" href="#status">status</a>
+  </nav>
+</header>
+
+<section class="docs-section" id="problem" data-component="problem">
+  <header>
+    <h2 class="h2">The problem</h2>
+    <p class="docs-note">From the institute's
+      <a class="link" href="https://www.claymath.org/millennium/hodge-conjecture/">problem page</a>
+      and the
+      <a class="link" href="https://www.claymath.org/wp-content/uploads/2022/06/hodge.pdf">official problem description</a>
+      by Pierre Deligne.</p>
+  </header>
+  <div class="stack">
+  <p class="docs-lead">One way to study the shape of a complicated object is to ask how far it can
+    be approximated by gluing together simple geometric building blocks of increasing dimension. The
+    technique was generalised in many ways, and the generalisations added pieces with no geometric
+    interpretation.</p>
+  <p class="docs-lead">The Hodge conjecture says that on a projective algebraic variety the pieces
+    called Hodge cycles are rational linear combinations of geometric pieces called algebraic
+    cycles. By the institute's summary it is known in certain special cases, for example when the
+    solution set has dimension less than four, and unknown in dimension four.</p>
+  <p class="docs-lead">The official problem: on a projective non-singular algebraic variety over C,
+    any Hodge class is a rational linear combination of classes cl(Z) of algebraic cycles. A Hodge
+    class is a rational cohomology class of type (p, p). The description remarks that the conjecture
+    cannot hold integrally, a theorem of Atiyah and Hirzebruch, and that the variety cannot be
+    weakened from algebraic to merely Kähler.</p>
+  </div>
+</section>
+
+<section class="docs-section" id="status" data-component="status">
+  <header>
+    <h2 class="h2">Status of each claim</h2>
+    <p class="docs-note">One row, the statement itself. Results enter here with their sources as
+      the survey finds them.</p>
+  </header>
+  <div class="table-wrap">
+    <table data-table>
+      <thead><tr><th>claim</th><th>status</th><th>source</th></tr></thead>
+      <tbody>
+        <tr><td>On a projective non-singular algebraic variety over C, any Hodge class is a rational linear combination of classes cl(Z) of algebraic cycles</td><td><span class="badge badge-warn">open</span></td><td>Deligne, <a class="link" href="https://www.claymath.org/wp-content/uploads/2022/06/hodge.pdf">official problem description</a>, §1; listed as unsolved on the <a class="link" href="https://www.claymath.org/millennium/hodge-conjecture/">Clay problem page</a>, read 2026-12-08</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer class="docs-foot">© 2026 Joshua Geschwendt · text, figures and data
+  <a class="link" href="https://github.com/jgeschwendt/maths/blob/main/LICENSE-CC-BY-4.0.txt">CC BY 4.0</a> ·
+  code <a class="link" href="https://github.com/jgeschwendt/maths/blob/main/LICENSE.md">MIT</a> ·
+  <a class="link" href="https://github.com/jgeschwendt/maths/blob/main/CITATION.cff">cite this</a></footer>
+
+</main>
+
+<script>
+/* The theme contract, verbatim from jgeschwendt/ui docs.js — same localStorage
+   key, so a theme chosen on the ui pages is the theme this one opens in. */
+const THEME_KEY = "ui-theme";
+function applyTheme(mode) {
+  const root = document.documentElement;
+  if (mode === "auto") {
+    root.removeAttribute("data-theme");
+    localStorage.removeItem(THEME_KEY);
+  } else {
+    root.dataset.theme = mode;
+    localStorage.setItem(THEME_KEY, mode);
+  }
+  for (const b of document.querySelectorAll("[data-theme-set]")) {
+    b.setAttribute("aria-pressed", String(b.dataset.themeSet === mode));
+  }
+}
+for (const b of document.querySelectorAll("[data-theme-set]")) {
+  b.addEventListener("click", () => applyTheme(b.dataset.themeSet));
+}
+applyTheme(localStorage.getItem(THEME_KEY) || "auto");
+/* the problem this page is, marked in the appbar; Pages also serves a page without its .html */
+const here = (path) => path.replace(/\.html$/, "");
+for (const a of document.querySelectorAll(".appbar-nav a")) {
+  if (here(a.pathname) === here(location.pathname)) a.setAttribute("aria-current", "page");
+}
+</script>
+</body>
+</html>

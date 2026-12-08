@@ -9,7 +9,7 @@ node = "24"
 rust = { version = "1.100.0", components = "clippy,llvm-tools,rustfmt" }
 
 [tasks.check]
-description = "the gate hk's pre-push and CI run: format, lint, types, the probe (fmt, clippy, tests at 100 % lines), the suite at 100 % coverage (docs/index.html current with its figures included), the stele graph"
+description = "the gate hk's pre-push and CI run: format, lint, types, the probe (fmt, clippy, tests at 100 % lines), the suite at 100 % coverage (docs/bsd.html current with its figures and the four pages sharing one shell included), the stele graph"
 run = [
   "bunx oxfmt --check",
   "bunx oxlint",
@@ -23,7 +23,7 @@ run = [
 ]
 
 [tasks.docs]
-description = "sweep the twists into bsd/twists.tsv, then render every computed figure into docs/index.html between its markers"
+description = "sweep the twists into bsd/twists.tsv, then render every computed figure into docs/bsd.html between its markers"
 run = [
   "run-loaded --reason \"bsd twists\" -- cargo run --release --manifest-path probe/Cargo.toml -- bsd/twists.tsv",
   "bun --eval \"const { page, render } = await import('./bsd/page.ts'); await Bun.write(page, render(await Bun.file(page).text()));\"",
