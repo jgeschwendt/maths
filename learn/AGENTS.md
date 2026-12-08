@@ -2,9 +2,10 @@
 
 ```stele
 kind: container
-purpose: teach a machine to look — predict where a curve's generators sit on its real torus from L-function data alone; PARI and numpy under mise and uv; `mise run learn` writes the summary
+purpose: where a curve's generators sit on its real torus, from L-data alone; which line Kolyvagin's classes pick at rank 2; PARI and numpy under mise and uv; `mise run learn`, `mise run kolyvagin`
 commands:
   check: mise run check
+  kolyvagin: mise run kolyvagin
   learn: mise run learn
 ```
 
@@ -17,6 +18,11 @@ commands:
 | `learn/model.py`            | ridge regression by alternating assignment, and a two-layer MLP trained by Adam, both on the min-over-orbit loss                                                                                    |
 | `learn/run.py`              | the experiment and its four controls; samples cached per allgens file beside the data, so a stopped run resumes                                                                                   |
 | `learn/fetch.sh`            | the allgens download into `~/.cache/maths/ecdata`, outside git                                                                                                                                      |
+| `kolyvagin/forms.py`        | binary quadratic forms: reduction, class representatives, the Heegner forms of conductor ℓ on X0(N), one per class                                                                                   |
+| `kolyvagin/fp.py`           | linear algebra over F_p by enumeration: solutions, kernels, lines normalised to a:b                                                                                                                  |
+| `kolyvagin/heegner.py`      | Heegner points of conductor ℓ numerically, K_ℓ recognised exactly, σ of order ℓ + 1, the derived class read off at split primes; the local kernel on E(Q)/p and the twist generator's test at ℓ       |
+| `kolyvagin/stein.py`        | Stein's published classes (2011 preprint, Tables 8.2–8.4) as printed                                                                                                                               |
+| `kolyvagin/run.py`          | the experiment: every Kolyvagin prime to a bound on the rank-2 curves in `CURVES`, cached per (curve, D, ℓ) in `~/.cache/maths/kolyvagin`; `mise run kolyvagin` writes `kolyvagin/classes.tsv`, `stein.tsv`, `summary.json`, which `bsd/figure-kolyvagin.ts` draws |
 | `results.json`, `positions.tsv` | the committed summary of the last `mise run learn`; `bsd/figure-learn.ts` draws `positions.tsv` and the scores into `docs/bsd.html`                                                             |
 | `tests/`                    | the gate's checks on `tests/allgens.txt`, lines of Cremona's table: 100 % lines and branches or `mise run check` fails                                                                          |
 
@@ -24,6 +30,7 @@ commands:
 
 - Inputs never touch the generators, the regulator or the BSD value of Sha; a new input says in `curve.py` why it is on the L-side.
 - The split is by family (isogeny class joined with every class sharing a j-invariant), never by curve.
+- `mise run kolyvagin` loads the machine too, under `run-loaded` at 30 minutes a slot; run it again and it resumes from the per-case JSON.
 - `mise run learn` loads the machine (PARI over every class to conductor 100 000, then training) and runs under `run-loaded`, which lowers its priority and stops it at 30 minutes; run it again and it resumes from the per-file caches. After it, `mise run docs` redraws the page.
 
 <!-- @stele --><!-- @end -->

@@ -1,0 +1,17 @@
+{
+  "classes": 58,
+  "classes_matching": 57,
+  "stein_entries": 726,
+  "stein_lines_consistent": {
+    "389a1 -67 3 5,41": true,
+    "389a1 -7 3 5,17": true,
+    "389a1 -7 3 5,41": true,
+    "433a1 -11 3 17,41": true,
+    "433a1 -8 5 79,199": true,
+    "563a1 -163 3 17,23": true,
+    "571b1 -19 7 97,167": true,
+    "571b1 -7 7 97,167": true,
+    "709a1 -7 3 5,47": true
+  },
+  "stein_matching": 726
+}

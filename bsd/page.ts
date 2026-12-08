@@ -4,6 +4,7 @@ import { derivative } from './figure-derivative.ts';
 import { familyDial } from './figure-family.ts';
 import { graphs } from './figure-graphs.ts';
 import { hands } from './figure-hands.ts';
+import { kolyvagin } from './figure-kolyvagin.ts';
 import { learn } from './figure-learn.ts';
 import { machineRank1 } from './figure-machine-rank1.ts';
 import { machineRank2 } from './figure-machine-rank2.ts';
@@ -24,6 +25,7 @@ const figures: Readonly<Record<string, () => string>> = {
   'family': familyDial,
   graphs,
   hands,
+  kolyvagin,
   learn,
   'machine-rank1': machineRank1,
   'machine-rank2': machineRank2,
