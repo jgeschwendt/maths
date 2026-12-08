@@ -15,10 +15,10 @@ show_missing = true
 
 [tool.coverage.run]
 branch = true
-source = ["learn"]
+source = ["kolyvagin", "learn"]
 
 [tool.mypy]
-files = ["learn", "tests"]
+files = ["kolyvagin", "learn", "tests"]
 strict = true
 
 [[tool.mypy.overrides]]
