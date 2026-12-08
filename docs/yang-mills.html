@@ -47,8 +47,9 @@
 
 <header class="stack">
   <p class="eyebrow">Yang–Mills and the mass gap</p>
-  <p class="lead docs-lead">The problem as the Clay Mathematics Institute states it. A literature
-    survey is under way and nothing has been computed.</p>
+  <p class="lead docs-lead">The problem as the Clay Mathematics Institute states it, and what the
+    published literature has done with it. The literature survey is in; nothing has been computed
+    yet.</p>
   <nav class="row docs-toc" aria-label="sections">
     <a class="pill" href="#problem">problem</a>
     <a class="pill" href="#status">status</a>
@@ -83,14 +84,72 @@
 <section class="docs-section" id="status" data-component="status">
   <header>
     <h2 class="h2">Status of each claim</h2>
-    <p class="docs-note">One row, the statement itself. Results enter here with their sources as
-      the survey finds them.</p>
+    <p class="docs-note">Each result with its status and a source the survey read, as of
+      2026-12-08. A "literature sweep" row reports an absence in what was searched, not a proof of
+      absence.</p>
   </header>
+  <h3 class="h3">The statement</h3>
   <div class="table-wrap">
     <table data-table>
       <thead><tr><th>claim</th><th>status</th><th>source</th></tr></thead>
       <tbody>
         <tr><td>For any compact simple gauge group G, a non-trivial quantum Yang–Mills theory exists on R<sup>4</sup> and has a mass gap Δ &gt; 0</td><td><span class="badge badge-warn">open</span></td><td>Jaffe–Witten, <a class="link" href="https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf">official problem description</a>, §4; listed as unsolved on the <a class="link" href="https://www.claymath.org/millennium/yang-mills-the-maths-gap/">Clay problem page</a>, read 2026-12-08</td></tr>
+        <tr><td>Weak existence by compactness is not a solution "unless one also uses other techniques to establish properties of the limit (such as the existence of a mass gap and the axioms)"</td><td><span class="badge badge-warn">open</span></td><td>Jaffe–Witten, official problem description, footnote 2</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 class="h3">What is proved</h3>
+  <div class="table-wrap">
+    <table data-table>
+      <thead><tr><th>claim</th><th>status</th><th>source</th></tr></thead>
+      <tbody>
+        <tr><td>2D: the Yang–Mills measure is constructed, exactly solvable, and invariant for its Langevin dynamic, the same for Wilson, Villain and Manton actions</td><td><span class="badge badge-ok">proved</span></td><td>Chevyrev, <a class="link" href="https://arxiv.org/abs/1808.09196">arXiv:1808.09196</a>; survey <a class="link" href="https://arxiv.org/abs/2202.13359">arXiv:2202.13359</a>; Chevyrev–Shen, <a class="link" href="https://arxiv.org/abs/2302.12160">arXiv:2302.12160</a></td></tr>
+        <tr><td>3D: stochastic Yang–Mills–Higgs on T<sup>3</sup> has local-in-time solutions, up to possible blow-up; no invariant measure</td><td><span class="badge badge-ok">proved</span></td><td>Chandra–Chevyrev–Hairer–Shen, <a class="link" href="https://arxiv.org/abs/2201.03487">arXiv:2201.03487</a></td></tr>
+        <tr><td>3D: the continuum Yang–Mills measure, even in finite volume; the stochastic methods need d &lt; 4 and "break down badly in d ≥ 4"</td><td><span class="badge badge-warn">open</span></td><td>Chevyrev–Shen, arXiv:2302.12160 (v3, Apr 2026); Douglas et al., <a class="link" href="https://arxiv.org/abs/2603.15770">arXiv:2603.15770</a>; Chandra–Chevyrev–Hairer–Shen</td></tr>
+        <tr><td>4D, before 2026: Balaban's renormalisation group gives ultraviolet stability of lattice gauge theory in a finite box; not observables, the infinite-volume limit, the axioms or a gap</td><td><span class="badge badge-ok">proved</span></td><td>as summarised by Jaffe–Witten; Chatterjee, <a class="link" href="https://arxiv.org/abs/1803.01950">arXiv:1803.01950</a>; Douglas, <a class="link" href="https://ncatlab.org/nlab/files/Douglas-StatusOfYMMillenniumProb.pdf">2004 status report</a>; Balaban's papers not read</td></tr>
+        <tr><td>Lattice, strong coupling: area law (Osterwalder–Seiler 1978); a unique infinite-volume measure with a positive mass gap for small |β| in 't Hooft scaling</td><td><span class="badge badge-ok">proved</span></td><td>Cao–Nissim–Sheffield, <a class="link" href="https://arxiv.org/abs/2505.16585">arXiv:2505.16585</a>; Shen–Zhu–Zhu, <a class="link" href="https://arxiv.org/abs/2204.12737">arXiv:2204.12737</a></td></tr>
+        <tr><td>Lattice, isotropic non-abelian, d ≥ 3, any coupling: a mass gap; proved only for an anisotropic SU(N) model, and the method "does not seem to apply" when all couplings are large</td><td><span class="badge badge-warn">open</span></td><td>Shen, preprint, Nov 2026, <a class="link" href="https://arxiv.org/abs/2611.39042">arXiv:2611.39042</a></td></tr>
+        <tr><td>Lattice, weak coupling: Wilson loops and decay of correlations, for finite gauge groups only</td><td><span class="badge badge-ok">proved</span></td><td>Chatterjee, <a class="link" href="https://arxiv.org/abs/1811.09770">arXiv:1811.09770</a>; Cao, <a class="link" href="https://arxiv.org/abs/2001.05627">arXiv:2001.05627</a>; Adhikari–Cao, <a class="link" href="https://arxiv.org/abs/2202.10375">arXiv:2202.10375</a></td></tr>
+        <tr><td>Confinement follows from unbroken centre symmetry; "the most important case of four-dimensional SU(3) theory remains out of reach"</td><td><span class="badge badge-accent">conditional</span></td><td>Chatterjee, <a class="link" href="https://arxiv.org/abs/2006.16229">arXiv:2006.16229</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 class="h3">The 2026 existence claim</h3>
+  <div class="table-wrap">
+    <table data-table>
+      <thead><tr><th>claim</th><th>status</th><th>source</th></tr></thead>
+      <tbody>
+        <tr><td>An OpenAI announcement of 26 Oct 2026 claims an AI-produced, Lean-formalised existence proof for 4D gauge theories, pure Yang–Mills included, building on Balaban; no mass gap is claimed</td><td><span class="badge">claimed, not yet verified</span></td><td><a class="link" href="https://openai.com/index/building-scientific-understanding-with-academic-communities/">OpenAI announcement</a></td></tr>
+        <tr><td>A five-person committee judges that it proves a Wightman quantum field theory can be built as a scaling limit of 4D Wilson lattice gauge theory for any simple compact group; the infinite-volume limit is only subsequential, and it "does not prove that the infinite-volume limit is unique or that there is a mass gap"</td><td><span class="badge badge-accent">assessed by a committee, not refereed</span></td><td>Yang–Mills group, <a class="link" href="https://github.com/yang-mills-group/YM/blob/main/docs/assessment-1.pdf">assessment</a>, released 10 Nov 2026; <a class="link" href="https://www.kitp.ucsb.edu/sites/default/files/3rd-Statement-About-Quantum-YangMills-Theory_Nov-9.pdf">KITP statement</a>, 9 Nov 2026</td></tr>
+        <tr><td>Whether it clears footnote 2: the committee grants that Jaffe–Witten regard a subsequential limit as insufficient "unless additional arguments establish the requisite properties", and argues it supplies them; Woit argues it is the excluded weak existence</td><td><span class="badge badge-warn">disputed</span></td><td>the assessment; Woit, <a class="link" href="https://www.math.columbia.edu/~woit/wordpress/?p=15986">Not Even Wrong</a>, 11 Nov 2026 (blog)</td></tr>
+        <tr><td>Independent human verification: "A full build, axiom audit, and line-by-line mathematical audit are still outstanding"</td><td><span class="badge">claimed, not yet verified</span></td><td>Hairer, <a class="link" href="https://github.com/hairer/humanise-yang-mills">humanise-yang-mills</a>; Armstrong, <a class="link" href="https://github.com/scottnarmstrong/yang-mills-informalization">informalisation</a>; as of 2026-12-08</td></tr>
+        <tr><td>Clay recognises no solution: the problem page reads unsolved on 2026-12-08, its 4 Dec 2026 update does not mention Yang–Mills, and its rules require publication, two years and general acceptance</td><td><span class="badge badge-warn">open</span></td><td>Clay <a class="link" href="https://www.claymath.org/millennium/yang-mills-the-maths-gap/">problem page</a>, <a class="link" href="https://www.claymath.org/news/millennium-prize-problems-update/">update</a>, <a class="link" href="https://www.claymath.org/millennium-problems/rules/">rules</a></td></tr>
+        <tr><td>A reflection-positive 4D SU(N) construction with mass gap and confinement; no expert assessment found</td><td><span class="badge">claimed, not yet verified</span></td><td>Faizal–Shabir, Fortschr. Phys. 74 (2026) e70097, <a class="link" href="https://arxiv.org/abs/2606.19362">arXiv:2606.19362</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 class="h3">The mass gap</h3>
+  <div class="table-wrap">
+    <table data-table>
+      <thead><tr><th>claim</th><th>status</th><th>source</th></tr></thead>
+      <tbody>
+        <tr><td>"no present ideas point the direction to establish the existence of a mass gap that is uniform in the volume"; "New ideas are needed"</td><td><span class="badge badge-warn">open</span></td><td>Jaffe–Witten, official problem description</td></tr>
+        <tr><td>"It is widely felt that no clear path is known towards proving it"</td><td><span class="badge badge-warn">open</span></td><td>Douglas, Nat. Rev. Phys. 8 (2026), <a class="link" href="https://www.nature.com/articles/s42254-025-00909-2">Key points</a></td></tr>
+        <tr><td>"the mass gap problem appears to have resisted all the human and AI efforts"</td><td><span class="badge badge-warn">open</span></td><td>Dybalski–Stottmeister–Tanimoto, preprint, 27 Nov 2026, <a class="link" href="https://arxiv.org/abs/2612.00046">arXiv:2612.00046</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 class="h3">Bridges to arithmetic</h3>
+  <div class="table-wrap">
+    <table data-table>
+      <thead><tr><th>claim</th><th>status</th><th>source</th></tr></thead>
+      <tbody>
+        <tr><td>Arithmetic BF theory: a path integral equals |A(F)/n|·|B(F)/n|·|Ш(A)[n]| for dual abelian varieties, assuming Ш finite</td><td><span class="badge badge-accent">conditional</span></td><td>Carlson–Kim, <a class="link" href="https://arxiv.org/abs/1911.02236">arXiv:1911.02236</a></td></tr>
+        <tr><td>p-adic L-values of elliptic curves as BF path integrals, at rank 0 with finite Selmer, through the Iwasawa main conjecture</td><td><span class="badge badge-accent">conditional</span></td><td>Park–Park, <a class="link" href="https://arxiv.org/abs/2312.05587">arXiv:2312.05587</a>; Carlson–Chung–Kim–Kim–Park–Yoo, <a class="link" href="https://arxiv.org/abs/2207.03732">arXiv:2207.03732</a></td></tr>
+        <tr><td>Arithmetic Chern–Simons: a finite-group action on Galois representations; its link to L-functions "highly speculative"</td><td><span class="badge badge-warn">conjecture</span></td><td>Kim, <a class="link" href="https://arxiv.org/abs/1510.05818">arXiv:1510.05818</a>; Chung–Kim–Kim–Park–Yoo, <a class="link" href="https://arxiv.org/abs/1609.03012">arXiv:1609.03012</a></td></tr>
+        <tr><td>Relative Langlands duality, an "arithmetic analog" of electric–magnetic duality in 4D supersymmetric Yang–Mills; number fields are outside its scope, and higher derivatives enter only over function fields</td><td><span class="badge badge-warn">conjecture</span></td><td>Ben-Zvi–Sakellaridis–Venkatesh, <a class="link" href="https://arxiv.org/abs/2409.04677">arXiv:2409.04677</a>; Liu–Wang, <a class="link" href="https://arxiv.org/abs/2504.00275">arXiv:2504.00275</a></td></tr>
+        <tr><td>No bridge paper mentions the mass gap, proves a new case of BSD, or says anything about rank 2 or a zero of order ≥ 2 over a number field</td><td><span class="badge badge-info">literature sweep</span></td><td>eight papers read in full, swept 2026-12-08, those above among them</td></tr>
+        <tr><td>No source links the spectral gaps of number theory (Selberg's 1/4, Ramanujan, expanders) to the mass gap</td><td><span class="badge badge-info">literature sweep</span></td><td>swept 2026-12-08; Sarnak, <a class="link" href="https://web.math.princeton.edu/sarnak/FieldNotesCurrent.pdf">notes on the Ramanujan conjectures</a></td></tr>
       </tbody>
     </table>
   </div>

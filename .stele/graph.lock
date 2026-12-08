@@ -8,37 +8,37 @@
     },
     "explore-derivative": {
       "file": "docs/bsd.html",
-      "line": 222,
+      "line": 287,
       "node": "docs"
     },
     "explore-family": {
       "file": "docs/bsd.html",
-      "line": 239,
+      "line": 304,
       "node": "docs"
     },
     "explore-hands": {
       "file": "docs/bsd.html",
-      "line": 296,
+      "line": 361,
       "node": "docs"
     },
     "explore-learn": {
       "file": "docs/bsd.html",
-      "line": 315,
+      "line": 380,
       "node": "docs"
     },
     "explore-sister": {
       "file": "docs/bsd.html",
-      "line": 278,
+      "line": 343,
       "node": "docs"
     },
     "open-step": {
       "file": "docs/bsd.html",
-      "line": 380,
+      "line": 445,
       "node": "docs"
     },
     "reproduce": {
       "file": "docs/bsd.html",
-      "line": 511,
+      "line": 576,
       "node": "docs"
     },
     "status": {
@@ -72,7 +72,7 @@
       },
       "id": "/",
       "kind": "system",
-      "purpose": "open problems in mathematics probed by computation — Birch–Swinnerton-Dyer modelled, each figure computed, each number checked against published values; Yang–Mills and Hodge stated, surveys under way"
+      "purpose": "open problems in mathematics probed by computation — Birch–Swinnerton-Dyer modelled, each figure computed, each number checked against published values; Yang–Mills and Hodge stated and surveyed"
     },
     "docs": {
       "budget": null,
