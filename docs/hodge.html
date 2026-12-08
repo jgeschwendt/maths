@@ -47,8 +47,9 @@
 
 <header class="stack">
   <p class="eyebrow">the Hodge conjecture</p>
-  <p class="lead docs-lead">The problem as the Clay Mathematics Institute states it. A literature
-    survey is under way and nothing has been computed.</p>
+  <p class="lead docs-lead">The problem as the Clay Mathematics Institute states it, and what the
+    published literature has done with it. The literature survey is in; nothing has been computed
+    yet.</p>
   <nav class="row docs-toc" aria-label="sections">
     <a class="pill" href="#problem">problem</a>
     <a class="pill" href="#status">status</a>
@@ -84,14 +85,71 @@
 <section class="docs-section" id="status" data-component="status">
   <header>
     <h2 class="h2">Status of each claim</h2>
-    <p class="docs-note">One row, the statement itself. Results enter here with their sources as
-      the survey finds them.</p>
+    <p class="docs-note">Each result with its status and a source the survey read, as of
+      2026-12-08. A "literature sweep" row reports an absence in what was searched, not a proof of
+      absence.</p>
   </header>
+  <h3 class="h3">What is known</h3>
   <div class="table-wrap">
     <table data-table>
       <thead><tr><th>claim</th><th>status</th><th>source</th></tr></thead>
       <tbody>
         <tr><td>On a projective non-singular algebraic variety over C, any Hodge class is a rational linear combination of classes cl(Z) of algebraic cycles</td><td><span class="badge badge-warn">open</span></td><td>Deligne, <a class="link" href="https://www.claymath.org/wp-content/uploads/2022/06/hodge.pdf">official problem description</a>, §1; listed as unsolved on the <a class="link" href="https://www.claymath.org/millennium/hodge-conjecture/">Clay problem page</a>, read 2026-12-08</td></tr>
+        <tr><td>It holds for divisors (Lefschetz (1,1), even integrally) and for curve classes (by hard Lefschetz), so in every dimension ≤ 3</td><td><span class="badge badge-ok">proved</span></td><td>Voisin, <a class="link" href="https://webusers.imj-prg.fr/~claire.voisin/Articlesweb/voisinhodge.pdf">survey</a>; Totaro, <a class="link" href="https://arxiv.org/abs/1907.08670">arXiv:1907.08670</a></td></tr>
+        <tr><td>From 2-cycles on fourfolds on, e.g. on smooth fourfold hypersurfaces of degree ≥ 6</td><td><span class="badge badge-warn">open</span></td><td>Totaro, <a class="link" href="https://burttotaro.wordpress.com/2012/03/18/why-believe-the-hodge-conjecture/">"Why believe the Hodge conjecture?"</a> (2012); arXiv:1907.08670</td></tr>
+        <tr><td>The Hodge locus is a countable union of closed algebraic subvarieties, as the conjecture predicts (Cattani–Deligne–Kaplan 1995); Voisin calls it "the best known evidence"</td><td><span class="badge badge-ok">proved</span></td><td>Deligne, official problem description; Voisin, <a class="link" href="https://webusers.imj-prg.fr/~claire.voisin/Articlesweb/JOMP_V01N01P02Paper.pdf">J. Open Math. Problems 1 (2025)</a></td></tr>
+        <tr><td>Abelian varieties of dimension ≤ 5 reduce to divisors and Weil classes</td><td><span class="badge badge-ok">proved</span></td><td>Moonen–Zarhin, <a class="link" href="https://arxiv.org/abs/math/9901113">arXiv:math/9901113</a></td></tr>
+        <tr><td>Weil classes are algebraic on all abelian fourfolds of Weil type, so the conjecture holds for abelian varieties of dimension ≤ 5; no journal reference yet, cited as proved by three later papers, no gap reported</td><td><span class="badge badge-accent">preprint, cited as proved</span></td><td>Markman, <a class="link" href="https://arxiv.org/abs/2502.03415">arXiv:2502.03415</a>; ICM 2026 contribution, <a class="link" href="https://arxiv.org/abs/2509.23403">arXiv:2509.23403</a>, Cor. 1.3</td></tr>
+        <tr><td>Abelian fourfolds of Weil type of discriminant 1 and their powers, by a route that "does not rely on Markman's results"</td><td><span class="badge badge-ok">proved</span></td><td>Floccari–Fu, J. Math. Pures Appl. 210 (2026), <a class="link" href="https://arxiv.org/abs/2504.13607">arXiv:2504.13607</a></td></tr>
+        <tr><td>Markman's method beyond dimension 6, and for CM abelian varieties, rests on a "speculative stronger version" of its semiregularity theorem</td><td><span class="badge badge-warn">conjecture</span></td><td>Markman, arXiv:2509.23403</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 class="h3">Strengthenings that fail</h3>
+  <div class="table-wrap">
+    <table data-table>
+      <thead><tr><th>claim</th><th>status</th><th>source</th></tr></thead>
+      <tbody>
+        <tr><td>The integral version is false: torsion classes (Atiyah–Hirzebruch), a non-torsion curve class (Kollár), failures in "essentially all possible degrees, dimensions and Kodaira dimensions"</td><td><span class="badge badge-ok">proved</span></td><td>Totaro, <a class="link" href="https://arxiv.org/abs/alg-geom/9609016">arXiv:alg-geom/9609016</a>; Soulé–Voisin, <a class="link" href="https://arxiv.org/abs/math/0403254">arXiv:math/0403254</a>; Benoist–Ottem, <a class="link" href="https://arxiv.org/abs/1802.01845">arXiv:1802.01845</a></td></tr>
+        <tr><td>The integral version is false on very general principally polarised abelian varieties of dimension ≥ 4; v4 (1 Dec 2026) closes a gap in v3 with "All main results unchanged"</td><td><span class="badge">claimed, not yet verified</span></td><td>Engel–de Gaay Fortman–Schreieder, preprint, <a class="link" href="https://arxiv.org/abs/2507.15704">arXiv:2507.15704</a></td></tr>
+        <tr><td>The Kähler version is false: a 4-dimensional complex torus with a non-trivial Hodge class on which every coherent sheaf has c<sub>2</sub> = 0</td><td><span class="badge badge-ok">proved</span></td><td>Voisin, <a class="link" href="https://arxiv.org/abs/math/0112247">arXiv:math/0112247</a></td></tr>
+        <tr><td>Demailly's strengthening by positive currents "fails even on toric varieties, where the Hodge conjecture readily holds"</td><td><span class="badge badge-ok">proved</span></td><td>Babaee–Huh, Duke 2017, <a class="link" href="https://arxiv.org/abs/1502.00299">arXiv:1502.00299</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 class="h3">Claims, 2026</h3>
+  <div class="table-wrap">
+    <table data-table>
+      <thead><tr><th>claim</th><th>status</th><th>source</th></tr></thead>
+      <tbody>
+        <tr><td>An OpenAI manuscript (6 Oct 2026) claims the rational Hodge conjecture for complex abelian varieties with complex multiplication; its repository warns "Some of the unformalized results could have issues", and the Lean formalisation covers the statement only</td><td><span class="badge">claimed, not yet verified</span></td><td><a class="link" href="https://raw.githubusercontent.com/openai/math/main/preprints/The-rational-Hodge-conjecture-for-CM-abelian-varieties-October-6-2026/paper.pdf">manuscript</a>; <a class="link" href="https://github.com/openai/math/blob/main/README.md">README</a>; <a class="link" href="https://github.com/openai/math/blob/main/lean/docs/032.md">Lean note</a></td></tr>
+        <tr><td>Reception: "No independent confirmation exists yet" (press, 7 Oct 2026); a survey of the release says it does "not independently establish priority or certify the underlying proofs"; one later preprint cites it as proved</td><td><span class="badge">claimed, not yet verified</span></td><td><a class="link" href="https://pasqualepillitteri.it/en/news/21359/openai-millennium-problems-riemann-hodge">Pillitteri</a>; Xie, <a class="link" href="https://arxiv.org/abs/2610.17090">arXiv:2610.17090</a>; Broe–Jiang, <a class="link" href="https://arxiv.org/abs/2611.30237">arXiv:2611.30237</a></td></tr>
+        <tr><td>Three companion manuscripts withdrawn (7 Oct 2026): Weil classes on split abelian eightfolds, for a sign error, and two that depend on it; the withdrawal "concerns the proof", not the statements</td><td><span class="badge badge-warn">withdrawn</span></td><td>openai/math <a class="link" href="https://raw.githubusercontent.com/openai/math/main/history.md">changelog</a>; <a class="link" href="https://raw.githubusercontent.com/openai/math/main/preprints/Algebraicity-of-Weil-classes-on-split-abelian-eightfolds-September-18-2026/README.md">eightfolds README</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 class="h3">The obstruction</h3>
+  <div class="table-wrap">
+    <table data-table>
+      <thead><tr><th>claim</th><th>status</th><th>source</th></tr></thead>
+      <tbody>
+        <tr><td>"Progress is blocked by a lack of methods to construct interesting algebraic cycles"; the conjecture is not known even for the Künneth components of the diagonal</td><td><span class="badge badge-warn">open</span></td><td>Deligne, official problem description</td></tr>
+        <tr><td>Analytic methods work equally on Kähler manifolds, where the statement is false, which "makes not very plausible a solution of the Hodge conjecture by analytic methods"</td><td><span class="badge badge-warn">open</span></td><td>Voisin, survey</td></tr>
+        <tr><td>Gauge theory reaches cycles only from bundles already holomorphic (Donaldson–Uhlenbeck–Yau; Tian's bubbling loci); Tian calls the link to Hodge "plausible" and proves no case</td><td><span class="badge badge-info">literature sweep</span></td><td>Donaldson, <a class="link" href="https://www.ma.imperial.ac.uk/~skdona/EMP.PDF">survey</a>; Tian, <a class="link" href="https://arxiv.org/abs/math/0010015">arXiv:math/0010015</a>; swept 2026-12-08</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 class="h3">Bridges to BSD</h3>
+  <div class="table-wrap">
+    <table data-table>
+      <thead><tr><th>claim</th><th>status</th><th>source</th></tr></thead>
+      <tbody>
+        <tr><td>Over a function field over F<sub>q</sub>: Tate's conjecture for divisors on a fibred surface ⇔ BSD for the Jacobian of its generic fibre</td><td><span class="badge badge-ok">proved</span></td><td>Tate, Milne and others, as stated in Poonen, <a class="link" href="https://math.mit.edu/~poonen/slides/tate2025.pdf">slides</a> (2025); Ulmer, <a class="link" href="https://arxiv.org/abs/1101.1939">arXiv:1101.1939</a></td></tr>
+        <tr><td>There, rank ≥ 2 is reached by construction: explicit points generate a finite-index subgroup of rank d − 2 for one curve over F<sub>p</sub>(t<sup>1/d</sup>)</td><td><span class="badge badge-ok">proved</span></td><td>Ulmer, arXiv:1101.1939</td></tr>
+        <tr><td>Hodge for CM abelian varieties over C implies Tate for abelian varieties over finite fields</td><td><span class="badge badge-ok">proved</span></td><td>Milne, <a class="link" href="https://www.jmilne.org/math/articles/1999bP.pdf">"Lefschetz motives and the Tate conjecture"</a> (1999), Thm 7.1</td></tr>
+        <tr><td>Tate, and Hodge, describe the image of the cycle class map; Beilinson–Bloch, whose case "abelian variety, codimension 1" is rank BSD, its kernel. Broe states it for Tate; the Hodge half is the survey's inference</td><td><span class="badge badge-info">inference here</span></td><td>Broe, <a class="link" href="https://arxiv.org/abs/2505.00696">arXiv:2505.00696</a></td></tr>
+        <tr><td>Beilinson–Bloch over number fields: "In general both sides are only conditionally defined"; every proved case listed in 2021 is order 1 ⇒ rank ≥ 1</td><td><span class="badge badge-warn">conjecture</span></td><td>Chao Li, <a class="link" href="https://www.math.columbia.edu/~chaoli/BB.pdf">slides</a> (2021); Broe, arXiv:2505.00696</td></tr>
+        <tr><td>No source read states a proved implication from Hodge over C to BSD over a number field, or builds points or cycles when an L-function vanishes to order ≥ 2</td><td><span class="badge badge-info">literature sweep</span></td><td>swept 2026-12-08</td></tr>
       </tbody>
     </table>
   </div>

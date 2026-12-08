@@ -2,7 +2,7 @@
 
 ```stele
 kind: system
-purpose: open problems in mathematics probed by computation — Birch–Swinnerton-Dyer modelled, each figure computed, each number checked against published values; Yang–Mills and Hodge stated, surveys under way
+purpose: open problems in mathematics probed by computation — Birch–Swinnerton-Dyer modelled, each figure computed, each number checked against published values; Yang–Mills and Hodge stated and surveyed
 commands:
   check: mise run check
   docs: mise run docs
