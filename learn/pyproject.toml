@@ -1,0 +1,76 @@
+[project]
+name = "learn"
+version = "0.1.0"
+description = "Teach a machine to look: predict where an elliptic curve's Mordell–Weil generators sit on its real torus from L-function data alone"
+license = "MIT"
+requires-python = ">=3.13"
+dependencies = ["cypari2", "numpy"]
+
+[dependency-groups]
+dev = ["mypy", "pytest", "pytest-cov", "ruff"]
+
+[tool.coverage.report]
+fail_under = 100
+show_missing = true
+
+[tool.coverage.run]
+branch = true
+source = ["learn"]
+
+[tool.mypy]
+files = ["learn", "tests"]
+strict = true
+
+[[tool.mypy.overrides]]
+# cypari2 ships no type information; its calls are typed at our boundary in learn/curve.py. (2026-12-08)
+ignore_missing_imports = true
+module = ["cypari2"]
+
+[tool.pytest.ini_options]
+addopts = "--cov --cov-report=term-missing --strict-markers"
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+# the width of bsd/*.ts's doc comments
+line-length = 120
+
+[tool.ruff.format]
+quote-style = "single"
+
+[tool.ruff.lint]
+ignore = [
+  # COM812 and ISC001 conflict with the formatter, which owns trailing commas and string joins. (2026-12-08)
+  "COM812",
+  # the licence is LICENSE.md at the root; no file in the repo carries a header. (2026-12-08)
+  "CPY001",
+  # D203/D213 contradict D211/D212, which are kept: no blank line before a class docstring, summary on the first line. (2026-12-08)
+  "D203",
+  "D213",
+  # a docstring names what a function gives, a noun phrase, as bsd/*.ts's doc comments do. (2026-12-08)
+  "D401",
+  "ISC001",
+  # the mathematics' own notation: −, ×, ′ and ≤ in docstrings and comments are the characters meant. (2026-12-08)
+  "RUF002",
+  "RUF003",
+]
+select = ["ALL"]
+
+[tool.ruff.lint.flake8-quotes]
+inline-quotes = "single"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = [
+  # a test's name is its sentence; a docstring would repeat it. (2026-12-08)
+  "D100",
+  "D103",
+  # the published values a test checks are the content, not constants to name. (2026-12-08)
+  "PLR2004",
+  # pytest's bare assert is how a test states its claim. (2026-12-08)
+  "S101",
+]
+
+[tool.uv]
+# mise pins the interpreter; uv must not fetch another. (2026-12-08)
+python-downloads = "never"
+python-preference = "only-system"

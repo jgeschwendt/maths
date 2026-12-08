@@ -1,3 +1,9 @@
 .DS_Store
+__pycache__/
+learn/.coverage
+learn/.mypy_cache/
+learn/.pytest_cache/
+learn/.ruff_cache/
+learn/.venv/
 node_modules/
 probe/target/

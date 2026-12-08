@@ -31,6 +31,10 @@ jobs:
       - run: mise x -- cargo fmt --manifest-path probe/Cargo.toml --check
       - run: mise x -- cargo clippy --manifest-path probe/Cargo.toml --all-targets -- -D warnings
       - run: mise x -- cargo llvm-cov --manifest-path probe/Cargo.toml --fail-uncovered-lines 0
+      - run: mise x -- uv --directory learn run --locked ruff format --check
+      - run: mise x -- uv --directory learn run --locked ruff check
+      - run: mise x -- uv --directory learn run --locked mypy
+      - run: mise x -- uv --directory learn run --locked pytest
       - run: mise x -- bun test --coverage
       # stele graph gate (check → emit --check). NEVER `stele build` in CI: it is
       # the sole writer of .stele/graph.lock and would launder a stale lock green.
