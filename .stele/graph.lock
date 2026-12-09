@@ -8,42 +8,42 @@
     },
     "explore-derivative": {
       "file": "docs/bsd.html",
-      "line": 306,
+      "line": 315,
       "node": "docs"
     },
     "explore-family": {
       "file": "docs/bsd.html",
-      "line": 322,
+      "line": 331,
       "node": "docs"
     },
     "explore-hands": {
       "file": "docs/bsd.html",
-      "line": 379,
+      "line": 388,
       "node": "docs"
     },
     "explore-kolyvagin": {
       "file": "docs/bsd.html",
-      "line": 463,
+      "line": 472,
       "node": "docs"
     },
     "explore-learn": {
       "file": "docs/bsd.html",
-      "line": 398,
+      "line": 407,
       "node": "docs"
     },
     "explore-sister": {
       "file": "docs/bsd.html",
-      "line": 361,
+      "line": 370,
       "node": "docs"
     },
     "open-step": {
       "file": "docs/bsd.html",
-      "line": 912,
+      "line": 988,
       "node": "docs"
     },
     "reproduce": {
       "file": "docs/bsd.html",
-      "line": 1042,
+      "line": 1118,
       "node": "docs"
     },
     "status": {
@@ -106,6 +106,7 @@
         "kato": "mise run kato",
         "kolyvagin": "mise run kolyvagin",
         "learn": "mise run learn",
+        "mazur-tate": "mise run mazur-tate",
         "rebuild": "mise run rebuild",
         "size": "mise run size"
       },
@@ -120,7 +121,7 @@
       },
       "id": "learn",
       "kind": "container",
-      "purpose": "where a curve's generators sit on its real torus, from L-data alone; which line Kolyvagin's and Kato's classes pick at rank 2, E(Q) from the shadows, its size from BSD; PARI, numpy, mise, uv",
+      "purpose": "generators on the real torus from L-data; the lines Kolyvagin's and Kato's classes pick at rank 2, E(Q) from the shadows, its size from BSD; Mazur–Tate's leading term; PARI, numpy, mise, uv",
       "source": "learn/AGENTS.md"
     },
     "probe": {

@@ -9,6 +9,7 @@ import { kolyvagin } from './figure-kolyvagin.ts';
 import { learn } from './figure-learn.ts';
 import { machineRank1 } from './figure-machine-rank1.ts';
 import { machineRank2 } from './figure-machine-rank2.ts';
+import { mazurTate } from './figure-mazur-tate.ts';
 import { measures } from './figure-measures.ts';
 import { pointsRank0 } from './figure-points-rank0.ts';
 import { pointsRank1 } from './figure-points-rank1.ts';
@@ -34,6 +35,7 @@ const figures: Readonly<Record<string, () => string>> = {
   learn,
   'machine-rank1': machineRank1,
   'machine-rank2': machineRank2,
+  'mazur-tate': mazurTate,
   measures,
   'points-rank0': pointsRank0,
   'points-rank1': pointsRank1,
