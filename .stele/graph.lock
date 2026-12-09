@@ -8,42 +8,42 @@
     },
     "explore-derivative": {
       "file": "docs/bsd.html",
-      "line": 300,
+      "line": 304,
       "node": "docs"
     },
     "explore-family": {
       "file": "docs/bsd.html",
-      "line": 316,
+      "line": 320,
       "node": "docs"
     },
     "explore-hands": {
       "file": "docs/bsd.html",
-      "line": 373,
+      "line": 377,
       "node": "docs"
     },
     "explore-kolyvagin": {
       "file": "docs/bsd.html",
-      "line": 457,
+      "line": 461,
       "node": "docs"
     },
     "explore-learn": {
       "file": "docs/bsd.html",
-      "line": 392,
+      "line": 396,
       "node": "docs"
     },
     "explore-sister": {
       "file": "docs/bsd.html",
-      "line": 355,
+      "line": 359,
       "node": "docs"
     },
     "open-step": {
       "file": "docs/bsd.html",
-      "line": 839,
+      "line": 897,
       "node": "docs"
     },
     "reproduce": {
       "file": "docs/bsd.html",
-      "line": 969,
+      "line": 1027,
       "node": "docs"
     },
     "status": {
@@ -103,6 +103,7 @@
       "claims": [],
       "commands": {
         "check": "mise run check",
+        "kato": "mise run kato",
         "kolyvagin": "mise run kolyvagin",
         "learn": "mise run learn",
         "rebuild": "mise run rebuild",
@@ -119,7 +120,7 @@
       },
       "id": "learn",
       "kind": "container",
-      "purpose": "where a curve's generators sit on its real torus, from L-data alone; which line Kolyvagin's classes pick at rank 2, E(Q) from their shadows and its size from BSD; PARI and numpy under mise and uv",
+      "purpose": "where a curve's generators sit on its real torus, from L-data alone; which line Kolyvagin's and Kato's classes pick at rank 2, E(Q) from the shadows, its size from BSD; PARI, numpy, mise, uv",
       "source": "learn/AGENTS.md"
     },
     "probe": {
