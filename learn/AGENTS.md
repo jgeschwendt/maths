@@ -11,6 +11,7 @@ commands:
   mazur-tate: mise run mazur-tate
   rebuild: mise run rebuild
   size: mise run size
+  two-primes: mise run two-primes
 ```
 
 | where                       | what                                                                                                                                                                                                 |
@@ -34,6 +35,7 @@ commands:
 | `kolyvagin/stein.py`        | Stein's published classes (2011 preprint, Tables 8.2–8.4) as printed                                                                                                                               |
 | `kolyvagin/run.py`          | the experiment: every Kolyvagin prime to a bound on the rank-2 curves in `CURVES`, cached per (curve, D, ℓ) in `~/.cache/maths/kolyvagin`; `mise run kolyvagin` writes `kolyvagin/classes.tsv`, `stein.tsv`, `summary.json`, which `bsd/figure-kolyvagin.ts` draws |
 | `mazurtate/leading.py`      | Mazur–Tate's refined conjecture at prime level ℓ ∤ N, its own package since it shares no machinery with Heegner points or shadows: Θ_ℓ's class in I^r/I^{r+1} from PARI's modular symbols against (−1)^{r+1}·j·det of the pairing by Portillo-Bobadilla's (18); the symbols' normalisation and the pairing's checks (`leading.json`); `mise run mazur-tate`, which `bsd/figure-mazur-tate.ts` draws |
+| `mazurtate/pairs.py`        | the same at S = ℓ₁ℓ₂ on five rank-2 curves, Tamagawa product and torsion included: Θ_S's mixed coefficient in I²/I³ against u·[det(Φ₁ + Φ₂) − det Φ₁ − det Φ₂], Φ_ℓ = ⟨x, c·N·y⟩, u = Ш/(c·T²) fixed in advance; the symbols from a table of Manin symbols, all a at once in numpy; the lemma on Φ_ℓ mod p; the lines ker(E(Q)/p → E(F_ℓ)/p) on 389a1 against the mixed coefficients mod p (`pairs.json`); `mise run two-primes`, which `bsd/figure-two-primes.ts` draws |
 | `results.json`, `positions.tsv` | the committed summary of the last `mise run learn`; `bsd/figure-learn.ts` draws `positions.tsv` and the scores into `docs/bsd.html`                                                             |
 | `tests/`                    | the gate's checks on `tests/allgens.txt`, lines of Cremona's table: 100 % lines and branches or `mise run check` fails                                                                          |
 
