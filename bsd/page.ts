@@ -19,6 +19,7 @@ import { shadow } from './figure-shadow.ts';
 import { sisterWorld } from './figure-sister.ts';
 import { size } from './figure-size.ts';
 import { twists } from './figure-twists.ts';
+import { twoPrimes } from './figure-two-primes.ts';
 
 /**
 Every computed figure by the id of its markers in docs/bsd.html
@@ -45,6 +46,7 @@ const figures: Readonly<Record<string, () => string>> = {
   'sister-world': sisterWorld,
   size,
   twists,
+  'two-primes': twoPrimes,
 };
 
 /**

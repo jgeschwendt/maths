@@ -11,7 +11,9 @@ The algebraic side, after Tan (Ann. Inst. Fourier 45, 1995, Def. 2.14 and (36)) 
 trivial torsion, Tamagawa number 1 and analytic Sha 1: j·det(log⟨P_i, Q_k⟩), with P_i a basis of E(Q), Q_k a basis
 of the kernel of E(Q) → E(F_ℓ), j the order of the cokernel, and ⟨P, Q⟩ ∈ F_ℓ^×/±1 the Mazur–Tate pairing by
 Portillo-Bobadilla's (18) (arXiv:1709.01204), d(P′ + P)·d(P′ + Q)/(d(P′)·d(P′ + P + Q)) mod ℓ, d the square root of
-the denominator of x and P′ any point that keeps every term defined; log is to the base g, mod n.
+the denominator of x and P′ any point that keeps every term defined; log is to the base g, mod n. The restriction
+to Tamagawa number 1 is needed: when it is c > 1, (18) at a Q outside the identity component at a bad prime moves
+with P′ (446d1, at 21 of the 28 primes 5 ≤ ℓ ≤ 113), and `pairs` pairs against c·Q instead.
 
 The identity tested: Θ_ℓ ∈ I^r, with class (−1)^{r+1}·j·det. The sign is not taken from a source, since the
 restatements differ in convention (1 − σ or σ − 1, the Artin map's orientation): (−1)^{r+1} is the sign the data
