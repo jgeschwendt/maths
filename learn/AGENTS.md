@@ -2,12 +2,13 @@
 
 ```stele
 kind: container
-purpose: where a curve's generators sit on its real torus, from L-data alone; which line Kolyvagin's classes pick at rank 2, and E(Q) rebuilt from their shadows; PARI and numpy under mise and uv
+purpose: where a curve's generators sit on its real torus, from L-data alone; which line Kolyvagin's classes pick at rank 2, E(Q) from their shadows and its size from BSD; PARI and numpy under mise and uv
 commands:
   check: mise run check
   kolyvagin: mise run kolyvagin
   learn: mise run learn
   rebuild: mise run rebuild
+  size: mise run size
 ```
 
 | where                       | what                                                                                                                                                                                                 |
@@ -25,6 +26,8 @@ commands:
 | `kolyvagin/shadow.py`       | 389a1's predicted line, the kernel of E(Q)/p → E(F_ℓ²)/p, at every Kolyvagin prime below 2000 for p = 3 and 5; `mise run kolyvagin` writes `kolyvagin/shadow.tsv`, which `bsd/shadow.ts` draws          |
 | `kolyvagin/sieve.py`        | shadows as sieve conditions: E(F_q) walked and labelled by φ_q, the x mod q a class's coset or line allows, the standard sieve, and a CRT search by naive height ≤ h on x = a/s² |
 | `kolyvagin/rebuild.py`      | rebuild E(Q) from shadows alone: the derived points at split primes (`shadows.tsv`), blind against standard against conditioned search per height (`ladder.tsv`), a basis from the conditioned points and the BSD regulator (`rebuild.json`); `mise run rebuild`, which `bsd/figure-rebuild.ts` draws; Cremona's generators only judge, their naive heights in `generators.tsv` |
+| `kolyvagin/size.py`         | give the shadows a size: R·\|Sha\| from L″(1), the Cremona–Prickett–Siksek bound on naive minus canonical height, every rational point to the naive height those two fix, and the reduced basis among them (`size.json`); the lattice in that basis with the shadows' lines marked (`size.tsv`); `mise run size`, which `bsd/figure-size.ts` draws; Cremona's generators only judge |
+| `kolyvagin/padic.py`        | the p-adic regulators p-adic BSD predicts from `ellpadicbsd`, at good ordinary p, against pairs of points on the basis `size.py` finds: the height matrix moves with the basis, its determinant reads the index (`padic.json`); `mise run size` |
 | `kolyvagin/stein.py`        | Stein's published classes (2011 preprint, Tables 8.2–8.4) as printed                                                                                                                               |
 | `kolyvagin/run.py`          | the experiment: every Kolyvagin prime to a bound on the rank-2 curves in `CURVES`, cached per (curve, D, ℓ) in `~/.cache/maths/kolyvagin`; `mise run kolyvagin` writes `kolyvagin/classes.tsv`, `stein.tsv`, `summary.json`, which `bsd/figure-kolyvagin.ts` draws |
 | `results.json`, `positions.tsv` | the committed summary of the last `mise run learn`; `bsd/figure-learn.ts` draws `positions.tsv` and the scores into `docs/bsd.html`                                                             |
