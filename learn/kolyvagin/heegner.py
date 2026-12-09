@@ -13,7 +13,7 @@ import math
 from collections.abc import Callable, Iterator, Sequence
 from dataclasses import dataclass
 from itertools import product
-from typing import Any
+from typing import Any, cast
 
 import cypari2
 
@@ -56,6 +56,19 @@ class Field:
     x: Gen
     y: Gen
     z: Gen
+
+
+type Image = tuple[int, int] | None  # a point of E(F_q) as (x, y), None the point at infinity
+
+
+@dataclass(frozen=True)
+class Shadow:
+    """The derived point D_ℓ·y_ℓ at split primes q: its image in E(F_q) at a prime above each, and the trace check."""
+
+    images: tuple[Image, ...]
+    p: int
+    primes: tuple[int, ...]
+    traces_vanish: bool
 
 
 @dataclass(frozen=True)
@@ -164,9 +177,12 @@ def functional(eq: Gen, p: int) -> Callable[[Gen], int] | None:
     return value
 
 
-def derived(f: Field, basis: Sequence[Gen], p: int, count: int) -> Derived:
-    """The derived class from `count` split primes with a cyclic p-part: rows (P, Q, P_ℓ) under each functional."""
-    rows: list[tuple[int, int, int]] = []
+def shadow(f: Field, p: int, count: int) -> Shadow:
+    """The derived point D_ℓ·y_ℓ reduced at the first `count` split primes q where E(F_q)'s p-part is cyclic.
+
+    Only E, K_ℓ and the Heegner point enter: no point of E(Q) is used.
+    """
+    images: list[Image] = []
     used: list[int] = []
     traces = True
     bad = int(pari.ellglobalred(f.e)[0]) * p
@@ -174,10 +190,8 @@ def derived(f: Field, basis: Sequence[Gen], p: int, count: int) -> Derived:
     bad *= math.prod(int(pari.denominator(pari.content(pari.lift(a)))) for a in (f.x, f.y, f.z, sigma))
     for q, roots in split_primes(f, 5, bad):
         eq = pari.ellinit(f.e, q)
-        value = functional(eq, p)
-        if value is None:
+        if functional(eq, p) is None:
             continue
-        one = pari.Mod(1, q)
         rho, total, weighted = roots[0], pari([0]), pari([0])
         for i in range(f.ell + 1):
             point = [at(f.x, rho), at(f.y, rho)]
@@ -185,16 +199,32 @@ def derived(f: Field, basis: Sequence[Gen], p: int, count: int) -> Derived:
             weighted = pari.elladd(eq, weighted, pari.ellmul(eq, point, i))
             rho = at(sigma, rho)
         traces = traces and len(total) == 1
-        rows.append((value(REDUCE(basis[0], one, q)), value(REDUCE(basis[1], one, q)), value(weighted)))
+        images.append(None if len(weighted) == 1 else (int(pari.lift(weighted[0])), int(pari.lift(weighted[1]))))
         used.append(q)
-        if len(rows) == count:
-            return Derived(
-                primes=tuple(used),
-                rows=tuple(rows),
-                solutions=tuple(fp.solutions(rows, p)),
-                traces_vanish=traces,
-            )
+        if len(used) == count:
+            return Shadow(images=tuple(images), p=p, primes=tuple(used), traces_vanish=traces)
     raise AssertionError  # pragma: no cover
+
+
+def lift(image: Image, q: int) -> Gen:
+    """A shadow's image as a point of E(F_q)."""
+    return pari([0]) if image is None else pari([pari.Mod(image[0], q), pari.Mod(image[1], q)])
+
+
+def derived(f: Field, basis: Sequence[Gen], p: int, count: int) -> Derived:
+    """The derived class from `count` split primes with a cyclic p-part: rows (P, Q, P_ℓ) under each functional."""
+    s = shadow(f, p, count)
+    rows: list[tuple[int, int, int]] = []
+    for q, image in zip(s.primes, s.images, strict=True):
+        value = cast('Callable[[Gen], int]', functional(pari.ellinit(f.e, q), p))  # shadow kept only q where it is
+        one = pari.Mod(1, q)
+        rows.append((value(REDUCE(basis[0], one, q)), value(REDUCE(basis[1], one, q)), value(lift(image, q))))
+    return Derived(
+        primes=s.primes,
+        rows=tuple(rows),
+        solutions=tuple(fp.solutions(rows, p)),
+        traces_vanish=s.traces_vanish,
+    )
 
 
 def divisible(ef: Gen, p: int) -> Callable[[Gen], bool]:

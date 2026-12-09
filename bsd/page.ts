@@ -12,6 +12,7 @@ import { measures } from './figure-measures.ts';
 import { pointsRank0 } from './figure-points-rank0.ts';
 import { pointsRank1 } from './figure-points-rank1.ts';
 import { pointsRank2 } from './figure-points-rank2.ts';
+import { rebuild } from './figure-rebuild.ts';
 import { shadow } from './figure-shadow.ts';
 import { sisterWorld } from './figure-sister.ts';
 import { twists } from './figure-twists.ts';
@@ -34,6 +35,7 @@ const figures: Readonly<Record<string, () => string>> = {
   'points-rank0': pointsRank0,
   'points-rank1': pointsRank1,
   'points-rank2': pointsRank2,
+  rebuild,
   shadow,
   'sister-world': sisterWorld,
   twists,
