@@ -62,3 +62,11 @@ run = [
   "run-loaded --reason \"kolyvagin rebuild: shadows per (curve, D, ℓ), then the searches\" --for 30 -- uv --directory learn run --locked python -m kolyvagin.rebuild --data ~/.cache/maths/ecdata/allgens.00000-09999 --out kolyvagin --cache ~/.cache/maths/kolyvagin/shadow",
   "bunx oxfmt learn/kolyvagin/rebuild.json",
 ]
+
+[tasks.size]
+description = "fetch Cremona's allgens below conductor 80 000, then give the shadows a size: from L″(1) and a height-difference bound, list every rational point to an explicit naive height and return a basis of E(Q), on the rank-2 curves of `mise run rebuild` and on 27971a1 and 71289b1, the shadows of learn/kolyvagin/shadows.tsv set beside it; then the p-adic regulators p-adic BSD predicts, against pairs of points; writes learn/kolyvagin/size.json, size.tsv and padic.json"
+run = [
+  "learn/fetch.sh ~/.cache/maths/ecdata 8",
+  "run-loaded --reason \"kolyvagin size: every rational point to the BSD bound, then p-adic L-functions\" --for 30 -- sh -c 'uv --directory learn run --locked python -m kolyvagin.size --data ~/.cache/maths/ecdata/allgens.00000-09999 ~/.cache/maths/ecdata/allgens.20000-29999 ~/.cache/maths/ecdata/allgens.70000-79999 --out kolyvagin && uv --directory learn run --locked python -m kolyvagin.padic --data ~/.cache/maths/ecdata/allgens.00000-09999 --out kolyvagin'",
+  "bunx oxfmt learn/kolyvagin/size.json learn/kolyvagin/padic.json",
+]

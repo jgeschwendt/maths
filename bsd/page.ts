@@ -15,6 +15,7 @@ import { pointsRank2 } from './figure-points-rank2.ts';
 import { rebuild } from './figure-rebuild.ts';
 import { shadow } from './figure-shadow.ts';
 import { sisterWorld } from './figure-sister.ts';
+import { size } from './figure-size.ts';
 import { twists } from './figure-twists.ts';
 
 /**
@@ -38,6 +39,7 @@ const figures: Readonly<Record<string, () => string>> = {
   rebuild,
   shadow,
   'sister-world': sisterWorld,
+  size,
   twists,
 };
 
