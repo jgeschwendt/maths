@@ -77,7 +77,8 @@
       },
       "id": "/",
       "kind": "system",
-      "purpose": "open problems in mathematics probed by computation — Birch–Swinnerton-Dyer modelled, each figure computed, each number checked against published values; Yang–Mills and Hodge stated and surveyed"
+      "purpose": "open problems in mathematics probed by computation — Birch–Swinnerton-Dyer modelled, each figure computed, each number checked against published values; Yang–Mills and Hodge stated and surveyed",
+      "source": "AGENTS.md"
     },
     "docs": {
       "budget": null,
@@ -94,7 +95,8 @@
       },
       "id": "docs",
       "kind": "container",
-      "purpose": "the site (GitHub Pages), the only prose source — `index.html` the cover; `bsd.html` BSD in computed figures, claim statuses, the open step; `yang-mills.html`, `hodge.html` the statement and status"
+      "purpose": "the site (GitHub Pages), the only prose source — `index.html` the cover; `bsd.html` BSD in computed figures, claim statuses, the open step; `yang-mills.html`, `hodge.html` the statement and status",
+      "source": "docs/AGENTS.md"
     },
     "learn": {
       "budget": null,
@@ -115,7 +117,8 @@
       },
       "id": "learn",
       "kind": "container",
-      "purpose": "where a curve's generators sit on its real torus, from L-data alone; which line Kolyvagin's classes pick at rank 2; PARI and numpy under mise and uv; `mise run learn`, `mise run kolyvagin`"
+      "purpose": "where a curve's generators sit on its real torus, from L-data alone; which line Kolyvagin's classes pick at rank 2; PARI and numpy under mise and uv; `mise run learn`, `mise run kolyvagin`",
+      "source": "learn/AGENTS.md"
     },
     "probe": {
       "budget": null,
@@ -134,8 +137,9 @@
       },
       "id": "probe",
       "kind": "container",
-      "purpose": "the Rust probe — exact L-polynomials of Ulmer's curve and its quadratic twists over F5(t), their BSD invariants and Yun–Zhang's self-intersection; `mise run docs` writes `bsd/twists.tsv`"
+      "purpose": "the Rust probe — exact L-polynomials of Ulmer's curve and its quadratic twists over F5(t), their BSD invariants and Yun–Zhang's self-intersection; `mise run docs` writes `bsd/twists.tsv`",
+      "source": "probe/AGENTS.md"
     }
   },
-  "version": 2
+  "version": 3
 }
