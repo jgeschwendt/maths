@@ -1,6 +1,7 @@
 [tools]
 "aqua:taiki-e/cargo-llvm-cov" = "0.9.1"
 bun = "1.4.4"
+"github:jgeschwendt/stele" = "0.4.0"
 # hk runs the pre-push gate (hk.pkl); `hk install --mise` wires it
 hk = { version = "2.12.0", workflow = "release.yml" }
 # the oxlint and oxfmt launchers run under node
