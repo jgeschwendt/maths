@@ -2,11 +2,12 @@
 
 ```stele
 kind: container
-purpose: where a curve's generators sit on its real torus, from L-data alone; which line Kolyvagin's classes pick at rank 2; PARI and numpy under mise and uv; `mise run learn`, `mise run kolyvagin`
+purpose: where a curve's generators sit on its real torus, from L-data alone; which line Kolyvagin's classes pick at rank 2, and E(Q) rebuilt from their shadows; PARI and numpy under mise and uv
 commands:
   check: mise run check
   kolyvagin: mise run kolyvagin
   learn: mise run learn
+  rebuild: mise run rebuild
 ```
 
 | where                       | what                                                                                                                                                                                                 |
@@ -22,6 +23,8 @@ commands:
 | `kolyvagin/fp.py`           | linear algebra over F_p by enumeration: solutions, kernels, lines normalised to a:b                                                                                                                  |
 | `kolyvagin/heegner.py`      | Heegner points of conductor ℓ numerically, K_ℓ recognised exactly, σ of order ℓ + 1, the derived class read off at split primes; the local kernel on E(Q)/p and the twist generator's test at ℓ       |
 | `kolyvagin/shadow.py`       | 389a1's predicted line, the kernel of E(Q)/p → E(F_ℓ²)/p, at every Kolyvagin prime below 2000 for p = 3 and 5; `mise run kolyvagin` writes `kolyvagin/shadow.tsv`, which `bsd/shadow.ts` draws          |
+| `kolyvagin/sieve.py`        | shadows as sieve conditions: E(F_q) walked and labelled by φ_q, the x mod q a class's coset or line allows, the standard sieve, and a CRT search by naive height ≤ h on x = a/s² |
+| `kolyvagin/rebuild.py`      | rebuild E(Q) from shadows alone: the derived points at split primes (`shadows.tsv`), blind against standard against conditioned search per height (`ladder.tsv`), a basis from the conditioned points and the BSD regulator (`rebuild.json`); `mise run rebuild`, which `bsd/figure-rebuild.ts` draws; Cremona's generators only judge, their naive heights in `generators.tsv` |
 | `kolyvagin/stein.py`        | Stein's published classes (2011 preprint, Tables 8.2–8.4) as printed                                                                                                                               |
 | `kolyvagin/run.py`          | the experiment: every Kolyvagin prime to a bound on the rank-2 curves in `CURVES`, cached per (curve, D, ℓ) in `~/.cache/maths/kolyvagin`; `mise run kolyvagin` writes `kolyvagin/classes.tsv`, `stein.tsv`, `summary.json`, which `bsd/figure-kolyvagin.ts` draws |
 | `results.json`, `positions.tsv` | the committed summary of the last `mise run learn`; `bsd/figure-learn.ts` draws `positions.tsv` and the scores into `docs/bsd.html`                                                             |
@@ -31,7 +34,7 @@ commands:
 
 - Inputs never touch the generators, the regulator or the BSD value of Sha; a new input says in `curve.py` why it is on the L-side.
 - The split is by family (isogeny class joined with every class sharing a j-invariant), never by curve.
-- `mise run kolyvagin` loads the machine too, under `run-loaded` at 30 minutes a slot; run it again and it resumes from the per-case JSON.
+- `mise run kolyvagin` loads the machine too, under `run-loaded` at 30 minutes a slot; run it again and it resumes from the per-case JSON. `mise run rebuild` does the same with its own cache, `~/.cache/maths/kolyvagin/shadow`.
 - `mise run learn` loads the machine (PARI over every class to conductor 100 000, then training) and runs under `run-loaded`, which lowers its priority and stops it at 30 minutes; run it again and it resumes from the per-file caches. After it, `mise run docs` redraws the page.
 
 <!-- @stele --><!-- @end -->

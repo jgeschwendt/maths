@@ -8,7 +8,7 @@ computed here from Heegner points) and `stein.tsv` (Stein's published classes, e
 import argparse
 import json
 import time
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 from functools import cache
@@ -109,11 +109,16 @@ def compute(line: str, d: int, ell: int, ps: Sequence[int]) -> dict[str, Any]:
     return out
 
 
-def cached(path: Path, line: str, d: int, ell: int, ps: Sequence[int]) -> dict[str, Any]:
-    """`compute`, read from `path` when an earlier run wrote it; written whole or not at all, so a kill is safe."""
+type Compute = Callable[[str, int, int, Sequence[int]], dict[str, Any]]
+
+
+def cached(  # noqa: PLR0913, PLR0917 — the case's four coordinates and what computes it, positional for pool.map (2026-12-08)
+    path: Path, line: str, d: int, ell: int, ps: Sequence[int], fn: Compute = compute
+) -> dict[str, Any]:
+    """`fn`, read from `path` when an earlier run wrote it; written whole or not at all, so a kill is safe."""
     if not path.exists():
         part = path.with_suffix('.part')
-        part.write_text(json.dumps(compute(line, d, ell, ps)))
+        part.write_text(json.dumps(fn(line, d, ell, ps)))
         part.replace(path)
     result: dict[str, Any] = json.loads(path.read_text())
     return result
@@ -202,6 +207,28 @@ def consistent(rows_: Sequence[str]) -> dict[str, bool]:
     }
 
 
+type Job = tuple[Path, str, int, int, list[int]]
+
+
+def cases(lines: dict[str, str], curves: str, count: int, cache: Path) -> list[Job]:
+    """Every (curve, D, ℓ) for `curves` as label:bound,…, with its cache path and its primes p; small ℓ first.
+
+    Small ℓ first, so a slot that ends early has finished the most cases.
+    """
+    jobs = []
+    for spec in curves.split(','):
+        label, bound = spec.split(':')
+        curve = parse(lines[label])
+        bad = int(pari.ellglobalred(pari.ellinit(list(curve.ainvs)))[0])
+        for d in heegner_discriminants(lines[label], count):
+            e = context(lines[label], d).e
+            ells = sorted({ell for p in PRIMES for ell in kolyvagin_primes(e, d, p, int(bound), bad * -d)})
+            for ell in ells:
+                ps = [p for p in PRIMES if ell in kolyvagin_primes(e, d, p, int(bound), bad * -d)]
+                jobs.append((cache / f'{label}_{-d}_{ell}.json', lines[label], d, ell, ps))
+    return sorted(jobs, key=lambda job: job[3])
+
+
 def main(argv: Sequence[str] | None = None) -> None:
     """Run the experiment and write classes.tsv, stein.tsv and summary.json."""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -216,18 +243,7 @@ def main(argv: Sequence[str] | None = None) -> None:
     lines = {parse(line).label: line for line in args.data.read_text().splitlines()}
     args.cache.mkdir(parents=True, exist_ok=True)
     args.out.mkdir(parents=True, exist_ok=True)
-    jobs = []
-    for spec in args.curves.split(','):
-        label, bound = spec.split(':')
-        curve = parse(lines[label])
-        bad = int(pari.ellglobalred(pari.ellinit(list(curve.ainvs)))[0])
-        for d in heegner_discriminants(lines[label], args.discriminants):
-            e = context(lines[label], d).e
-            ells = sorted({ell for p in PRIMES for ell in kolyvagin_primes(e, d, p, int(bound), bad * -d)})
-            for ell in ells:
-                ps = [p for p in PRIMES if ell in kolyvagin_primes(e, d, p, int(bound), bad * -d)]
-                jobs.append((args.cache / f'{label}_{-d}_{ell}.json', lines[label], d, ell, ps))
-    jobs.sort(key=lambda job: job[3])  # small ℓ first, so a slot that ends early has finished the most cases
+    jobs = cases(lines, args.curves, args.discriminants, args.cache)
     with ProcessPoolExecutor(args.workers) as pool:
         results = list(pool.map(cached, *zip(*jobs, strict=True)))
     table = [HEADER] + [r for job, res in zip(jobs, results, strict=True) for r in rows(job[1], job[2], job[3], res)]

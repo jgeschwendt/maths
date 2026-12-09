@@ -54,3 +54,11 @@ run = [
   "run-loaded --reason \"learn: PARI over 268k curves, then training\" --for 30 -- uv --directory learn run --locked python -m learn.run --data ~/.cache/maths/ecdata --out .",
   "bunx oxfmt learn/results.json",
 ]
+
+[tasks.rebuild]
+description = "fetch Cremona's allgens below conductor 10 000, then rebuild E(Q) from Kolyvagin shadows alone on the rank-2 curves of `mise run kolyvagin`: blind against standard against shadow-conditioned search, then a basis from the BSD regulator; writes learn/kolyvagin/shadows.tsv, ladder.tsv, generators.tsv and rebuild.json, resuming from ~/.cache/maths/kolyvagin/shadow"
+run = [
+  "learn/fetch.sh ~/.cache/maths/ecdata 1",
+  "run-loaded --reason \"kolyvagin rebuild: shadows per (curve, D, ℓ), then the searches\" --for 30 -- uv --directory learn run --locked python -m kolyvagin.rebuild --data ~/.cache/maths/ecdata/allgens.00000-09999 --out kolyvagin --cache ~/.cache/maths/kolyvagin/shadow",
+  "bunx oxfmt learn/kolyvagin/rebuild.json",
+]
