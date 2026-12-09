@@ -17,9 +17,9 @@ export default defineConfig({
       },
     },
     {
-      files: ['bsd/hands.ts'],
+      files: ['bsd/hands.ts', 'bsd/shadow.ts'],
       rules: {
-        // the figure redraws itself from its own markup of computed numbers, never from input. (2026-11-25)
+        // the figure redraws itself from its own markup of computed numbers, never from input. (2026-11-25; shadow.ts 2026-12-08)
         'unicorn-js/no-unsafe-dom-html': 'off',
       },
     },
