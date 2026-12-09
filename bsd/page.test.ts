@@ -4,11 +4,17 @@ import { figures, page, render } from './page.ts';
 
 const html = await Bun.file(page).text();
 const byText = (x: string, y: string): number => x.localeCompare(y);
+// drawing every figure takes ~1 s idle and passed bun's 5 s default on a loaded machine
+const drawsAll = 30_000;
 
 describe('the page', () => {
-  test('docs/bsd.html is current with its figures: `mise run docs` rewrites it', () => {
-    expect(render(html) === html).toBe(true);
-  });
+  test(
+    'docs/bsd.html is current with its figures: `mise run docs` rewrites it',
+    () => {
+      expect(render(html) === html).toBe(true);
+    },
+    drawsAll,
+  );
 
   test('every computed figure has its markers on the page, and every id on the page is its own', () => {
     const markers = (html.match(/<!-- figure:[\w-]+ -->/gu) ?? []).map((m) => m.slice(12, -4));
@@ -18,11 +24,15 @@ describe('the page', () => {
     expect(unique.size).toBe(ids.length);
   });
 
-  test('a figure draws in the text colour and opacity only: no fixed colour', () => {
-    expect(Object.values(figures).filter((draw) => /#[\da-f]{3}\b|rgb|hsl/iu.test(draw()))).toEqual(
-      [],
-    );
-  });
+  test(
+    'a figure draws in the text colour and opacity only: no fixed colour',
+    () => {
+      expect(
+        Object.values(figures).filter((draw) => /#[\da-f]{3}\b|rgb|hsl/iu.test(draw())),
+      ).toEqual([]);
+    },
+    drawsAll,
+  );
 });
 
 const names = ['bsd.html', 'hodge.html', 'index.html', 'yang-mills.html'];
