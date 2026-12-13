@@ -1,5 +1,6 @@
 import { biggerWorld } from './figure-bigger-world.ts';
 import { clue } from './figure-clue.ts';
+import { darmon, darmonTable } from './figure-darmon.ts';
 import { derivative } from './figure-derivative.ts';
 import { familyDial } from './figure-family.ts';
 import { graphs } from './figure-graphs.ts';
@@ -27,6 +28,8 @@ Every computed figure by the id of its markers in docs/bsd.html
 const figures: Readonly<Record<string, () => string>> = {
   'bigger-world': biggerWorld,
   clue,
+  darmon,
+  'darmon-table': darmonTable,
   derivative,
   'family': familyDial,
   graphs,

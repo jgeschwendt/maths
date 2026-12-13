@@ -1,0 +1,811 @@
+{
+  "census": {
+    "written": "2026-12-09, before any case was computed",
+    "rule": "Write tmp/widen/cases.json: every case of the widened test, by a fixed rule, before anything is computed.\n\nRule: curves 389a1, 433a1, 563a1, 571b1 (rank and generators verified with PARI); every fundamental discriminant\n-3 > D >= -100 with every prime of N split in K; kept only when the repo pipeline supports it (h_K = 1, units +-1:\nheegner.galois insists on [K_ell : Q] = 2(ell + 1) and the Heegner forms give h(D ell^2) = h_K (ell + 1) points) and\nE^D has analytic rank 1 (else there is no R); every prime ell <= 60 inert in K, ell not dividing N; every prime\np >= 3 with p | ell + 1 and p not dividing a_ell.",
+    "cap": {
+      "seconds": 120,
+      "note": "Amended 20:26 after the first two regression groups only (no new case computed): the cap is 120 s of CPU time (RLIMIT_CPU) per (curve, D, ell) class-side run, with a wall backstop of 8x. The host load average was 30-50 from other work, so wall time was not the case's cost (l = 13 took 98 s wall vs 1-2 s earlier). The pairing side is uncapped (under 1 s at l <= 60)."
+    },
+    "cases": [
+      {
+        "curve": "389a1",
+        "d": -7,
+        "ell": 13,
+        "p": 7
+      },
+      {
+        "curve": "389a1",
+        "d": -7,
+        "ell": 41,
+        "p": 7
+      },
+      {
+        "curve": "389a1",
+        "d": -7,
+        "ell": 47,
+        "p": 3
+      },
+      {
+        "curve": "389a1",
+        "d": -7,
+        "ell": 59,
+        "p": 5
+      },
+      {
+        "curve": "389a1",
+        "d": -11,
+        "ell": 2,
+        "p": 3
+      },
+      {
+        "curve": "389a1",
+        "d": -11,
+        "ell": 13,
+        "p": 7
+      },
+      {
+        "curve": "389a1",
+        "d": -11,
+        "ell": 29,
+        "p": 5
+      },
+      {
+        "curve": "389a1",
+        "d": -11,
+        "ell": 41,
+        "p": 7
+      },
+      {
+        "curve": "389a1",
+        "d": -11,
+        "ell": 43,
+        "p": 11
+      },
+      {
+        "curve": "389a1",
+        "d": -19,
+        "ell": 2,
+        "p": 3
+      },
+      {
+        "curve": "389a1",
+        "d": -19,
+        "ell": 13,
+        "p": 7
+      },
+      {
+        "curve": "389a1",
+        "d": -19,
+        "ell": 29,
+        "p": 5
+      },
+      {
+        "curve": "389a1",
+        "d": -19,
+        "ell": 37,
+        "p": 19
+      },
+      {
+        "curve": "389a1",
+        "d": -19,
+        "ell": 41,
+        "p": 7
+      },
+      {
+        "curve": "389a1",
+        "d": -19,
+        "ell": 59,
+        "p": 5
+      },
+      {
+        "curve": "389a1",
+        "d": -67,
+        "ell": 2,
+        "p": 3
+      },
+      {
+        "curve": "389a1",
+        "d": -67,
+        "ell": 11,
+        "p": 3
+      },
+      {
+        "curve": "389a1",
+        "d": -67,
+        "ell": 13,
+        "p": 7
+      },
+      {
+        "curve": "389a1",
+        "d": -67,
+        "ell": 41,
+        "p": 7
+      },
+      {
+        "curve": "389a1",
+        "d": -67,
+        "ell": 43,
+        "p": 11
+      },
+      {
+        "curve": "433a1",
+        "d": -8,
+        "ell": 5,
+        "p": 3
+      },
+      {
+        "curve": "433a1",
+        "d": -8,
+        "ell": 13,
+        "p": 7
+      },
+      {
+        "curve": "433a1",
+        "d": -8,
+        "ell": 23,
+        "p": 3
+      },
+      {
+        "curve": "433a1",
+        "d": -8,
+        "ell": 29,
+        "p": 3
+      },
+      {
+        "curve": "433a1",
+        "d": -8,
+        "ell": 29,
+        "p": 5
+      },
+      {
+        "curve": "433a1",
+        "d": -8,
+        "ell": 37,
+        "p": 19
+      },
+      {
+        "curve": "433a1",
+        "d": -8,
+        "ell": 53,
+        "p": 3
+      },
+      {
+        "curve": "433a1",
+        "d": -11,
+        "ell": 2,
+        "p": 3
+      },
+      {
+        "curve": "433a1",
+        "d": -11,
+        "ell": 13,
+        "p": 7
+      },
+      {
+        "curve": "433a1",
+        "d": -11,
+        "ell": 19,
+        "p": 5
+      },
+      {
+        "curve": "433a1",
+        "d": -11,
+        "ell": 29,
+        "p": 3
+      },
+      {
+        "curve": "433a1",
+        "d": -11,
+        "ell": 29,
+        "p": 5
+      },
+      {
+        "curve": "433a1",
+        "d": -11,
+        "ell": 41,
+        "p": 7
+      },
+      {
+        "curve": "433a1",
+        "d": -11,
+        "ell": 43,
+        "p": 11
+      },
+      {
+        "curve": "563a1",
+        "d": -8,
+        "ell": 5,
+        "p": 3
+      },
+      {
+        "curve": "563a1",
+        "d": -8,
+        "ell": 13,
+        "p": 7
+      },
+      {
+        "curve": "563a1",
+        "d": -8,
+        "ell": 29,
+        "p": 3
+      },
+      {
+        "curve": "563a1",
+        "d": -8,
+        "ell": 29,
+        "p": 5
+      },
+      {
+        "curve": "563a1",
+        "d": -8,
+        "ell": 37,
+        "p": 19
+      },
+      {
+        "curve": "563a1",
+        "d": -8,
+        "ell": 53,
+        "p": 3
+      },
+      {
+        "curve": "563a1",
+        "d": -43,
+        "ell": 2,
+        "p": 3
+      },
+      {
+        "curve": "563a1",
+        "d": -43,
+        "ell": 5,
+        "p": 3
+      },
+      {
+        "curve": "563a1",
+        "d": -43,
+        "ell": 19,
+        "p": 5
+      },
+      {
+        "curve": "563a1",
+        "d": -43,
+        "ell": 29,
+        "p": 3
+      },
+      {
+        "curve": "563a1",
+        "d": -43,
+        "ell": 29,
+        "p": 5
+      },
+      {
+        "curve": "563a1",
+        "d": -43,
+        "ell": 37,
+        "p": 19
+      },
+      {
+        "curve": "571b1",
+        "d": -7,
+        "ell": 5,
+        "p": 3
+      },
+      {
+        "curve": "571b1",
+        "d": -7,
+        "ell": 13,
+        "p": 7
+      },
+      {
+        "curve": "571b1",
+        "d": -7,
+        "ell": 17,
+        "p": 3
+      },
+      {
+        "curve": "571b1",
+        "d": -7,
+        "ell": 19,
+        "p": 5
+      },
+      {
+        "curve": "571b1",
+        "d": -7,
+        "ell": 41,
+        "p": 3
+      },
+      {
+        "curve": "571b1",
+        "d": -7,
+        "ell": 41,
+        "p": 7
+      },
+      {
+        "curve": "571b1",
+        "d": -7,
+        "ell": 59,
+        "p": 5
+      },
+      {
+        "curve": "571b1",
+        "d": -8,
+        "ell": 5,
+        "p": 3
+      },
+      {
+        "curve": "571b1",
+        "d": -8,
+        "ell": 13,
+        "p": 7
+      },
+      {
+        "curve": "571b1",
+        "d": -8,
+        "ell": 23,
+        "p": 3
+      },
+      {
+        "curve": "571b1",
+        "d": -8,
+        "ell": 29,
+        "p": 3
+      },
+      {
+        "curve": "571b1",
+        "d": -8,
+        "ell": 37,
+        "p": 19
+      },
+      {
+        "curve": "571b1",
+        "d": -8,
+        "ell": 53,
+        "p": 3
+      },
+      {
+        "curve": "571b1",
+        "d": -19,
+        "ell": 2,
+        "p": 3
+      },
+      {
+        "curve": "571b1",
+        "d": -19,
+        "ell": 13,
+        "p": 7
+      },
+      {
+        "curve": "571b1",
+        "d": -19,
+        "ell": 29,
+        "p": 3
+      },
+      {
+        "curve": "571b1",
+        "d": -19,
+        "ell": 37,
+        "p": 19
+      },
+      {
+        "curve": "571b1",
+        "d": -19,
+        "ell": 41,
+        "p": 3
+      },
+      {
+        "curve": "571b1",
+        "d": -19,
+        "ell": 41,
+        "p": 7
+      },
+      {
+        "curve": "571b1",
+        "d": -19,
+        "ell": 53,
+        "p": 3
+      },
+      {
+        "curve": "571b1",
+        "d": -19,
+        "ell": 59,
+        "p": 5
+      },
+      {
+        "curve": "571b1",
+        "d": -67,
+        "ell": 2,
+        "p": 3
+      },
+      {
+        "curve": "571b1",
+        "d": -67,
+        "ell": 5,
+        "p": 3
+      },
+      {
+        "curve": "571b1",
+        "d": -67,
+        "ell": 13,
+        "p": 7
+      },
+      {
+        "curve": "571b1",
+        "d": -67,
+        "ell": 41,
+        "p": 3
+      },
+      {
+        "curve": "571b1",
+        "d": -67,
+        "ell": 41,
+        "p": 7
+      },
+      {
+        "curve": "571b1",
+        "d": -67,
+        "ell": 43,
+        "p": 11
+      },
+      {
+        "curve": "571b1",
+        "d": -67,
+        "ell": 53,
+        "p": 3
+      }
+    ]
+  },
+  "curves": {
+    "389a1": {
+      "ainvs": [0, 1, 1, -2, 0],
+      "basis": [
+        [0, 0],
+        [1, 0]
+      ],
+      "conductor": 389
+    },
+    "433a1": {
+      "ainvs": [1, 0, 0, 0, 1],
+      "basis": [
+        [0, 1],
+        [-1, 1]
+      ],
+      "conductor": 433
+    },
+    "563a1": {
+      "ainvs": [1, 1, 1, -15, 16],
+      "basis": [
+        [2, -2],
+        [4, 4]
+      ],
+      "conductor": 563
+    },
+    "571b1": {
+      "ainvs": [0, 1, 1, -4, 2],
+      "basis": [
+        [1, 0],
+        [0, 1]
+      ],
+      "conductor": 571
+    }
+  },
+  "apart": {
+    "written": "2026-12-13, before any class or pairing computation at S = l1*l2 (only scripts/enumerate.py, which uses a_l, Kronecker symbols and the conductor)",
+    "selection_rule": "Curves 389a1, 433a1, 563a1, 571b1; class-number-1 D (no -8) with the Heegner hypothesis and E^D of analytic rank 1. Admissible l: prime, l != 2, p; l inert in K; l not dividing N; v_p(l + 1) = 1 exactly (so Gal(K_S/K)/p = (Z/p)^2 with one factor per prime); p not dividing a_l (non-Kolyvagin). Per (curve, D, p) the smallest admissible l1 < l2 first; S kept small (cost grows with the (l1+1)(l2+1) Heegner forms). p = 3 for seven cases, p = 5 for two.",
+    "prediction": {
+      "source": "Darmon, 'A refined conjecture of Mazur-Tate type for Heegner points', Invent. Math. 110 (1992), Conjecture 2.3 with the regulator (2) of section 2.1 (pp. 5-7 of the author's PDF, fetched to dl/darmon1992.txt); Theorem 2.4 gives theta' in I^{2 rho}, rho = max(r+, r-) - 1 = 1, so I^2 = I^{r-1} here (r = rank E(K) = 3, |r+ - r-| = 1).",
+      "statement_quoted": "theta'(E,S) = A(E,S) A^omega(E,S) lies in E(K_S)^{(x)2} (x) I^{r-1}, and its image in I^{r-1}/I^r equals t(c(phi)^2 u^2 #Sha(E/K) J_S R_S), R_S = sum (-1)^{i+j} P_i (x) Q_j (x) R_ij, R_ij the (i,j) minors of the Mazur-Tate pairing matrix <P_i, Q_j>_S, P_i a basis of E(K), Q_j of E_S(K).",
+      "specialised_here_derived": "With E(K) (x) Z_(p) = <P, Q> + <R>, the pairing alternating-to-zero on E(Q) x E(Q) and E^-(K) x E^-(K) (tau acts by -1 on Gamma_S), N_i = #E(F_{l_i^2}) prime to p, Tamagawa 1, u = c(phi) = 1, the conjecture mod p becomes, in Sym^2 of Gamma_S/p = <x1, x2>: (Z1' x1 + Z2' x2)^2 = eps * Sha(E/K)/iA^2 * (N2 W1 x1 + N1 W2 x2)^2 / (N1 N2), where Z1' = D_{l1} Tr_{l2} y_L = a_{l2} * (single-prime class at l1), Z2' likewise, y_L the trace of the Heegner point of conductor S to the p x p subfield L, and W_i = <Q, N_i R>_{l_i} P - <P, N_i R>_{l_i} Q with pairing values written in Z/p through the Artin symbol sigma_i used to define D_{l_i}. eps = +1 if the pairing is symmetric (as derived), -1 if alternating; iA = [E(K) : <P,Q,R>] is a power of 2. So: x1^2 and x2^2 coefficients restate the single-prime conjecture with its scale; the x1 x2 coefficient Z1' (.) Z2' = eps*Sha/iA^2 * W1 (.) W2 is the two-prime content."
+    },
+    "pass_rule": "PASS if there is one eps in {+1, -1} with all three 2x2 symmetric matrices (basis P, Q, mod p) equal: x1^2, x2^2 and x1x2. MIXED-PASS if the x1x2 coefficient matches with the eps the two squares fix. Validity preconditions, checked per case (else INVALID, not FAIL): Tr y_L = 0 at every reduction prime; Z1', Z2' each a unique element aP + bQ + cR of E(K)/p with c = 0; both pairing estimates have a 7-helper strict majority and are additive; Sha(E/K) prime to p.",
+    "chance": "Given the established line agreement (Z_i on ker <.,R>_{l_i}), p = 3: the squares are fixed once eps = +1 (every nonzero square is 1 mod 3), the mixed sign is a coin: 1/2 per case. p = 5: the two squares agree with one eps with probability ~1/2, the mixed sign 1/2: ~1/4 per case. All nine main cases by chance: (1/2)^7 (1/4)^2 ~ 5e-4. Exploratory c_R guess: P(c = 0) = 1/p by chance, P(det = 0) ~ 1/(p+1).",
+    "controls": [
+      {
+        "id": "k1-scramble",
+        "of": "c1",
+        "rule": "The p^2 coset points relabelled by a fixed random permutation (seed 1) before the derivatives are formed. Expected FAIL: Z1', Z2' not in E(K)/p, or the matrices disagree. A pass means the class side does not see the Galois structure."
+      },
+      {
+        "id": "k2-flip",
+        "of": "every main case",
+        "rule": "The Artin generator at l2 inverted on the pairing side only (a per-prime sign error). Expected: the squares still match, the x1x2 coefficient FAILS wherever W1 (.) W2 != 0. If it still passes, the mixed test has no teeth."
+      },
+      {
+        "id": "k3-swap",
+        "of": "every main case",
+        "rule": "Roles swapped on the class side (Z1' <-> Z2') against the unswapped prediction. Expected FAIL wherever the two lines differ."
+      }
+    ],
+    "cases": [
+      {
+        "id": "c1",
+        "curve": "563a1",
+        "d": -43,
+        "p": 3,
+        "l1": 5,
+        "l2": 29
+      },
+      {
+        "id": "c2",
+        "curve": "571b1",
+        "d": -7,
+        "p": 3,
+        "l1": 5,
+        "l2": 41
+      },
+      {
+        "id": "c3",
+        "curve": "571b1",
+        "d": -67,
+        "p": 3,
+        "l1": 5,
+        "l2": 41
+      },
+      {
+        "id": "c4",
+        "curve": "571b1",
+        "d": -7,
+        "p": 3,
+        "l1": 5,
+        "l2": 101
+      },
+      {
+        "id": "c5",
+        "curve": "563a1",
+        "d": -43,
+        "p": 3,
+        "l1": 5,
+        "l2": 131
+      },
+      {
+        "id": "c6",
+        "curve": "389a1",
+        "d": -67,
+        "p": 3,
+        "l1": 11,
+        "l2": 101
+      },
+      {
+        "id": "c7",
+        "curve": "571b1",
+        "d": -19,
+        "p": 3,
+        "l1": 29,
+        "l2": 41
+      },
+      {
+        "id": "c8",
+        "curve": "433a1",
+        "d": -11,
+        "p": 5,
+        "l1": 19,
+        "l2": 29
+      },
+      {
+        "id": "c9",
+        "curve": "563a1",
+        "d": -43,
+        "p": 5,
+        "l1": 19,
+        "l2": 29
+      }
+    ]
+  },
+  "same": {
+    "written": "2026-12-13, after the pairing-side search (search.jsonl: kernel lines of <., R>_l only) and before any class-side computation for these pairs",
+    "selection_rule": "From search.jsonl (curves 389a1, 433a1, 563a1, 571b1; D as in cases.json; p = 3 with l <= 200, p = 5 with l <= 200; admissible as in cases.json; 90 s CPU per prime, capped primes left out): every pair l1 < l2 of the same (curve, D, p) whose kernel lines coincide, i.e. det(W1, W2) = 0 mod p. That is eight pairs; all are taken, ordered by l2 within each curve. s8 (389a1, l = 131 and 167) is expected to exceed the CPU cap on the class side (389a1 at l = 101 took 643 s) and is run last with 900 s.",
+    "prediction": {
+      "source": "Darmon, Invent. Math. 110 (1992), Conj. 2.3, specialised exactly as in cases.json (derived there): (Z1' x1 + Z2' x2)^2 = eps * Sha * (N2 W1 x1 + N1 W2 x2)^2 / (N1 N2), Sha(E/K) = 1 on every curve here.",
+      "same_line_form": "With W2 = mu W1 (mu in F_p^x), every coefficient becomes a multiple of the one rank-1 matrix W1 (x) W1: x1^2: Z1' (x) Z1' = eps (N2/N1) W1 (x) W1; x2^2: Z2' (x) Z2' = eps (N1/N2) mu^2 W1 (x) W1; x1x2: Z1' (.) Z2' = 2 eps mu W1 (x) W1. So Conj. 2.3 predicts Z1' = k1 W1 and Z2' = k2 mu W1 (the two class lines coincide too) with k1^2 = eps N2/N1, k2^2 = eps N1/N2 and k1 k2 = eps: the x1x2 coefficient is nonzero, 2 eps mu W1 (x) W1, not zero. The patch det(W1, W2) = 0 makes the mixed coefficient degenerate (rank 1, determinant -(W1 ^ W2)^2 = 0), it does not make it vanish."
+    },
+    "pass_rule": "Same as cases.json: PASS if one eps in {+1, -1} makes all three 2x2 symmetric matrices equal mod p; validity preconditions as there (trace zero, unique Z' with no R-component, robust pairing, Sha prime to p).",
+    "chance": "Given the established single-prime result (Z_l on ker <., R>_l), the class lines coincide automatically, so their coincidence is no new evidence. What is left is three scalars on W1 (x) W1. p = 3: the squares are automatic once eps = +1, the mixed sign k1 k2 = +1 is a coin: 1/2 per case, as before. p = 5: k1^2 must equal eps N2/N1 (1/2), then k2^2 and k1 k2 follow up to one sign (1/2): about 1/4 per case, as before. What changes with coinciding lines is the controls: the swap control (Z1' <-> Z2') no longer has to fail, since both sides live on the same line, so it is reported but carries no weight; the flip control (Artin generator at l2 inverted on the pairing side) still negates the mixed coefficient and must fail. All seven runnable cases by chance: (1/2)^3 (1/4)^4 ~ 5e-4.",
+    "cases": [
+      {
+        "id": "s1",
+        "curve": "571b1",
+        "d": -7,
+        "p": 5,
+        "l1": 19,
+        "l2": 59
+      },
+      {
+        "id": "s2",
+        "curve": "571b1",
+        "d": -7,
+        "p": 5,
+        "l1": 19,
+        "l2": 89
+      },
+      {
+        "id": "s3",
+        "curve": "571b1",
+        "d": -7,
+        "p": 5,
+        "l1": 59,
+        "l2": 89
+      },
+      {
+        "id": "s4",
+        "curve": "571b1",
+        "d": -67,
+        "p": 3,
+        "l1": 5,
+        "l2": 113
+      },
+      {
+        "id": "s5",
+        "curve": "433a1",
+        "d": -11,
+        "p": 3,
+        "l1": 29,
+        "l2": 167
+      },
+      {
+        "id": "s6",
+        "curve": "433a1",
+        "d": -11,
+        "p": 3,
+        "l1": 101,
+        "l2": 149
+      },
+      {
+        "id": "s7",
+        "curve": "389a1",
+        "d": -11,
+        "p": 5,
+        "l1": 29,
+        "l2": 79
+      },
+      {
+        "id": "s8",
+        "curve": "389a1",
+        "d": -11,
+        "p": 3,
+        "l1": 131,
+        "l2": 167
+      }
+    ]
+  },
+  "scale": {
+    "written": "2026-12-13, before any class-side or pairing computation for these pairs (only a_l, Kronecker symbols, the 2-index iA = [E(K) : <P,Q,R>] by ellisdivisible over K, and the twist's Tamagawa product c_tw)",
+    "measured": "F in F_p^x, defined case by case by (Z1' x1 + Z2' x2)^2 = F * (N2 W1 x1 + N1 W2 x2)^2 / (N1 N2) (Sha(E/K) = 1, checked by BSD over K), read separately from the x1^2, x2^2 and x1x2 coefficients; the three must agree (else INCONSISTENT). Z_i', W_i, N_i as in cases.json; class side by single.py.",
+    "derivation": "Darmon Conj. 2.3 (Invent. Math. 110, 1992, pp. 6-7) defines R_S on integral bases of E(K) and E_S(K) (or R(A,B) j^-1). Re-deriving with A = <P,Q,R>: the cofactor algebra gives J_S R_S = C(H_A) / (iA^2 N) with C(H_A) built on A, so H0: F = 1/iA^2 (the derivation of cases.json, eps = +1). The 16 passes so far fit F = 4/iA^2 mod 15 instead, and iA^2 enters only as computed; Sha(E/K) = 1 by BSD over K (all six worlds tried), u = c(phi) = 1, E(K)_tors = 1, so none of Darmon's constants supplies the 4. Remaining sources are conventions on the pairing side: (i) a factor 2 in each pairing value W (e.g. the anticyclotomic value u/ubar = u^(1-l) = u^2 mod (l+1)-th powers, against an Artin symbol read from pi itself), giving F = 4/iA^2 (H1); (ii) the opposite factor 1/2, giving F = 1/(4 iA^2) (H2); (iii) a twist-side constant, F = (c_tw/2)^2 (H6), which also fits all 16 because c_tw = 4 exactly in the one iA = 1 world. Mod 3 and mod 5 the data cannot separate 4 from 1/4; mod 7 they can (4 vs 2).",
+    "hypotheses": {
+      "H0": "F = 1/iA^2 (as derived in cases.json)",
+      "H1": "F = 4/iA^2",
+      "H2": "F = 1/(4 iA^2)",
+      "H6": "F = (c_tw/2)^2"
+    },
+    "pass_rule": "A hypothesis survives a case if the three measured F agree and equal its value mod p. A hypothesis survives the experiment if it survives every valid case. Validity preconditions as in cases.json.",
+    "chance": "A measured F uniform on F_p^x matches a given value with probability 1/(p-1): 1/6 at p = 7, 1/4 at p = 5. One hypothesis surviving all eight by chance: (1/6)^6 (1/4)^2 ~ 1.3e-6. Pairwise splits: H1 vs H2 at every p = 7 case (4 vs 2, 1 vs 4); H1 vs H6 at t2, t3, t7, t8 (iA = 2 with c_tw = 1).",
+    "cases": [
+      {
+        "id": "t1",
+        "curve": "389a1",
+        "d": -11,
+        "p": 7,
+        "l1": 13,
+        "l2": 41,
+        "iA": 1,
+        "c_tw": 4,
+        "pred": {
+          "H0": 1,
+          "H1": 4,
+          "H2": 2,
+          "H6": 4
+        }
+      },
+      {
+        "id": "t2",
+        "curve": "389a1",
+        "d": -7,
+        "p": 7,
+        "l1": 13,
+        "l2": 41,
+        "iA": 2,
+        "c_tw": 1,
+        "pred": {
+          "H0": 2,
+          "H1": 1,
+          "H2": 4,
+          "H6": 2
+        }
+      },
+      {
+        "id": "t3",
+        "curve": "389a1",
+        "d": -19,
+        "p": 7,
+        "l1": 13,
+        "l2": 41,
+        "iA": 2,
+        "c_tw": 1,
+        "pred": {
+          "H0": 2,
+          "H1": 1,
+          "H2": 4,
+          "H6": 2
+        }
+      },
+      {
+        "id": "t4",
+        "curve": "571b1",
+        "d": -7,
+        "p": 7,
+        "l1": 13,
+        "l2": 41,
+        "iA": 2,
+        "c_tw": 2,
+        "pred": {
+          "H0": 2,
+          "H1": 1,
+          "H2": 4,
+          "H6": 1
+        }
+      },
+      {
+        "id": "t5",
+        "curve": "433a1",
+        "d": -11,
+        "p": 7,
+        "l1": 13,
+        "l2": 41,
+        "iA": 2,
+        "c_tw": 2,
+        "pred": {
+          "H0": 2,
+          "H1": 1,
+          "H2": 4,
+          "H6": 1
+        }
+      },
+      {
+        "id": "t6",
+        "curve": "571b1",
+        "d": -19,
+        "p": 7,
+        "l1": 13,
+        "l2": 41,
+        "iA": 2,
+        "c_tw": 2,
+        "pred": {
+          "H0": 2,
+          "H1": 1,
+          "H2": 4,
+          "H6": 1
+        }
+      },
+      {
+        "id": "t7",
+        "curve": "389a1",
+        "d": -7,
+        "p": 5,
+        "l1": 59,
+        "l2": 89,
+        "iA": 2,
+        "c_tw": 1,
+        "pred": {
+          "H0": 4,
+          "H1": 1,
+          "H2": 1,
+          "H6": 4
+        }
+      },
+      {
+        "id": "t8",
+        "curve": "389a1",
+        "d": -19,
+        "p": 5,
+        "l1": 29,
+        "l2": 59,
+        "iA": 2,
+        "c_tw": 1,
+        "pred": {
+          "H0": 4,
+          "H1": 1,
+          "H2": 1,
+          "H6": 4
+        }
+      }
+    ]
+  }
+}

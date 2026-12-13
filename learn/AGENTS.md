@@ -2,9 +2,10 @@
 
 ```stele
 kind: container
-purpose: generators on the real torus from L-data; the lines Kolyvagin's and Kato's classes pick at rank 2, E(Q) from the shadows, its size from BSD; Mazur–Tate's leading term; PARI, numpy, mise, uv
+purpose: generators on the real torus from L-data; the lines Kolyvagin's and Kato's classes pick at rank 2, E(Q) from the shadows, its size from BSD; Mazur–Tate and Darmon leading terms; PARI, numpy, uv
 commands:
   check: mise run check
+  darmon: mise run darmon
   kato: mise run kato
   kolyvagin: mise run kolyvagin
   learn: mise run learn
@@ -34,6 +35,7 @@ commands:
 | `kolyvagin/kato.py`         | the line of Darmon–Rotger's generalised Kato class on 389a1, (log_p Q, −log_p P) by Castella–Hsieh's Cor. 5.1, at p = 5, 7, 11, 13, log_p two ways; every shadow at the ℓ ≤ 10⁷ with p \| ℓ + 1 and p \| a_ℓ counted by line against it; the replication its docstring fixes, on 389a1 to 10⁸ and at 17 ≤ p ≤ 47 and on 433a1, 563a1, 571b1, Stouffer-combined; Chebotarev in the largest 5-Kummer group against the primes to 10⁶ (`kato.json`); `mise run kato`, which `bsd/figure-kato.ts` draws |
 | `kolyvagin/stein.py`        | Stein's published classes (2011 preprint, Tables 8.2–8.4) as printed                                                                                                                               |
 | `kolyvagin/run.py`          | the experiment: every Kolyvagin prime to a bound on the rank-2 curves in `CURVES`, cached per (curve, D, ℓ) in `~/.cache/maths/kolyvagin`; `mise run kolyvagin` writes `kolyvagin/classes.tsv`, `stein.tsv`, `summary.json`, which `bsd/figure-kolyvagin.ts` draws |
+| `mazurtate/darmon.py`       | Darmon's refined conjecture for Heegner points (Invent. Math. 1992, Conj. 2.3) at S = ℓ₁ℓ₂ mod p: the class side one prime at a time on the degree-p layer of K_ℓ, Gross's norm relation assumed, against the pairing side by Portillo-Bobadilla's cross-ratio; every case, rule and chance estimate read from `registered.json`, written before any case was computed; each leg a child with the class side under the registered CPU cap, cached per (curve, D, p, ℓ, π) in `~/.cache/maths/darmon` (`darmon.json`); `mise run darmon`, which `bsd/figure-darmon.ts` draws |
 | `mazurtate/leading.py`      | Mazur–Tate's refined conjecture at prime level ℓ ∤ N, its own package since it shares no machinery with Heegner points or shadows: Θ_ℓ's class in I^r/I^{r+1} from PARI's modular symbols against (−1)^{r+1}·j·det of the pairing by Portillo-Bobadilla's (18); the symbols' normalisation and the pairing's checks (`leading.json`); `mise run mazur-tate`, which `bsd/figure-mazur-tate.ts` draws |
 | `mazurtate/pairs.py`        | the same at S = ℓ₁ℓ₂ on five rank-2 curves, Tamagawa product and torsion included: Θ_S's mixed coefficient in I²/I³ against u·[det(Φ₁ + Φ₂) − det Φ₁ − det Φ₂], Φ_ℓ = ⟨x, c·N·y⟩, u = Ш/(c·T²) fixed in advance; the symbols from a table of Manin symbols, all a at once in numpy; the lemma on Φ_ℓ mod p; the lines ker(E(Q)/p → E(F_ℓ)/p) on 389a1 against the mixed coefficients mod p (`pairs.json`); `mise run two-primes`, which `bsd/figure-two-primes.ts` draws |
 | `results.json`, `positions.tsv` | the committed summary of the last `mise run learn`; `bsd/figure-learn.ts` draws `positions.tsv` and the scores into `docs/bsd.html`                                                             |

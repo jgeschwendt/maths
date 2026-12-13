@@ -31,6 +31,13 @@ run = [
   "stele emit --check",
 ]
 
+[tasks.darmon]
+description = "Darmon's refined conjecture for Heegner points at two primes, mod p, on 389a1, 433a1, 563a1 and 571b1: the cases learn/mazurtate/registered.json fixed before computing, the class side from Heegner points on the degree-p layer at each prime and the pairing side by Portillo-Bobadilla's cross-ratio over K, with their controls; then the single-prime cases, Kolyvagin's class against the pairing's kernel; writes learn/mazurtate/darmon.json, resuming from ~/.cache/maths/darmon"
+run = [
+  "run-loaded --reason \"darmon: Heegner fields per (curve, D, p, ℓ) for the registered two-prime and single-prime cases\" --for 30 -- uv --directory learn run --locked python -m mazurtate.darmon --out mazurtate --workers 10",
+  "bunx oxfmt learn/mazurtate/darmon.json",
+]
+
 [tasks.docs]
 description = "sweep the twists into bsd/twists.tsv, then render every computed figure into docs/bsd.html between its markers"
 run = [
