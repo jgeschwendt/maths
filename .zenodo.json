@@ -1,0 +1,14 @@
+{
+  "creators": [{ "name": "Geschwendt, Joshua" }],
+  "description": "Open problems in mathematics probed by computation. Birch–Swinnerton-Dyer modelled, each figure computed and each number checked against published values; Yang–Mills and Hodge stated and surveyed. Writing, figures and data are under CC BY 4.0; code is under the MIT License (LICENSE.md). Pages: https://jgeschwendt.github.io/maths/",
+  "license": "cc-by-4.0",
+  "related_identifiers": [
+    {
+      "identifier": "https://jgeschwendt.github.io/maths/",
+      "relation": "isDocumentedBy",
+      "resource_type": "publication-other"
+    }
+  ],
+  "title": "maths: open problems in mathematics, probed by computation",
+  "upload_type": "software"
+}
