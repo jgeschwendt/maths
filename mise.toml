@@ -14,7 +14,9 @@ rust = { version = "1.100.0", components = "clippy,llvm-tools,rustfmt" }
 uv = "0.13.13"
 
 [tasks.check]
-description = "the gate hk's pre-push and CI run: format, lint, types, the probe (fmt, clippy, tests at 100 % lines), the suite at 100 % coverage (docs/bsd.html current with its figures and the four pages sharing one shell included), the stele graph"
+# the gate installs what it reads: a fresh checkout has no node_modules
+depends = ["install"]
+description = "the gate hk's pre-push and CI run: the frozen install, format, lint, types, the probe (fmt, clippy, tests at 100 % lines), the suite at 100 % coverage (docs/bsd.html current with its figures and the four pages sharing one shell included), the stele graph"
 run = [
   "bunx oxfmt --check",
   "bunx oxlint",
@@ -44,6 +46,10 @@ run = [
   "run-loaded --reason \"bsd twists\" -- cargo run --release --manifest-path probe/Cargo.toml -- bsd/twists.tsv",
   "bun --eval \"const { page, render } = await import('./bsd/page.ts'); await Bun.write(page, render(await Bun.file(page).text()));\"",
 ]
+
+[tasks.install]
+description = "the lockfile's packages, never re-resolved"
+run = "bun install --frozen-lockfile"
 
 [tasks.kato]
 description = "κ's line on 389a1: log_p of its two generators at p = 5, 7, 11, 13, the direction Castella–Hsieh's formula gives the generalised Kato class, and every Kolyvagin shadow at the primes ℓ ≤ 10⁷ with p | ℓ + 1 and p | a_ℓ counted by line, the census below 2·10⁶ and a fresh sample above; then the replication fixed before its counts (389a1 to 10⁸, 389a1 at 17 ≤ p ≤ 47, 433a1, 563a1, 571b1) and the size of the 5-Kummer extension; writes learn/kolyvagin/kato.json"
