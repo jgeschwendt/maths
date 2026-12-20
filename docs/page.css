@@ -28,7 +28,6 @@
   gap: var(--ui-space-4);
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
   margin-top: var(--ui-space-6);
-  max-width: 72rem;
 }
 
 .problems .badge {
@@ -93,7 +92,6 @@
 .hands-read {
   font-size: 0.9rem;
   margin: var(--ui-space-2) 0 var(--ui-space-4);
-  max-width: 34rem;
   overflow-wrap: anywhere;
 }
 
