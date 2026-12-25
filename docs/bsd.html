@@ -188,6 +188,7 @@ build_2(curve where depth == 2) -> (Point, Point)   // independent</pre>
       <thead><tr><th>claim</th><th>status</th><th>source</th></tr></thead>
       <tbody>
         <tr><td>Rank equals the order of the zero, for every curve</td><td><span class="badge badge-warn">conjecture</span></td><td>Birch and Swinnerton-Dyer, 1965</td></tr>
+        <tr><td>Rank part of BSD over ℚ: rank E(ℚ) = ord<sub>s=1</sub> L(E,s) for every E/ℚ; leading coefficient not determined</td><td><span class="badge badge-warn">claimed, unverified</span></td><td>Claimed by OpenAI, 19 Dec 2026, in an unrefereed manuscript; not peer-reviewed. Its Lean statement <code class="code">weakBSD</code> passed an outside kernel and Comparator replay (A. V. Sutherland, 20 Dec 2026), which did not examine the manuscript or whether the statement is faithful: <a class="link" href="https://github.com/openai/math">openai/math, family 386</a></td></tr>
         <tr><td>It holds when the zero has order 0 or 1</td><td><span class="badge badge-ok">proved</span></td><td>Gross–Zagier 1986; Kolyvagin 1989</td></tr>
         <tr><td>The L-values, coefficients, periods, heights and landings drawn here</td><td><span class="badge badge-info">computed here, numerical</span></td><td>checked against Cremona's tables and the published values; <code class="code">mise run check</code></td></tr>
         <tr><td>37a1: slope = Ω·ĥ(P), 0.3059997738 = 5.98691729 × 0.0511114082</td><td><span class="badge badge-ok">proved</span></td><td>the Gross–Zagier and BSD-formula case of rank 1</td></tr>
