@@ -1,16 +1,18 @@
 import { dot, ring, svg, text } from './draw.ts';
 
 /**
-One two-prime case of `learn/mazurtate/darmon.json`: the F each coefficient fixes (all of F_p^× where both sides are 0, none where they differ), the F registered last, the rival values that survive, and the verdict
+One two-prime case of `learn/mazurtate/darmon.json`: the F each coefficient fixes (all of F_p^× where both sides are 0, none where they differ), the predicted F = m²/(4·iA²), the rival values that survive, and the verdict; iA and m absent where the case was not run
 */
 type Case = Readonly<{
   curve: string;
   d: number;
   f?: Readonly<Record<string, readonly number[]>>;
-  iA: number;
+  iA?: number;
   id: string;
   l1: number;
   l2: number;
+  m?: number;
+  overrun?: string;
   p: number;
   predicted?: number;
   set: string;
@@ -50,11 +52,22 @@ const rivals = [
   ['H2', '1/(4iA²)'],
   ['H6', '(c/2)²'],
 ] as const;
-const sets = [
-  ['apart', 'lines apart'],
-  ['same', 'lines coincide'],
-  ['scale', 'F fixed in advance'],
+/**
+The two bands of the figure, each a run of the sets `registered.json` fixed, in order
+*/
+const bands = [
+  [
+    ['apart', 'lines apart'],
+    ['same', 'lines coincide'],
+    ['scale', 'F fixed in advance'],
+  ],
+  [
+    ['cm', 'CM curves'],
+    ['cm2', 'CM, F split'],
+    ['tamagawa', '707a1'],
+  ],
 ] as const;
+const [x0, step, gap] = [72, 11, 14];
 
 /**
 A coefficient's mark: a dot where it fixes the registered F, a ring where the case was not computed, a cross where it fixes another F or none
@@ -70,53 +83,69 @@ const mark = (c: Case, key: string, x: number, y: number): string => {
 };
 
 /**
-Every registered two-prime case as a column, grouped by the file that fixed it: per coefficient of Darmon's identity mod p, whether the class side equals F = 1/(4·iA²) times the pairing side; under the last group, which of the four values of F fixed in advance survive
+One case's column at cx, its band's top at y: its id (starred past its CPU cap), a mark per coefficient, p and m; under `scale`, which of the four values of F fixed in advance survive
+*/
+const column = (c: Case, cx: number, y: number): string => {
+  const scale =
+    c.set === 'scale'
+      ? rivals.map(([h], i) =>
+          c.survives?.includes(h) === true
+            ? dot(cx, y + 110 + 14 * i, 2.6)
+            : ring(
+                cx,
+                y + 110 + 14 * i,
+                2.6,
+                '',
+                " fill='none' stroke='currentColor' opacity='.35'",
+              ),
+        )
+      : [];
+  const id = c.overrun === undefined ? c.id : `${c.id}*`;
+  return [
+    `<g style='font-size:7px' opacity='.75'>${text(cx, y + 12, id, '', 'middle')}${text(cx, y + 80, String(c.p), '', 'middle')}${text(cx, y + 92, String(c.m ?? '—'), '', 'middle')}</g>`,
+    ...coefficients.map(([key], i) => mark(c, key, cx, y + 34 + 14 * i)),
+    ...scale,
+  ].join('');
+};
+
+/**
+One band of sets from its top y: each set's cases a column under the set's name, the row labels at the left
+*/
+const band = (sets: (typeof bands)[number], y: number): string => {
+  let x = x0;
+  const groups = sets.map(([set, name]) => {
+    const start = x;
+    const cols = report.cases
+      .filter((c) => c.set === set)
+      .map((c) => {
+        x += step;
+        return column(c, x - step / 2, y);
+      });
+    const head = `<g style='font-size:8px'>${text((start + x) / 2, y, name, '', 'middle')}</g>`;
+    x += gap;
+    return head + cols.join('');
+  });
+  const labels = [
+    ...coefficients.map(([, name], i) => text(x0 - 8, y + 37 + 14 * i, name, '', 'end')),
+    text(x0 - 8, y + 83, 'p', '', 'end'),
+    text(x0 - 8, y + 95, 'm', '', 'end'),
+  ];
+  return `${groups.join('')}<g style='font-size:8px' opacity='.75'>${labels.join('')}</g>`;
+};
+
+/**
+Every registered two-prime case as a column, grouped by the file that fixed it: per coefficient of Darmon's identity mod p, whether the class side equals F = m²/(4·iA²) times the pairing side; under the `scale` group, which of the four values of F fixed in advance survive
 */
 const darmon = (): string => {
-  const [x0, step, gap] = [72, 11, 14];
-  let x = x0;
-  let scaleAt = x0;
-  const columns = sets.flatMap(([set, name]) => {
-    const here = report.cases.filter((c) => c.set === set);
-    const start = x;
-    scaleAt = start;
-    const cols = here.map((c) => {
-      const cx = x + step / 2;
-      x += step;
-      const marks = coefficients.map(([key], i) => mark(c, key, cx, 66 + 14 * i));
-      const scale =
-        set === 'scale'
-          ? rivals.map(([h], i) =>
-              c.survives?.includes(h) === true
-                ? dot(cx, 130 + 14 * i, 2.6)
-                : ring(
-                    cx,
-                    130 + 14 * i,
-                    2.6,
-                    '',
-                    " fill='none' stroke='currentColor' opacity='.35'",
-                  ),
-            )
-          : [];
-      return [
-        `<g style='font-size:7px' opacity='.75'>${text(cx, 44, c.id, '', 'middle')}${text(cx, 112, String(c.p), '', 'middle')}</g>`,
-        ...marks,
-        ...scale,
-      ].join('');
-    });
-    const head = `<g style='font-size:8px'>${text((start + x) / 2, 32, name, '', 'middle')}</g>`;
-    x += gap;
-    return [head, cols.join('')];
-  });
   const agree = report.cases.filter((c) => c.verdict === 'agree').length;
-  const labels = [
-    ...coefficients.map(([, name], i) => text(x0 - 8, 69 + 14 * i, name, '', 'end')),
-    text(x0 - 8, 115, 'p', '', 'end'),
-    ...rivals.map(([, name], i) => text(scaleAt - 4, 133 + 14 * i, `F = ${name}`, '', 'end')),
-  ];
+  const before = report.cases.filter((c) => c.set === 'apart' || c.set === 'same').length;
+  const scaleAt = x0 + before * step + 2 * gap;
+  const rivalLabels = rivals.map(([, name], i) =>
+    text(scaleAt - 4, 145 + 14 * i, `F = ${name}`, '', 'end'),
+  );
   return svg(
-    `Darmon's refined conjecture at S = ℓ₁ℓ₂ mod p, ${report.cases.length} registered cases: ${agree} agree at every coefficient with F = 1/(4·iA²); the four values of F fixed before the last eight cases, and which survive`,
-    200,
+    `Darmon's refined conjecture at S = ℓ₁ℓ₂ mod p, ${report.cases.length} registered cases: ${agree} agree at every coefficient with F = m²/(4·iA²), m the Tamagawa product; the four values of F fixed before the scale cases, and which survive`,
+    330,
     [
       text(
         200,
@@ -125,9 +154,10 @@ const darmon = (): string => {
         '',
         'middle',
       ),
-      ...columns,
-      `<g style='font-size:8px' opacity='.75'>${labels.join('')}</g>`,
-      `<g style='font-size:8px' opacity='.75'>${text(200, 192, 'dot: F = 1/(4·iA²) fits · ring: not computed · cross: does not fit', '', 'middle')}</g>`,
+      band(bands[0], 32),
+      `<g style='font-size:8px' opacity='.75'>${rivalLabels.join('')}</g>`,
+      band(bands[1], 212),
+      `<g style='font-size:8px' opacity='.75'>${text(200, 322, 'dot: F = m²/(4·iA²) fits · ring: not computed · cross: does not fit · *: past its CPU cap', '', 'middle')}</g>`,
     ].join(''),
   );
 };
@@ -171,6 +201,7 @@ const darmonTable = (): string => {
     'p',
     'ℓ₁, ℓ₂',
     'iA',
+    'm',
     'Z₁′',
     'Z₂′',
     'W₁',
@@ -185,13 +216,14 @@ const darmonTable = (): string => {
       String(c.d).replace('-', '−'),
       c.p,
       `${c.l1}, ${c.l2}`,
-      c.iA,
+      c.iA ?? '—',
+      c.m ?? '—',
       point(c.zp?.[0]),
       point(c.zp?.[1]),
       point(c.w?.[0]),
       point(c.w?.[1]),
       coefficients.map(([key]) => fixed(c.f?.[key])).join(', '),
-      c.verdict,
+      c.overrun === undefined ? c.verdict : `${c.verdict}, past its CPU cap`,
     ]
       .map((v) => `<td>${v}</td>`)
       .join(''),

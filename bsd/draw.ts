@@ -151,7 +151,7 @@ const line = (a: Px, b: Px, extra = '', inner = ''): string =>
 const clip = (id: string, w: Win): string =>
   `<defs><clipPath id='${id}'><rect x='${f(w.px0)}' y='${f(w.py0)}' width='${f(w.px1 - w.px0)}' height='${f(w.py1 - w.py0)}'/></clipPath></defs>`;
 const svg = (label: string, h: number, body: string): string =>
-  `<svg viewBox='0 0 400 ${h}' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='${label}'>${body}</svg>`;
+  `<svg viewBox='0 0 400 ${h}' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='${label.replaceAll("'", '&#39;')}'>${body}</svg>`;
 
 /**
 Captions, one group of lines per [t0, t1, lines], centred at the top

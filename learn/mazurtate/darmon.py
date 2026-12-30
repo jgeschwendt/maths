@@ -1,10 +1,11 @@
 """Darmon's refined conjecture for Heegner points at S = ℓ₁ℓ₂, mod p, on rank-2 curves: both sides and their scale.
 
 E/Q has rank 2 with basis (P, Q), K = Q(√D) has class number 1 and units ±1, every prime of N splits in K, and E^D
-has rank 1 with generator R, carried into E(K); so E(K) has rank 3 and A = ⟨P, Q, R⟩ has index iA, a power of 2
-(`World`). At a prime ℓ inert in K with p | ℓ + 1 and p ∤ a_ℓ (non-Kolyvagin), Gal(K_ℓ/K) is cyclic of order ℓ + 1
-and has one quotient of order p, the Galois group of a field L of degree 2p over Q. A prime π = (u + v√D)/2 of K
-whose image in F_ℓ²^× is not a p-th power gives σ = Artin(π), a generator of Gal(L/K) (`artin`).
+has rank 1 with generator R, carried into E(K); so E(K) has rank 3 and A = ⟨P, Q, R⟩ has index iA in E(K) modulo
+torsion, a power of 2, and m = ∏_{q | N} c_q(E) is E's Tamagawa product (`World`). At a prime ℓ inert in K with
+p | ℓ + 1 and p ∤ a_ℓ (non-Kolyvagin), Gal(K_ℓ/K) is cyclic of order ℓ + 1 and has one quotient of order p, the
+Galois group of a field L of degree 2p over Q. A prime π = (u + v√D)/2 of K whose image in F_ℓ²^× is not a p-th
+power gives σ = Artin(π), a generator of Gal(L/K) (`artin`).
 
 Darmon, "A refined conjecture of Mazur–Tate type for Heegner points", Invent. Math. 110 (1992), Conj. 2.3 with the
 regulator (2) of §2.1, at S = ℓ₁ℓ₂ with v_p(ℓ_i + 1) = 1: the leading term θ′ = A·A^ω lies in E(K_S)^{⊗2} ⊗ I^{r−1},
@@ -16,9 +17,12 @@ mod p here), and the pairing alternating to 0 on E(Q) × E(Q) and on E^D(Q) × E
 
 Z_i′ the degree-1 coefficients of A at S, N_i = #E(F_ℓ_i²) (prime to p since p ∤ a_ℓ), W_i = ⟨Q, N_iR⟩_ℓ_i·P −
 ⟨P, N_iR⟩_ℓ_i·Q with the pairing's values in Z/p through σ_i, and F a constant. The derivation in `registered.json`
-put F = ±1/iA²; the eight cases registered last fixed four rival values of F in advance, and one survived:
-F = 1/(4·iA²). The 1/iA² comes from Darmon's integral bases (A against E(K)); the extra 1/4 is not explained here,
-probably a factor 2 in the convention of the pairing (the anticyclotomic value u/ū against π itself).
+put F = ±1/iA²; the eight `scale` cases fixed four rival values of F in advance, and one survived: F = 1/(4·iA²),
+on curves with m = 1. Darmon's J_S carries the Tamagawa factors ∏_{v | N} c_v(E/K) = m² (each q | N splits in K),
+which the derivation had set to 1; the CM curves (`cm`, `cm2`) and 707a1 (`tamagawa`, fixed before its run) have
+m = 2 and fit F = m²/(4·iA²), the prediction here (`scale`'s Hm2). The 1/iA² comes from Darmon's integral bases
+(A against E(K)); the extra 1/4 is not explained here, probably a factor 2 in the convention of the pairing (the
+anticyclotomic value u/ū against π itself).
 
 The class side. Z_i′ is not computed in K_S, whose p × p subfield was not recognised at 1021 digits. Gross's norm
 relation, Tr_{K_S/K_ℓ₁} y_S = a_ℓ₂·y_ℓ₁, assumed here and not checked, gives Z₁′ = a_ℓ₂·Z_ℓ₁ and Z₂′ = a_ℓ₁·Z_ℓ₂, where
@@ -26,8 +30,10 @@ Z_ℓ = Σ_k k·σ^k y_L is Kolyvagin's derived class at one prime, y_L the trac
 L (`leg`). The Heegner points φ(τ) are summed per coset of the index-p subgroup of Pic(O_ℓ), the coset of class c
 read from c^{(ℓ+1)/p}, and Shimura reciprocity (σ_a sends class c to a⁻¹c) labels the coset of π^{−k} as σ^k y_L.
 L = Q(x, y) is recognised exactly; σ is the automorphism carrying the coset 0 to the coset 1 in the complex
-embedding; Z_ℓ is reduced at primes q split in L where E(F_q)'s p-part is cyclic, each giving one equation over F_p
-for Z_ℓ = aP + bQ + cR in E(K)/p, and many q fix (a, b, c) and check one another. Valid when the trace Σ σ^k y_L is
+embedding; Z_ℓ is reduced at primes q split in L with p | #E(F_q), each homomorphism E(F_q) → F_p that kills
+pE(F_q) giving one equation over F_p for Z_ℓ = aP + bQ + cR in E(K)/p, and many q fix (a, b, c) and check one
+another: one homomorphism where E(F_q)'s p-part is cyclic, a basis of them where it is not, as at every ordinary q
+of a curve with CM by Z[ω] at p ≡ 11 mod 12 (`functionals`). Valid when the trace Σ σ^k y_L is
 0 at every q and the solution is unique with c = 0.
 
 The pairing side is Portillo-Bobadilla's cross-ratio over K at the inert ℓ (arXiv:1709.01204, (18)): ⟨x, mR⟩ from
@@ -72,14 +78,22 @@ AUX = sorted(
 )
 # CPU seconds on the class side per leg of a two-prime case, inside one 30-minute run-loaded slot
 CAP = 1500
-# registered, but over the CPU cap when the cases were first run (563a1, D = -43, l = 131), and not one of their results
-NOT_RUN = frozenset({'c5'})
+# registered, and not one of the results: why each is left out
+NOT_RUN = {
+    'a1': 'retried as g1 of cm2 under a larger cap; the same legs',
+    'c5': 'over the CPU cap when the cases were first run (563a1, D = -43, l = 131)',
+    'e2': 'its l = 89 leg over the CPU cap; its l = 409 leg never run',
+    'f3': 'never run: l = 307 at p = 11',
+    'f4': 'never run: l = 307 at p = 11',
+}
 DIGITS = 60
 HELPERS = 7
+QMAX = 10**7  # rows gives up past this prime; the largest any computed leg needed was 687 061
 ROWS = 40
 RUNAWAY = 3000
 TIGHT = 1e-6  # σ's root and image: nearer than this, and than this times the runner-up
 COEFFICIENTS = ('x1^2', 'x2^2', 'x1x2')
+SETS = ('apart', 'same', 'scale', 'cm', 'cm2', 'tamagawa')  # registered.json's two-prime sets, in the order fixed
 
 type Matrix = tuple[tuple[int, int], tuple[int, int]]
 type Vec = tuple[int, int]
@@ -119,13 +133,28 @@ PIPART = gp("""(bnf, ell, p, pi) -> my(nf = bnf.nf, modpr = nfmodprinit(nf, idea
 ZSUM = gp("""(c, n, a, b, d) -> my(tau = (-b + sqrt(d))/(2*a), q = exp(2*Pi*I*tau), s = 0);
     forstep(k = n, 1, -1, s = (s + c[k])*q); s""")
 KEY = pari('(f, m) -> my(g = qfbred(qfbpow(f, m))); [component(g, 1), component(g, 2), component(g, 3)]')
+# V = (d₁/p)·E(F_q) inside E[p], spanned by the images of ellgroup's generators: a basis of V, and a map from each
+# point of V, by its printed form, to its coordinates
+SPAN = gp("""(eq, p, k, gens) -> my(b = List(), m = Map(), v, seen);
+    for(i = 1, #gens, v = ellmul(eq, gens[i], k); seen = (v == [0]);
+      if(!seen && #b == 1, for(s = 1, p - 1, if(ellmul(eq, b[1], s) == v, seen = 1)));
+      if(!seen && #b < 2, listput(b, v)));
+    forvec(c = vector(#b, i, [0, p - 1]), my(t = [0]);
+      for(i = 1, #b, t = elladd(eq, t, ellmul(eq, b[i], c[i]))); mapput(m, Str(t), c));
+    [m, #b]""")
+COORDINATES = pari('(m, eq, X, k) -> mapget(m, Str(ellmul(eq, X, k)))')
+HALVES = gp("""(E, B) -> my(t = elltors(E), T = [[0]], n = 0);
+    for(i = 1, #t[3], my(g = t[3][i]);
+      T = concat(vector(t[2][i], k, apply(a -> elladd(E, a, ellmul(E, g, k - 1)), T))));
+    forvec(c = vector(#B, i, [0, 1]), my(s = [0]); for(i = 1, #B, s = elladd(E, s, ellmul(E, B[i], c[i])));
+      n += vecsum(apply(a -> ellisdivisible(E, elladd(E, s, a), 2), T)) > 0); n""")
 REDBEST = gp("""(z, x, y) -> my(r = polredbest(z, 1), z2 = r[1], a = lift(r[2]), v = variable(z));
     [z2, Mod(subst(lift(x), v, a), z2), Mod(subst(lift(y), v, a), z2)]""")
 
 
 @dataclass(frozen=True)
 class World:
-    """E over K = Q(√D): the basis, R in E(K), the index iA of ⟨P, Q, R⟩ in E(K), Ш(E/K) and E^D's Tamagawa product."""
+    """E over K = Q(√D): the basis, R in E(K), iA in E(K)/torsion, Ш(E/K), and the Tamagawa products of E^D and E."""
 
     basis: tuple[Gen, Gen]
     bnf: Gen
@@ -136,6 +165,7 @@ class World:
     index: int
     r: Gen
     sha: int
+    tamagawa: int
 
 
 @cache
@@ -147,18 +177,11 @@ def registered() -> dict[str, Any]:
 
 @cache
 def world(label: str, d: int) -> World:
-    """E over Q(√d), its invariants computed once: R from E^D's saturated generator, iA by 2-division over K."""
+    """E over Q(√d), its invariants computed once: R from E^D's generator, iA by 2-division, m by `ellglobalred`."""
     info = registered()['curves'][label]
     e = pari.ellinit(info['ainvs'])
     bnf, r = SETUP(e, d)
     basis = (pari(info['basis'][0]), pari(info['basis'][1]))
-    ek = pari.ellinit(info['ainvs'], bnf)
-    halves = 0
-    for combo in itertools.product((0, 1), repeat=3):
-        s = pari([0])
-        for k, point in zip(combo, (*basis, r), strict=True):
-            s = pari.elladd(ek, s, pari.ellmul(ek, point, k))
-        halves += int(bool(pari.ellisdivisible(ek, s, 2)))
     twist, generator, _ = heegner.twist_generator(e, d)
     lead = pari.lfun(e, 1, 2) / 2 / pari.ellbsd(e) / pari.matdet(pari.ellheightmatrix(e, list(basis)))
     return World(
@@ -168,9 +191,11 @@ def world(label: str, d: int) -> World:
         conductor=info['conductor'],
         d=d,
         e=e,
-        index=halves,  # 2E(K) ⊂ A, so E(K)/A ≅ the combinations of P, Q, R that halve in E(K); E(K) is torsion-free
+        # 2E(K) ⊂ A + torsion, so E(K)/(A + torsion) ≅ the combinations of P, Q, R that halve up to torsion
+        index=int(HALVES(pari.ellinit(info['ainvs'], bnf), [*basis, r])),
         r=r,
         sha=round(float(lead)) * heegner.twist_sha(twist, generator),
+        tamagawa=int(pari.ellglobalred(e)[2]),
     )
 
 
@@ -277,8 +302,26 @@ def identify(f: Layer) -> Gen:
     return image[0]
 
 
+def functionals(eq: Gen, p: int) -> list[Callable[[Gen], int]]:
+    """Homomorphisms E(F_q) → F_p killing pE(F_q), at q with p | #E(F_q), spanning all of them.
+
+    heegner.functional's one where the p-part is cyclic; where it is not, X ↦ each coordinate of (d₁/p)·X in a basis
+    of that span V ⊂ E[p], d₁ the exponent (V = E[p] when the p-part is (Z/p^a)², as with CM and p inert).
+    """
+    one = heegner.functional(eq, p)
+    if one is not None:
+        return [one]
+    d1 = int(heegner.GROUP(eq)[1][0])
+    table, dim = SPAN(eq, p, d1 // p, heegner.GROUP(eq)[2])
+
+    def coordinate(i: int) -> Callable[[Gen], int]:
+        return lambda point: int(COORDINATES(table, eq, point, d1 // p)[i])
+
+    return [coordinate(i) for i in range(int(dim))]
+
+
 def rows(w: World, f: Layer, sigma: Gen, p: int) -> list[dict[str, Any]]:
-    """At the first `ROWS` primes q split in L with E(F_q)'s p-part cyclic: λ_q of P, Q, R and of σ^k y_L, k < p."""
+    """The first `ROWS` rows at primes q < `QMAX` split in L with p | #E(F_q): λ_q of P, Q, R and of σ^k y_L, k < p."""
     z, x, y = f.z, f.x, f.y
     w2 = pari('varhigher("Wsqd")')  # made after FIELD's Y, so it outranks it
     sqrt_d = pari.Mod(pari.lift(pari.nfroots(z, w2**2 - w.d)[0]), z)
@@ -291,10 +334,15 @@ def rows(w: World, f: Layer, sigma: Gen, p: int) -> list[dict[str, Any]]:
     q = 5
     while len(out) < ROWS:
         q = int(pari.nextprime(q + 1))
-        roots = pari.polrootsmod(z, q) if bad % q else []
-        eq = pari.ellinit(w.e, q) if len(roots) == degree else None
-        value = None if eq is None else heegner.functional(eq, p)
-        if value is not None:
+        if q > QMAX:
+            msg = f'{len(out)} of {ROWS} rows below q = {QMAX}'
+            raise RuntimeError(msg)
+        if bad % q == 0 or (q + 1 - int(pari.ellap(w.e, q))) % p:
+            continue
+        roots = pari.polrootsmod(z, q)
+        if len(roots) != degree:
+            continue
+        for value in functionals(pari.ellinit(w.e, q), p):
             rho, lam = roots[0], []
             for _ in range(p):
                 lam.append(value(pari([heegner.at(x, rho), heegner.at(y, rho)])))
@@ -303,7 +351,7 @@ def rows(w: World, f: Layer, sigma: Gen, p: int) -> list[dict[str, Any]]:
             rq = pari([xr * one, y0 * one + y1 * heegner.at(sqrt_d, roots[0])])
             values = [value(heegner.REDUCE(b, one, q)) for b in w.basis] + [value(rq)]
             out.append({'P': values[0], 'Q': values[1], 'R': values[2], 'lam': lam, 'q': q})
-    return out
+    return out[:ROWS]
 
 
 def pairing(w: World, ell: int, p: int, prime: Prime) -> dict[str, Any]:
@@ -442,13 +490,14 @@ def single(f: list[int]) -> int | None:
     return f[0] if len(f) == 1 else None
 
 
-def scale(iA: int, c_tw: int, p: int) -> dict[str, int]:  # noqa: N803 — the index's name in the record
-    """The four values of F registered against one another, mod p."""
+def scale(iA: int, c_tw: int, m: int, p: int) -> dict[str, int]:  # noqa: N803 — the index's name in the record
+    """The four values of F the `scale` cases registered against one another, and the prediction Hm2, mod p."""
     values = {
         'H0': Fraction(1, iA**2),
         'H1': Fraction(4, iA**2),
         'H2': Fraction(1, 4 * iA**2),
         'H6': Fraction(c_tw, 2) ** 2,
+        'Hm2': Fraction(m**2, 4 * iA**2),
     }
     return {h: v.numerator * pow(v.denominator, -1, p) % p for h, v in values.items()}
 
@@ -475,7 +524,8 @@ def evaluate(case: dict[str, Any], legs: tuple[Leg, Leg]) -> dict[str, Any]:
     p, l1, l2 = case['p'], case['l1'], case['l2']
     a = (int(pari.ellap(w.e, l1)), int(pari.ellap(w.e, l2)))
     out: dict[str, Any] = {k: case[k] for k in ('curve', 'd', 'id', 'l1', 'l2', 'p')}
-    out |= {'a': list(a), 'c_tw': w.c_tw, 'castella_sano': hypotheses(w, p), 'iA': w.index, 'sha': w.sha}
+    out |= {'a': list(a), 'c_tw': w.c_tw, 'castella_sano': hypotheses(w, p), 'iA': w.index, 'm': w.tamagawa}
+    out['sha'] = w.sha
     if any('cap' in g for g in legs):
         return out | {'verdict': 'cap', 'cap': [g.get('cap') for g in legs]}
     out['digits'] = [g['digits'] for g in legs]
@@ -491,7 +541,7 @@ def evaluate(case: dict[str, Any], legs: tuple[Leg, Leg]) -> dict[str, Any]:
     ws = (w_vector(legs[0]['pairing'], p), w_vector(legs[1]['pairing'], p))
     ns = (legs[0]['pairing']['n'], legs[1]['pairing']['n'])
     found = measure(zp, ws, ns, w.sha, p)
-    rival = scale(w.index, w.c_tw, p)
+    rival = scale(w.index, w.c_tw, w.tamagawa, p)
     open_ = any(len(f) == p - 1 for f in found.values())  # both sides 0 there: any F fits
 
     def passes(m: dict[str, list[int]], value: int) -> bool:
@@ -499,16 +549,17 @@ def evaluate(case: dict[str, Any], legs: tuple[Leg, Leg]) -> dict[str, Any]:
 
     flip = measure(zp, (ws[0], w_vector(legs[1]['pairing'], p, -1)), ns, w.sha, p)
     swap = measure((zp[1], zp[0]), ws, ns, w.sha, p)
+    want = rival['Hm2']
     return out | {
-        'agree': passes(found, rival['H2']),
+        'agree': passes(found, want),
         'det_w': (ws[0][0] * ws[1][1] - ws[0][1] * ws[1][0]) % p,
         'eps': [e for e in (1, -1) if passes(found, e % p)],
         'f': found,
-        'flip': passes(flip, rival['H2']),
-        'predicted': rival['H2'],
+        'flip': passes(flip, want),
+        'predicted': want,
         'survives': [h for h, v in rival.items() if passes(found, v)],
-        'swap': passes(swap, rival['H2']),
-        'verdict': 'agree' if passes(found, rival['H2']) else 'degenerate' if open_ else 'disagree',
+        'swap': passes(swap, want),
+        'verdict': 'agree' if passes(found, want) else 'degenerate' if open_ else 'disagree',
         'w': [list(v) for v in ws],
         'z': [list(z1), list(z2)],
         'zp': [list(v) for v in zp],
@@ -588,9 +639,7 @@ def run(cache_dir: Path, workers: int, cap: int, only: set[str] | None = None) -
     cases "curve D l" it names.
     """
     reg = registered()
-    every = [
-        c | {'set': s} for s in ('apart', 'same', 'scale') for c in reg[s]['cases'] if only is None or c['id'] in only
-    ]
+    every = [c | {'set': s} for s in SETS for c in reg[s]['cases'] if only is None or c['id'] in only]
     singles = [c for c in reg['census']['cases'] if only is None or f'{c["curve"]} {c["d"]} {c["ell"]}' in only]
     cases = [c for c in every if c['id'] not in NOT_RUN]
     jobs: list[Job] = [
@@ -607,9 +656,10 @@ def run(cache_dir: Path, workers: int, cap: int, only: set[str] | None = None) -
     pairs = {c['id']: (legs[2 * i], legs[2 * i + 1]) for i, c in enumerate(cases)}
     out = {
         'cases': [
-            evaluate(c, pairs[c['id']]) | {'set': c['set']}
+            evaluate(c, pairs[c['id']]) | {k: c[k] for k in ('overrun', 'set') if k in c}
             if c['id'] in pairs
-            else {k: c[k] for k in ('curve', 'd', 'id', 'l1', 'l2', 'p', 'set')} | {'verdict': 'not run'}
+            else {k: c[k] for k in ('curve', 'd', 'id', 'l1', 'l2', 'p', 'set')}
+            | {'verdict': 'not run', 'why': NOT_RUN[c['id']]}
             for c in every
         ],
         'census': census(singles, legs[2 * len(cases) :]),
