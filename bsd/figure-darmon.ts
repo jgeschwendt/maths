@@ -1,7 +1,7 @@
 import { dot, ring, svg, text } from './draw.ts';
 
 /**
-One two-prime case of `learn/mazurtate/darmon.json`: the F each coefficient fixes (all of F_p^× where both sides are 0, none where they differ), the predicted F = m²/(4·iA²), the rival values that survive, and the verdict; iA and m absent where the case was not run
+One two-prime case of `learn/mazurtate/darmon.json`: the F each coefficient fixes (all of F_p^× where both sides are 0, none where they differ), the predicted F = m²/iA², the rival values that survive, and the verdict; iA and m absent where the case was not run
 */
 type Case = Readonly<{
   curve: string;
@@ -46,11 +46,14 @@ const coefficients = [
   ['x2^2', 'x₂²'],
   ['x1x2', 'x₁x₂'],
 ] as const;
+/**
+The four values of F the `scale` cases fixed, each read times 4 as `darmon.py` reads them
+*/
 const rivals = [
-  ['H0', '1/iA²'],
-  ['H1', '4/iA²'],
-  ['H2', '1/(4iA²)'],
-  ['H6', '(c/2)²'],
+  ['H0', '4/iA²'],
+  ['H1', '16/iA²'],
+  ['H2', '1/iA²'],
+  ['H6', 'c²'],
 ] as const;
 /**
 The two bands of the figure, each a run of the sets `registered.json` fixed, in order
@@ -134,7 +137,7 @@ const band = (sets: (typeof bands)[number], y: number): string => {
 };
 
 /**
-Every registered two-prime case as a column, grouped by the file that fixed it: per coefficient of Darmon's identity mod p, whether the class side equals F = m²/(4·iA²) times the pairing side; under the `scale` group, which of the four values of F fixed in advance survive
+Every registered two-prime case as a column, grouped by the file that fixed it: per coefficient of Darmon's identity mod p, whether the class side equals F = m²/iA² times the pairing side; under the `scale` group, which of the four values of F fixed in advance survive
 */
 const darmon = (): string => {
   const agree = report.cases.filter((c) => c.verdict === 'agree').length;
@@ -144,7 +147,7 @@ const darmon = (): string => {
     text(scaleAt - 4, 145 + 14 * i, `F = ${name}`, '', 'end'),
   );
   return svg(
-    `Darmon's refined conjecture at S = ℓ₁ℓ₂ mod p, ${report.cases.length} registered cases: ${agree} agree at every coefficient with F = m²/(4·iA²), m the Tamagawa product; the four values of F fixed before the scale cases, and which survive`,
+    `Darmon's refined conjecture at S = ℓ₁ℓ₂ mod p, ${report.cases.length} registered cases: ${agree} agree at every coefficient with F = m²/iA², m the Tamagawa product; the four values of F fixed before the scale cases, and which survive`,
     330,
     [
       text(
@@ -157,7 +160,7 @@ const darmon = (): string => {
       band(bands[0], 32),
       `<g style='font-size:8px' opacity='.75'>${rivalLabels.join('')}</g>`,
       band(bands[1], 212),
-      `<g style='font-size:8px' opacity='.75'>${text(200, 322, 'dot: F = m²/(4·iA²) fits · ring: not computed · cross: does not fit · *: past its CPU cap', '', 'middle')}</g>`,
+      `<g style='font-size:8px' opacity='.75'>${text(200, 322, 'dot: F = m²/iA² fits · ring: not computed · cross: does not fit · *: past its CPU cap', '', 'middle')}</g>`,
     ].join(''),
   );
 };
