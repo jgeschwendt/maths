@@ -12,11 +12,9 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      # Full history: stele's freshness walks verified.sha..HEAD. No step pushes,
-      # so the token is not left in .git/config.
+      # No step pushes, so the token is not left in .git/config.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0
           persist-credentials: false
       # mise.toml's pins (bun, hk, node); sha256 is the extracted mise binary's,
       # the bare `mise-v<version>-linux-x64` line of that release's SHASUMS256.txt.
@@ -36,12 +34,3 @@ jobs:
       - run: mise x -- uv --directory learn run --locked mypy
       - run: mise x -- uv --directory learn run --locked pytest
       - run: mise x -- bun test --coverage
-      # stele graph gate (check → emit --check). NEVER `stele build` in CI: it is
-      # the sole writer of .stele/graph.lock and would launder a stale lock green.
-      - run: |
-          curl -fsSLO https://github.com/jgeschwendt/stele/releases/download/v0.4.0/stele-x86_64-linux.tar.gz
-          echo "6cf258ffad3ffababf5ed15e17e56a294a854c5dbb4f96defd311daedfe337e5  stele-x86_64-linux.tar.gz" | sha256sum -c
-          mkdir -p ~/.local/bin && tar -xzf stele-x86_64-linux.tar.gz -C ~/.local/bin stele
-        working-directory: ${{ runner.temp }}
-      - run: ~/.local/bin/stele check
-      - run: ~/.local/bin/stele emit --check

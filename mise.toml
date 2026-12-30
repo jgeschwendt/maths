@@ -1,7 +1,6 @@
 [tools]
 "aqua:taiki-e/cargo-llvm-cov" = "0.9.1"
 bun = "1.4.4"
-"github:jgeschwendt/stele" = "0.4.0"
 # hk runs the pre-push gate (hk.pkl); `hk install --mise` wires it
 hk = { version = "2.12.0", workflow = "release.yml" }
 # the oxlint and oxfmt launchers run under node
@@ -16,7 +15,7 @@ uv = "0.13.13"
 [tasks.check]
 # the gate installs what it reads: a fresh checkout has no node_modules
 depends = ["install"]
-description = "the gate hk's pre-push and CI run: the frozen install, format, lint, types, the probe (fmt, clippy, tests at 100 % lines), the suite at 100 % coverage (docs/bsd.html current with its figures and the four pages sharing one shell included), the stele graph"
+description = "the gate hk's pre-push and CI run: the frozen install, format, lint, types, the probe (fmt, clippy, tests at 100 % lines), the suite at 100 % coverage (docs/bsd.html current with its figures and the four pages sharing one shell included)"
 run = [
   "bunx oxfmt --check",
   "bunx oxlint",
@@ -29,8 +28,6 @@ run = [
   "uv --directory learn run --locked mypy",
   "uv --directory learn run --locked pytest",
   "bun test --coverage",
-  "stele check",
-  "stele emit --check",
 ]
 
 [tasks.darmon]

@@ -1,19 +1,6 @@
 # learn
 
-```stele
-kind: container
-purpose: generators on the real torus from L-data; the lines Kolyvagin's and Kato's classes pick at rank 2, E(Q) from the shadows, its size from BSD; Mazur–Tate and Darmon leading terms; PARI, numpy, uv
-commands:
-  check: mise run check
-  darmon: mise run darmon
-  kato: mise run kato
-  kolyvagin: mise run kolyvagin
-  learn: mise run learn
-  mazur-tate: mise run mazur-tate
-  rebuild: mise run rebuild
-  size: mise run size
-  two-primes: mise run two-primes
-```
+Generators on the real torus from L-data; the lines Kolyvagin's and Kato's classes pick at rank 2, E(Q) from the shadows, its size from BSD; Mazur–Tate and Darmon leading terms. PARI, numpy, uv.
 
 | where                       | what                                                                                                                                                                                                 |
 | --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -47,5 +34,3 @@ commands:
 - The split is by family (isogeny class joined with every class sharing a j-invariant), never by curve.
 - `mise run kolyvagin` loads the machine too, under `run-loaded` at 30 minutes a slot; run it again and it resumes from the per-case JSON. `mise run rebuild` does the same with its own cache, `~/.cache/maths/kolyvagin/shadow`.
 - `mise run learn` loads the machine (PARI over every class to conductor 100 000, then training) and runs under `run-loaded`, which lowers its priority and stops it at 30 minutes; run it again and it resumes from the per-file caches. After it, `mise run docs` redraws the page.
-
-<!-- @stele --><!-- @end -->
