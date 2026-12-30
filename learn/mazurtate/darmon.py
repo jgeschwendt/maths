@@ -17,12 +17,12 @@ mod p here), and the pairing alternating to 0 on E(Q) × E(Q) and on E^D(Q) × E
 
 Z_i′ the degree-1 coefficients of A at S, N_i = #E(F_ℓ_i²) (prime to p since p ∤ a_ℓ), W_i = ⟨Q, N_iR⟩_ℓ_i·P −
 ⟨P, N_iR⟩_ℓ_i·Q with the pairing's values in Z/p through σ_i, and F a constant. The derivation in `registered.json`
-put F = ±1/iA²; the eight `scale` cases fixed four rival values of F in advance, and one survived: F = 1/(4·iA²),
-on curves with m = 1. Darmon's J_S carries the Tamagawa factors ∏_{v | N} c_v(E/K) = m² (each q | N splits in K),
-which the derivation had set to 1; the CM curves (`cm`, `cm2`) and 707a1 (`tamagawa`, fixed before its run) have
-m = 2 and fit F = m²/(4·iA²), the prediction here (`scale`'s Hm2). The 1/iA² comes from Darmon's integral bases
-(A against E(K)); the extra 1/4 is not explained here, probably a factor 2 in the convention of the pairing (the
-anticyclotomic value u/ū against π itself).
+put F = ±1/iA², from Darmon's integral bases (A against E(K)), and his J_S carries the Tamagawa factors
+∏_{v | N} c_v(E/K) = m² (each q | N splits in K), which the derivation had set to 1: the prediction here is
+F = m²/iA². Every F in `registered.json` was fixed on a pairing whose d(T) was the generator of the denominator
+ideal itself, d(T)², so every cross-ratio was squared, every pairing log doubled and every F measured a quarter of
+its value here; each registered value is read times `SQUARED`. So read, the `scale` cases' surviving H2 is 1/iA² and
+`tamagawa`'s H_m2 is m²/iA².
 
 The class side. Z_i′ is not computed in K_S, whose p × p subfield was not recognised at 1021 digits. Gross's norm
 relation, Tr_{K_S/K_ℓ₁} y_S = a_ℓ₂·y_ℓ₁, assumed here and not checked, gives Z₁′ = a_ℓ₂·Z_ℓ₁ and Z₂′ = a_ℓ₁·Z_ℓ₂, where
@@ -37,10 +37,10 @@ of a curve with CM by Z[ω] at p ≡ 11 mod 12 (`functionals`). Valid when the t
 0 at every q and the solution is unique with c = 0.
 
 The pairing side is Portillo-Bobadilla's cross-ratio over K at the inert ℓ (arXiv:1709.01204, (18)): ⟨x, mR⟩ from
-d(P′ + x)·d(P′ + mR)/(d(P′)·d(P′ + x + mR)), d(T)² a generator of the denominator ideal of x(T), into the order-p
-part of F_ℓ²^×, m the order of R mod ℓ; each of ⟨P, mR⟩, ⟨Q, mR⟩, ⟨P + Q, mR⟩ is the modal value over the first
-seven auxiliary points P′ that keep it defined, accepted when each mode is a strict majority and the modes are
-additive. A three-point version disagreed about one time in six.
+d(P′ + x)·d(P′ + mR)/(d(P′)·d(P′ + x + mR)), d(T)² a generator of the denominator ideal of x(T), d(T) its square
+root in K, into the order-p part of F_ℓ²^×, m the order of R mod ℓ; each of ⟨P, mR⟩, ⟨Q, mR⟩, ⟨P + Q, mR⟩ is the
+modal value over the first seven auxiliary points P′ that keep it defined, accepted when each mode is a strict
+majority and the modes are additive. A three-point version disagreed about one time in six.
 
 Single primes (`census`): the same class and pairing at one ℓ give Z_ℓ against the line ker(x ↦ ⟨x, R⟩_ℓ), which W
 spans; the prediction is that Z_ℓ lies on it, both 0 together. The cases are those `registered.json` fixed on
@@ -93,6 +93,8 @@ ROWS = 40
 RUNAWAY = 3000
 TIGHT = 1e-6  # σ's root and image: nearer than this, and than this times the runner-up
 COEFFICIENTS = ('x1^2', 'x2^2', 'x1x2')
+# every F registered.json names was fixed on a pairing that squared each cross-ratio, a quarter of F as measured here
+SQUARED = 4
 SETS = ('apart', 'same', 'scale', 'cm', 'cm2', 'tamagawa')  # registered.json's two-prime sets, in the order fixed
 
 type Matrix = tuple[tuple[int, int], tuple[int, int]]
@@ -112,9 +114,12 @@ SETUP = gp("""(E, d) -> my(s = ellinit([-27*E.c4*d^2, -54*E.c6*d^3]), v, m, foun
     R = ellchangepointinv(ellsaturation(m, if(#found, found, [ellheegner(m)]), 100)[1], v);
     x = (R[1]/d - 3*E.b2)/36; y = (Mod(R[2]/d^2*t, t^2 - d)/108 - E.a1*x - E.a3)/2;
     if(!ellisoncurve(E, [x, y]), error("twist map")); [bnfinit(t^2 - d, 1), [x, y]]""")
-gp("""darmon_d(bnf, T) = my(nf = bnf.nf, D = idealinv(nf, idealadd(nf, 1, lift(T[1]))),
-    g = bnfisprincipal(bnf, D, 5)); if(g[1] != vector(#g[1])~, error("not principal"));
-    nfbasistoalg(nf, nffactorback(nf, g[2]))""")
+# d(T): a square root in K of ±g, g a generator of x(T)'s denominator ideal, units ±1; not by halving idealfactor's
+# exponents, which factors norms of 10⁵ digits
+gp("""darmon_d(bnf, T) = my(nf = bnf.nf, g = bnfisprincipal(bnf, idealinv(nf, idealadd(nf, 1, lift(T[1]))), 5), r);
+    if(g[1] != vector(#g[1])~, error("not principal")); g = nfbasistoalg(nf, nffactorback(nf, g[2]));
+    r = concat(nfroots(nf, 'x^2 - g), nfroots(nf, 'x^2 + g));
+    if(!#r, error("denominator ideal not a square: ", g)); Mod(lift(r[1]), nf.pol)""")
 gp("""darmon_value(E, bnf, pr, modpr, ell, p, Pp, X, Y) = my(nf = bnf.nf, A = elladd(E, Pp, X),
     B = elladd(E, Pp, Y), C = elladd(E, A, Y), c);
     if(Pp == [0] || A == [0] || B == [0] || C == [0], return(0));
@@ -491,7 +496,10 @@ def single(f: list[int]) -> int | None:
 
 
 def scale(iA: int, c_tw: int, m: int, p: int) -> dict[str, int]:  # noqa: N803 — the index's name in the record
-    """The four values of F the `scale` cases registered against one another, and the prediction Hm2, mod p."""
+    """The four values of F the `scale` cases registered against one another, and the prediction Hm2, mod p.
+
+    Each is the registered value times `SQUARED`, so Hm2 is m²/iA² and H2 is 1/iA².
+    """
     values = {
         'H0': Fraction(1, iA**2),
         'H1': Fraction(4, iA**2),
@@ -499,7 +507,7 @@ def scale(iA: int, c_tw: int, m: int, p: int) -> dict[str, int]:  # noqa: N803 �
         'H6': Fraction(c_tw, 2) ** 2,
         'Hm2': Fraction(m**2, 4 * iA**2),
     }
-    return {h: v.numerator * pow(v.denominator, -1, p) % p for h, v in values.items()}
+    return {h: v.numerator * SQUARED * pow(v.denominator, -1, p) % p for h, v in values.items()}
 
 
 def hypotheses(w: World, p: int) -> dict[str, bool]:
@@ -553,7 +561,7 @@ def evaluate(case: dict[str, Any], legs: tuple[Leg, Leg]) -> dict[str, Any]:
     return out | {
         'agree': passes(found, want),
         'det_w': (ws[0][0] * ws[1][1] - ws[0][1] * ws[1][0]) % p,
-        'eps': [e for e in (1, -1) if passes(found, e % p)],
+        'eps': [e for e in (1, -1) if passes(found, SQUARED * e % p)],
         'f': found,
         'flip': passes(flip, want),
         'predicted': want,
@@ -585,7 +593,7 @@ def scramble(case: dict[str, Any], legs: tuple[Leg, Leg]) -> dict[str, int]:
         if z1 is not None and z2 is not None:
             zp = ((a[1] * z1[0] % p, a[1] * z1[1] % p), (a[0] * z2[0] % p, a[0] * z2[1] % p))
             found = measure(zp, ws, ns, w.sha, p)
-            ok = any(all(single(f) == e % p for f in found.values()) for e in (1, -1))
+            ok = any(all(single(f) == SQUARED * e % p for f in found.values()) for e in (1, -1))
         tally[('affine_' if perm in affine else 'other_') + ('pass' if ok else 'fail')] += 1
     return tally
 

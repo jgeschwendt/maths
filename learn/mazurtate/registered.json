@@ -453,6 +453,11 @@
       }
     ]
   },
+  "correction": {
+    "written": "2026-12-30, after every set below was run; no case, rule or hypothesis is changed",
+    "error": "darmon.py's d(T) was a generator of the denominator ideal of x(T), which is d(T)^2, not of its square root (on 389a1 over Q(sqrt -7), kP for k = 2..5: 1, 9, 121, 1444 for 1, 3, 11, 38). Every cross-ratio was squared up to a sign that the power (l^2 - 1)/p kills, every pairing log doubled, W doubled and every measured F was a quarter of its value with d(T) right.",
+    "reading": "Every F below was fixed and measured on the squared pairing. darmon.py now reads each registered value of F, and the eps rule's +-1, times 4 (SQUARED), so every verdict is the one the registered rule gave on the data it was fixed on: scale's H2, 1/(4 iA^2), is F = 1/iA^2; tamagawa's H_m2, m^2/(4 iA^2), is F = m^2/iA^2, Darmon's Conj. 2.3 with J_S = m^2. The pairing side was recomputed from the cached legs, the class side unchanged."
+  },
   "curves": {
     "389a1": {
       "ainvs": [0, 1, 1, -2, 0],

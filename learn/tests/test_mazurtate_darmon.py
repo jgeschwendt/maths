@@ -4,10 +4,11 @@ import json
 from pathlib import Path
 from typing import Any
 
+import cypari2
 import pytest
 
 from kolyvagin import heegner
-from mazurtate import darmon
+from mazurtate import darmon, leading
 from mazurtate.leading import pari
 
 C8 = ('433a1', -11, 5)  # Darmon's identity at 19·29, both fields under 210 digits
@@ -46,22 +47,34 @@ def test_the_world_the_artin_primes_and_the_rival_scales() -> None:
     assert darmon.artin(w, 19, 5, 29) == PRIMES[19]
     assert darmon.artin(w, 29, 5, 19) == PRIMES[29]
     assert darmon.artin(w, 19, 5) == SINGLE[4]
-    for t in darmon.registered()['scale']['cases']:
+    for t in darmon.registered()['scale']['cases']:  # each registered value, read times 4
         found = darmon.scale(t['iA'], t['c_tw'], 1, t['p'])
-        assert found == t['pred'] | {'Hm2': t['pred']['H2']}  # m = 1 on every scale curve
+        pred = t['pred'] | {'Hm2': t['pred']['H2']}  # m = 1 on every scale curve
+        assert found == {h: 4 * v % t['p'] for h, v in pred.items()}
     for t in darmon.registered()['tamagawa']['cases']:
-        assert darmon.scale(t['iA'], 0, t['m'], t['p'])['Hm2'] == t['pred']['H_m2']
+        assert darmon.scale(t['iA'], 0, t['m'], t['p'])['Hm2'] == 4 * t['pred']['H_m2'] % t['p']
     f = darmon.ideal_form(23, 9, 1, -11, 19)
     assert int(pari.qfbred(f)[0]) > 0
     assert (int(f[1]) ** 2 - int(f[0]) * int(f[2]) * 4) == -11 * 19**2
 
 
+def test_d_is_the_square_root_of_the_denominator_ideal() -> None:
+    # over K, d(kP) for P in E(Q) is ±d, d² = denom x(kP), as leading.d reads it over Q: 1, 3, 11, 38 on 389a1
+    bnf = pari('bnfinit(t^2 + 7, 1)')
+    e = pari.ellinit([0, 1, 1, -2, 0])
+    points = [pari.ellmul(e, pari([0, 0]), k) for k in range(2, 6)]
+    assert [abs(int(pari.lift(pari('darmon_d')(bnf, x)))) for x in points] == [leading.d(x) for x in points]
+    assert [leading.d(x) for x in points] == [1, 3, 11, 38]
+    with pytest.raises(cypari2.PariError, match='not a square'):  # 2 splits in K: (1/2) has exponents 1 and 1
+        pari('darmon_d')(bnf, pari('[1/2, 0]'))
+
+
 def test_c8_agrees_and_its_controls_fail(legs: tuple[darmon.Leg, darmon.Leg], case: dict[str, Any]) -> None:
     out = darmon.evaluate(case, legs)
     assert out['zp'] == [[1, 3], [0, 2]]
-    assert out['w'] == [[2, 1], [0, 1]]
-    assert out['f'] == {'x1^2': [1], 'x1x2': [1], 'x2^2': [1]}
-    assert (out['verdict'], out['predicted'], out['eps']) == ('agree', 1, [1])
+    assert out['w'] == [[1, 3], [0, 3]]
+    assert out['f'] == {'x1^2': [4], 'x1x2': [4], 'x2^2': [4]}  # m²/iA² = 1/4
+    assert (out['verdict'], out['predicted'], out['eps']) == ('agree', 4, [1])
     assert (out['m'], out['survives']) == (1, ['H1', 'H2', 'H6', 'Hm2'])
     assert (out['flip'], out['swap']) == (False, False)
     # 5 splits in Q(√−11), but a₅ = −4: E(F₅) has 10 points, so Castella–Sano's (e) fails
@@ -89,7 +102,7 @@ def test_a_case_is_invalid_capped_degenerate_or_disagrees(
 
 def test_single_prime_outcomes(legs: tuple[darmon.Leg, darmon.Leg]) -> None:
     good = legs[0]
-    assert darmon.outcome(good, 5) == {'line': [1, 3], 'outcome': 'agree', 'w': [2, 1], 'z': [3, 4]}
+    assert darmon.outcome(good, 5) == {'line': [1, 3], 'outcome': 'agree', 'w': [1, 3], 'z': [3, 4]}
     assert darmon.outcome({'cap': 1}, 5) == {'outcome': 'cap'}
     broken = copy.deepcopy(good)
     broken['rows'] = broken['rows'][:1]  # one row leaves the class undetermined
