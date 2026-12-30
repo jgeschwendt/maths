@@ -6,6 +6,7 @@ from typing import Any
 
 import pytest
 
+from kolyvagin import heegner
 from mazurtate import darmon
 from mazurtate.leading import pari
 
@@ -28,21 +29,28 @@ def case() -> dict[str, Any]:
 
 def test_the_registration_keeps_every_case_and_its_date() -> None:
     reg = darmon.registered()
-    assert [len(reg[s]['cases']) for s in ('apart', 'same', 'scale')] == [9, 8, 8]
+    assert [len(reg[s]['cases']) for s in darmon.SETS] == [9, 8, 8, 9, 6, 4]
     assert len(reg['census']['cases']) == 74
     assert reg['census']['cap']['seconds'] == 120
-    assert all(reg[s]['written'].startswith('2026-12-') for s in ('apart', 'census', 'same', 'scale'))
+    assert all(reg[s]['written'].startswith('2026-12-') for s in ('census', *darmon.SETS))
     assert reg['scale']['hypotheses']['H2'] == 'F = 1/(4 iA^2)'
+    assert reg['tamagawa']['hypotheses']['H_m2'].startswith('F = m^2/(4 iA^2)')
+    ids = [c['id'] for s in darmon.SETS for c in reg[s]['cases']]
+    assert len(ids) == len(set(ids))
+    assert set(darmon.NOT_RUN) <= set(ids)
 
 
 def test_the_world_the_artin_primes_and_the_rival_scales() -> None:
     w = darmon.world('433a1', -11)
-    assert (w.index, w.c_tw, w.sha) == (2, 2, 1)  # as registered for t5, same (curve, D)
+    assert (w.index, w.c_tw, w.sha, w.tamagawa) == (2, 2, 1, 1)  # as registered for t5, same (curve, D)
     assert darmon.artin(w, 19, 5, 29) == PRIMES[19]
     assert darmon.artin(w, 29, 5, 19) == PRIMES[29]
     assert darmon.artin(w, 19, 5) == SINGLE[4]
     for t in darmon.registered()['scale']['cases']:
-        assert darmon.scale(t['iA'], t['c_tw'], t['p']) == t['pred']
+        found = darmon.scale(t['iA'], t['c_tw'], 1, t['p'])
+        assert found == t['pred'] | {'Hm2': t['pred']['H2']}  # m = 1 on every scale curve
+    for t in darmon.registered()['tamagawa']['cases']:
+        assert darmon.scale(t['iA'], 0, t['m'], t['p'])['Hm2'] == t['pred']['H_m2']
     f = darmon.ideal_form(23, 9, 1, -11, 19)
     assert int(pari.qfbred(f)[0]) > 0
     assert (int(f[1]) ** 2 - int(f[0]) * int(f[2]) * 4) == -11 * 19**2
@@ -53,7 +61,8 @@ def test_c8_agrees_and_its_controls_fail(legs: tuple[darmon.Leg, darmon.Leg], ca
     assert out['zp'] == [[1, 3], [0, 2]]
     assert out['w'] == [[2, 1], [0, 1]]
     assert out['f'] == {'x1^2': [1], 'x1x2': [1], 'x2^2': [1]}
-    assert (out['verdict'], out['predicted'], out['eps'], out['survives']) == ('agree', 1, [1], ['H1', 'H2', 'H6'])
+    assert (out['verdict'], out['predicted'], out['eps']) == ('agree', 1, [1])
+    assert (out['m'], out['survives']) == (1, ['H1', 'H2', 'H6', 'Hm2'])
     assert (out['flip'], out['swap']) == (False, False)
     # 5 splits in Q(√−11), but a₅ = −4: E(F₅) has 10 points, so Castella–Sano's (e) fails
     assert out['castella_sano'] == {'a_ordinary': True, 'd_split': True, 'e_not_anomalous': False, 'g_ramified': True}
@@ -114,6 +123,27 @@ def test_l_and_sigma_are_refused_when_not_found(monkeypatch: pytest.MonkeyPatch)
         darmon.field(w, 19, 5, labels)
 
 
+def test_rows_read_primes_where_the_p_part_is_not_cyclic(monkeypatch: pytest.MonkeyPatch) -> None:
+    # CM by Z[ω] with 11 inert there: 11 | #E(F_q) at an ordinary q puts all of E[11] in E(F_q), and a supersingular q
+    # split in Q(√−11) never has 11 | q + 1. No usable q has a cyclic 11-part; rows looped forever on such a curve.
+    w = darmon.world('cm8649', -11)
+    assert (w.index, w.sha, w.tamagawa) == (2, 1, 2)
+    ek = pari.ellinit(w.e[:5], w.bnf)
+    point = pari.elladd(ek, w.basis[0], w.r)  # y_L = P + R on L = K, σ the identity
+    z = pari('t^2 + 11')
+    layer = darmon.Layer(autos=pari([]), digits=0, points={}, x=point[0], y=point[1], z=z)
+    monkeypatch.setattr(darmon, 'ROWS', 4)
+    monkeypatch.setattr(darmon, 'QMAX', 10**5)
+    found = darmon.rows(w, layer, pari.Mod(pari('t'), z), 11)
+    assert len(found) == 4
+    # rows reads √−11 in L as nfroots' first root, −t here, and R is anti-invariant: P + R reads as P − R
+    assert darmon.solve(found, lambda r: r['lam'][0], 11) == [(1, 0, 10)]
+    assert any(len(heegner.GROUP(pari.ellinit(w.e, r['q']))[1]) == 2 for r in found)  # not cyclic
+    monkeypatch.setattr(darmon, 'QMAX', 100)
+    with pytest.raises(RuntimeError, match='rows below q = 100'):
+        darmon.rows(w, layer, pari.Mod(pari('t'), z), 11)
+
+
 def test_main_writes_every_case_from_the_cache(tmp_path: Path, legs: tuple[darmon.Leg, darmon.Leg]) -> None:
     cache = tmp_path / 'cache'
     cache.mkdir()
@@ -127,6 +157,8 @@ def test_main_writes_every_case_from_the_cache(tmp_path: Path, legs: tuple[darmo
         ('c5', 'not run', 'apart'),  # registered, never computed: nothing is spawned for it
         ('c8', 'agree', 'apart'),
     ]
+    assert out['cases'][0]['why'] == darmon.NOT_RUN['c5']
+    assert 'overrun' not in out['cases'][1]
     assert out['census']['counts'] == {'agree': 1}
     assert out['scramble']['affine_pass'] == 20
     assert out['registered']['scale']['hypotheses']['H2'] == 'F = 1/(4 iA^2)'

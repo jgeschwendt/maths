@@ -46,9 +46,13 @@ describe("learn/mazurtate's two-prime cases of Darmon's conjecture", () => {
     const drawn = darmon();
     expect(drawn).toContain('lines apart');
     expect(drawn).toContain('F fixed in advance');
-    expect(drawn).toMatch(/\d+ of 25 cases agree/u);
+    expect(drawn).toContain('707a1');
+    expect(drawn).toContain('>g1*<');
+    expect(drawn).toMatch(/\d+ of 44 cases agree/u);
     const table = darmonTable();
-    expect(table.match(/<tr>/gu)?.length).toBe(26);
-    expect(table).toContain('<td>t8</td>');
+    expect(table.match(/<tr>/gu)?.length).toBe(45);
+    expect(table).toContain('<td>m4</td>');
+    expect(table).toContain('agree, past its CPU cap');
+    expect(table).not.toContain('undefined');
   });
 });

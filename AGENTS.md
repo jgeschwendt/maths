@@ -19,3 +19,4 @@ The design and the write-up are the pages under `docs/` (GitHub Pages, https://j
 - A change to a computed figure lands with `mise run docs`; the suite fails while the page is stale.
 - Figures draw in `currentColor` and opacity only, so both themes of a page carry them.
 - Literature before computation: sweep what is published (gigaresearch; ledgers in `~/.claude/research/bsd-*`) and enter every known result in its problem page's status table with its source before a probe computes anything. A probe targets only what the sweep found undone. (since 2026-11-26 · "If something was discovered we should know it. Not discover ourselves")
+- Priority before publishing: before any page, release or note makes a result public, sweep for anyone who reported it first, and publish only if no one has (since 2026-12-30 · "only publish if no one else reported").

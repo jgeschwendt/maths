@@ -26,12 +26,13 @@
       "id": "c1",
       "l1": 5,
       "l2": 29,
+      "m": 1,
       "p": 3,
       "predicted": 1,
       "seconds": [20.7, 124.5],
       "set": "apart",
       "sha": 1,
-      "survives": ["H0", "H1", "H2", "H6"],
+      "survives": ["H0", "H1", "H2", "H6", "Hm2"],
       "swap": false,
       "verdict": "agree",
       "w": [
@@ -72,12 +73,13 @@
       "id": "c2",
       "l1": 5,
       "l2": 41,
+      "m": 1,
       "p": 3,
       "predicted": 1,
       "seconds": [0.3, 6.8],
       "set": "apart",
       "sha": 1,
-      "survives": ["H0", "H1", "H2", "H6"],
+      "survives": ["H0", "H1", "H2", "H6", "Hm2"],
       "swap": false,
       "verdict": "agree",
       "w": [
@@ -118,12 +120,13 @@
       "id": "c3",
       "l1": 5,
       "l2": 41,
+      "m": 1,
       "p": 3,
       "predicted": 1,
       "seconds": [58.3, 68.1],
       "set": "apart",
       "sha": 1,
-      "survives": ["H0", "H1", "H2", "H6"],
+      "survives": ["H0", "H1", "H2", "H6", "Hm2"],
       "swap": false,
       "verdict": "agree",
       "w": [
@@ -164,12 +167,13 @@
       "id": "c4",
       "l1": 5,
       "l2": 101,
+      "m": 1,
       "p": 3,
       "predicted": 1,
       "seconds": [0.3, 16.0],
       "set": "apart",
       "sha": 1,
-      "survives": ["H0", "H1", "H2", "H6"],
+      "survives": ["H0", "H1", "H2", "H6", "Hm2"],
       "swap": false,
       "verdict": "agree",
       "w": [
@@ -193,7 +197,8 @@
       "l2": 131,
       "p": 3,
       "set": "apart",
-      "verdict": "not run"
+      "verdict": "not run",
+      "why": "over the CPU cap when the cases were first run (563a1, D = -43, l = 131)"
     },
     {
       "a": [-4, -4],
@@ -220,12 +225,13 @@
       "id": "c6",
       "l1": 11,
       "l2": 101,
+      "m": 1,
       "p": 3,
       "predicted": 1,
       "seconds": [103.4, 731.4],
       "set": "apart",
       "sha": 1,
-      "survives": ["H0", "H1", "H2", "H6"],
+      "survives": ["H0", "H1", "H2", "H6", "Hm2"],
       "swap": false,
       "verdict": "agree",
       "w": [
@@ -266,12 +272,13 @@
       "id": "c7",
       "l1": 29,
       "l2": 41,
+      "m": 1,
       "p": 3,
       "predicted": 1,
       "seconds": [1.2, 43.1],
       "set": "apart",
       "sha": 1,
-      "survives": ["H0", "H1", "H2", "H6"],
+      "survives": ["H0", "H1", "H2", "H6", "Hm2"],
       "swap": false,
       "verdict": "agree",
       "w": [
@@ -312,12 +319,13 @@
       "id": "c8",
       "l1": 19,
       "l2": 29,
+      "m": 1,
       "p": 5,
       "predicted": 1,
       "seconds": [1.2, 5.8],
       "set": "apart",
       "sha": 1,
-      "survives": ["H1", "H2", "H6"],
+      "survives": ["H1", "H2", "H6", "Hm2"],
       "swap": false,
       "verdict": "agree",
       "w": [
@@ -358,12 +366,13 @@
       "id": "c9",
       "l1": 19,
       "l2": 29,
+      "m": 1,
       "p": 5,
       "predicted": 1,
       "seconds": [38.1, 122.8],
       "set": "apart",
       "sha": 1,
-      "survives": ["H1", "H2", "H6"],
+      "survives": ["H1", "H2", "H6", "Hm2"],
       "swap": false,
       "verdict": "agree",
       "w": [
@@ -404,12 +413,13 @@
       "id": "s1",
       "l1": 19,
       "l2": 59,
+      "m": 1,
       "p": 5,
       "predicted": 1,
       "seconds": [1.8, 28.8],
       "set": "same",
       "sha": 1,
-      "survives": ["H1", "H2", "H6"],
+      "survives": ["H1", "H2", "H6", "Hm2"],
       "swap": true,
       "verdict": "agree",
       "w": [
@@ -450,12 +460,13 @@
       "id": "s2",
       "l1": 19,
       "l2": 89,
+      "m": 1,
       "p": 5,
       "predicted": 1,
       "seconds": [1.9, 139.1],
       "set": "same",
       "sha": 1,
-      "survives": ["H1", "H2", "H6"],
+      "survives": ["H1", "H2", "H6", "Hm2"],
       "swap": true,
       "verdict": "agree",
       "w": [
@@ -496,12 +507,13 @@
       "id": "s3",
       "l1": 59,
       "l2": 89,
+      "m": 1,
       "p": 5,
       "predicted": 1,
       "seconds": [28.0, 138.9],
       "set": "same",
       "sha": 1,
-      "survives": ["H1", "H2", "H6"],
+      "survives": ["H1", "H2", "H6", "Hm2"],
       "swap": true,
       "verdict": "agree",
       "w": [
@@ -542,12 +554,13 @@
       "id": "s4",
       "l1": 5,
       "l2": 113,
+      "m": 1,
       "p": 3,
       "predicted": 1,
       "seconds": [58.3, 553.9],
       "set": "same",
       "sha": 1,
-      "survives": ["H0", "H1", "H2", "H6"],
+      "survives": ["H0", "H1", "H2", "H6", "Hm2"],
       "swap": true,
       "verdict": "agree",
       "w": [
@@ -588,12 +601,13 @@
       "id": "s5",
       "l1": 29,
       "l2": 167,
+      "m": 1,
       "p": 3,
       "predicted": 1,
       "seconds": [2.6, 30.6],
       "set": "same",
       "sha": 1,
-      "survives": ["H0", "H1", "H2", "H6"],
+      "survives": ["H0", "H1", "H2", "H6", "Hm2"],
       "swap": true,
       "verdict": "agree",
       "w": [
@@ -634,12 +648,13 @@
       "id": "s6",
       "l1": 101,
       "l2": 149,
+      "m": 1,
       "p": 3,
       "predicted": 1,
       "seconds": [76.4, 271.6],
       "set": "same",
       "sha": 1,
-      "survives": ["H0", "H1", "H2", "H6"],
+      "survives": ["H0", "H1", "H2", "H6", "Hm2"],
       "swap": true,
       "verdict": "agree",
       "w": [
@@ -680,12 +695,13 @@
       "id": "s7",
       "l1": 29,
       "l2": 79,
+      "m": 1,
       "p": 5,
       "predicted": 4,
       "seconds": [5.3, 38.3],
       "set": "same",
       "sha": 1,
-      "survives": ["H1", "H2", "H6"],
+      "survives": ["H1", "H2", "H6", "Hm2"],
       "swap": false,
       "verdict": "agree",
       "w": [
@@ -726,12 +742,13 @@
       "id": "s8",
       "l1": 131,
       "l2": 167,
+      "m": 1,
       "p": 3,
       "predicted": 1,
       "seconds": [423.0, 87.9],
       "set": "same",
       "sha": 1,
-      "survives": ["H0", "H1", "H2", "H6"],
+      "survives": ["H0", "H1", "H2", "H6", "Hm2"],
       "swap": true,
       "verdict": "agree",
       "w": [
@@ -772,12 +789,13 @@
       "id": "t1",
       "l1": 13,
       "l2": 41,
+      "m": 1,
       "p": 7,
       "predicted": 2,
       "seconds": [1.1, 12.2],
       "set": "scale",
       "sha": 1,
-      "survives": ["H2"],
+      "survives": ["H2", "Hm2"],
       "swap": false,
       "verdict": "agree",
       "w": [
@@ -818,12 +836,13 @@
       "id": "t2",
       "l1": 13,
       "l2": 41,
+      "m": 1,
       "p": 7,
       "predicted": 4,
       "seconds": [0.8, 5.7],
       "set": "scale",
       "sha": 1,
-      "survives": ["H2"],
+      "survives": ["H2", "Hm2"],
       "swap": false,
       "verdict": "agree",
       "w": [
@@ -864,12 +883,13 @@
       "id": "t3",
       "l1": 13,
       "l2": 41,
+      "m": 1,
       "p": 7,
       "predicted": 4,
       "seconds": [2.0, 40.2],
       "set": "scale",
       "sha": 1,
-      "survives": ["H2"],
+      "survives": ["H2", "Hm2"],
       "swap": false,
       "verdict": "agree",
       "w": [
@@ -910,12 +930,13 @@
       "id": "t4",
       "l1": 13,
       "l2": 41,
+      "m": 1,
       "p": 7,
       "predicted": 4,
       "seconds": [0.6, 7.5],
       "set": "scale",
       "sha": 1,
-      "survives": ["H2"],
+      "survives": ["H2", "Hm2"],
       "swap": false,
       "verdict": "agree",
       "w": [
@@ -956,12 +977,13 @@
       "id": "t5",
       "l1": 13,
       "l2": 41,
+      "m": 1,
       "p": 7,
       "predicted": 4,
       "seconds": [1.2, 4.9],
       "set": "scale",
       "sha": 1,
-      "survives": ["H2"],
+      "survives": ["H2", "Hm2"],
       "swap": false,
       "verdict": "agree",
       "w": [
@@ -1002,12 +1024,13 @@
       "id": "t6",
       "l1": 13,
       "l2": 41,
+      "m": 1,
       "p": 7,
       "predicted": 4,
       "seconds": [1.7, 76.2],
       "set": "scale",
       "sha": 1,
-      "survives": ["H2"],
+      "survives": ["H2", "Hm2"],
       "swap": false,
       "verdict": "agree",
       "w": [
@@ -1048,12 +1071,13 @@
       "id": "t7",
       "l1": 59,
       "l2": 89,
+      "m": 1,
       "p": 5,
       "predicted": 1,
       "seconds": [77.0, 21.6],
       "set": "scale",
       "sha": 1,
-      "survives": ["H1", "H2"],
+      "survives": ["H1", "H2", "Hm2"],
       "swap": false,
       "verdict": "agree",
       "w": [
@@ -1094,12 +1118,13 @@
       "id": "t8",
       "l1": 29,
       "l2": 59,
+      "m": 1,
       "p": 5,
       "predicted": 1,
       "seconds": [16.4, 50.4],
       "set": "scale",
       "sha": 1,
-      "survives": ["H1", "H2"],
+      "survives": ["H1", "H2", "Hm2"],
       "swap": false,
       "verdict": "agree",
       "w": [
@@ -1113,6 +1138,681 @@
       "zp": [
         [2, 4],
         [4, 1]
+      ]
+    },
+    {
+      "a": [-4, -10],
+      "c_tw": 8,
+      "cap": [1500, 1500],
+      "castella_sano": {
+        "a_ordinary": false,
+        "d_split": false,
+        "e_not_anomalous": true,
+        "g_ramified": true
+      },
+      "curve": "cm135424",
+      "d": -7,
+      "iA": 2,
+      "id": "e1",
+      "l1": 13,
+      "l2": 41,
+      "m": 4,
+      "p": 7,
+      "set": "cm",
+      "sha": 4,
+      "verdict": "cap"
+    },
+    {
+      "curve": "cm135424",
+      "d": -7,
+      "id": "e2",
+      "l1": 89,
+      "l2": 409,
+      "p": 5,
+      "set": "cm",
+      "verdict": "not run",
+      "why": "its l = 89 leg over the CPU cap; its l = 409 leg never run"
+    },
+    {
+      "curve": "cm8649",
+      "d": -11,
+      "id": "a1",
+      "l1": 13,
+      "l2": 139,
+      "p": 7,
+      "set": "cm",
+      "verdict": "not run",
+      "why": "retried as g1 of cm2 under a larger cap; the same legs"
+    },
+    {
+      "a": [-5, -19],
+      "c_tw": 4,
+      "cap": [null, 1500],
+      "castella_sano": {
+        "a_ordinary": true,
+        "d_split": false,
+        "e_not_anomalous": true,
+        "g_ramified": true
+      },
+      "curve": "cm8649",
+      "d": -11,
+      "iA": 2,
+      "id": "a2",
+      "l1": 13,
+      "l2": 307,
+      "m": 2,
+      "p": 7,
+      "set": "cm",
+      "sha": 1,
+      "verdict": "cap"
+    },
+    {
+      "a": [23, -19],
+      "c_tw": 4,
+      "cap": [1500, 1500],
+      "castella_sano": {
+        "a_ordinary": true,
+        "d_split": false,
+        "e_not_anomalous": true,
+        "g_ramified": true
+      },
+      "curve": "cm4761",
+      "d": -11,
+      "iA": 2,
+      "id": "a3",
+      "l1": 139,
+      "l2": 307,
+      "m": 2,
+      "p": 7,
+      "set": "cm",
+      "sha": 1,
+      "verdict": "cap"
+    },
+    {
+      "a": [-8, 4],
+      "agree": true,
+      "c_tw": 4,
+      "castella_sano": {
+        "a_ordinary": false,
+        "d_split": true,
+        "e_not_anomalous": true,
+        "g_ramified": true
+      },
+      "curve": "cm4761",
+      "d": -11,
+      "det_w": 0,
+      "digits": [90, 454],
+      "eps": [-1],
+      "f": {
+        "x1^2": [4],
+        "x1x2": [4],
+        "x2^2": [4]
+      },
+      "flip": false,
+      "iA": 2,
+      "id": "b1",
+      "l1": 19,
+      "l2": 79,
+      "m": 2,
+      "p": 5,
+      "predicted": 4,
+      "seconds": [5.0, 461.9],
+      "set": "cm",
+      "sha": 1,
+      "survives": ["H0", "H6", "Hm2"],
+      "swap": false,
+      "verdict": "agree",
+      "w": [
+        [2, 2],
+        [4, 4]
+      ],
+      "z": [
+        [3, 3],
+        [3, 3]
+      ],
+      "zp": [
+        [2, 2],
+        [1, 1]
+      ]
+    },
+    {
+      "a": [-7, 4],
+      "agree": false,
+      "c_tw": 4,
+      "castella_sano": {
+        "a_ordinary": false,
+        "d_split": true,
+        "e_not_anomalous": true,
+        "g_ramified": true
+      },
+      "curve": "cm8649",
+      "d": -11,
+      "det_w": 0,
+      "digits": [90, 303],
+      "eps": [],
+      "f": {
+        "x1^2": [4],
+        "x1x2": [1, 2, 3, 4],
+        "x2^2": [1, 2, 3, 4]
+      },
+      "flip": false,
+      "iA": 2,
+      "id": "b2",
+      "l1": 19,
+      "l2": 79,
+      "m": 2,
+      "p": 5,
+      "predicted": 4,
+      "seconds": [9.0, 388.6],
+      "set": "cm",
+      "sha": 1,
+      "survives": [],
+      "swap": false,
+      "verdict": "degenerate",
+      "w": [
+        [1, 0],
+        [0, 0]
+      ],
+      "z": [
+        [4, 0],
+        [0, 0]
+      ],
+      "zp": [
+        [1, 0],
+        [0, 0]
+      ]
+    },
+    {
+      "a": [-8, -2],
+      "agree": true,
+      "c_tw": 4,
+      "castella_sano": {
+        "a_ordinary": false,
+        "d_split": true,
+        "e_not_anomalous": true,
+        "g_ramified": true
+      },
+      "curve": "cm4761",
+      "d": -11,
+      "det_w": 4,
+      "digits": [90, 303],
+      "eps": [-1],
+      "f": {
+        "x1^2": [4],
+        "x1x2": [4],
+        "x2^2": [4]
+      },
+      "flip": false,
+      "iA": 2,
+      "id": "b3",
+      "l1": 19,
+      "l2": 109,
+      "m": 2,
+      "p": 5,
+      "predicted": 4,
+      "seconds": [5.0, 233.6],
+      "set": "cm",
+      "sha": 1,
+      "survives": ["H0", "H6", "Hm2"],
+      "swap": false,
+      "verdict": "agree",
+      "w": [
+        [2, 2],
+        [1, 3]
+      ],
+      "z": [
+        [3, 3],
+        [1, 3]
+      ],
+      "zp": [
+        [4, 4],
+        [2, 1]
+      ]
+    },
+    {
+      "a": [-7, 17],
+      "agree": true,
+      "c_tw": 4,
+      "castella_sano": {
+        "a_ordinary": false,
+        "d_split": true,
+        "e_not_anomalous": true,
+        "g_ramified": true
+      },
+      "curve": "cm8649",
+      "d": -11,
+      "det_w": 0,
+      "digits": [90, 303],
+      "eps": [-1],
+      "f": {
+        "x1^2": [4],
+        "x1x2": [4],
+        "x2^2": [4]
+      },
+      "flip": false,
+      "iA": 2,
+      "id": "b4",
+      "l1": 19,
+      "l2": 109,
+      "m": 2,
+      "p": 5,
+      "predicted": 4,
+      "seconds": [5.6, 398.1],
+      "set": "cm",
+      "sha": 1,
+      "survives": ["H0", "H6", "Hm2"],
+      "swap": true,
+      "verdict": "agree",
+      "w": [
+        [1, 0],
+        [1, 0]
+      ],
+      "z": [
+        [4, 0],
+        [1, 0]
+      ],
+      "zp": [
+        [3, 0],
+        [3, 0]
+      ]
+    },
+    {
+      "a": [-5, -2],
+      "agree": true,
+      "c_tw": 4,
+      "castella_sano": {
+        "a_ordinary": false,
+        "d_split": false,
+        "e_not_anomalous": true,
+        "g_ramified": true
+      },
+      "curve": "cm4761",
+      "d": -11,
+      "det_w": 5,
+      "digits": [202, 681],
+      "eps": [],
+      "f": {
+        "x1^2": [3],
+        "x1x2": [3],
+        "x2^2": [3]
+      },
+      "flip": false,
+      "iA": 2,
+      "id": "f1",
+      "l1": 43,
+      "l2": 109,
+      "m": 2,
+      "p": 11,
+      "predicted": 3,
+      "seconds": [0.1, 0.1],
+      "set": "cm2",
+      "sha": 1,
+      "survives": ["H0", "Hm2"],
+      "swap": false,
+      "verdict": "agree",
+      "w": [
+        [9, 1],
+        [8, 10]
+      ],
+      "z": [
+        [9, 1],
+        [9, 3]
+      ],
+      "zp": [
+        [4, 9],
+        [10, 7]
+      ]
+    },
+    {
+      "a": [-5, 17],
+      "agree": true,
+      "c_tw": 4,
+      "castella_sano": {
+        "a_ordinary": false,
+        "d_split": false,
+        "e_not_anomalous": true,
+        "g_ramified": true
+      },
+      "curve": "cm8649",
+      "d": -11,
+      "det_w": 0,
+      "digits": [202, 454],
+      "eps": [],
+      "f": {
+        "x1^2": [3],
+        "x1x2": [3],
+        "x2^2": [3]
+      },
+      "flip": false,
+      "iA": 2,
+      "id": "f2",
+      "l1": 43,
+      "l2": 109,
+      "m": 2,
+      "p": 11,
+      "predicted": 3,
+      "seconds": [0.1, 0.2],
+      "set": "cm2",
+      "sha": 1,
+      "survives": ["H0", "Hm2"],
+      "swap": false,
+      "verdict": "agree",
+      "w": [
+        [8, 1],
+        [2, 3]
+      ],
+      "z": [
+        [3, 10],
+        [9, 8]
+      ],
+      "zp": [
+        [7, 5],
+        [10, 4]
+      ]
+    },
+    {
+      "curve": "cm4761",
+      "d": -11,
+      "id": "f3",
+      "l1": 43,
+      "l2": 307,
+      "p": 11,
+      "set": "cm2",
+      "verdict": "not run",
+      "why": "never run: l = 307 at p = 11"
+    },
+    {
+      "curve": "cm8649",
+      "d": -11,
+      "id": "f4",
+      "l1": 43,
+      "l2": 307,
+      "p": 11,
+      "set": "cm2",
+      "verdict": "not run",
+      "why": "never run: l = 307 at p = 11"
+    },
+    {
+      "a": [-5, 16],
+      "agree": true,
+      "c_tw": 4,
+      "castella_sano": {
+        "a_ordinary": true,
+        "d_split": false,
+        "e_not_anomalous": true,
+        "g_ramified": true
+      },
+      "curve": "cm8649",
+      "d": -11,
+      "det_w": 4,
+      "digits": [60, 681],
+      "eps": [],
+      "f": {
+        "x1^2": [2],
+        "x1x2": [2],
+        "x2^2": [2]
+      },
+      "flip": false,
+      "iA": 2,
+      "id": "g1",
+      "l1": 13,
+      "l2": 139,
+      "m": 2,
+      "overrun": "l = 139 leg 2676 s of CPU",
+      "p": 7,
+      "predicted": 2,
+      "seconds": [1.5, 2675.8],
+      "set": "cm2",
+      "sha": 1,
+      "survives": ["H0", "Hm2"],
+      "swap": false,
+      "verdict": "agree",
+      "w": [
+        [6, 3],
+        [6, 6]
+      ],
+      "z": [
+        [2, 1],
+        [2, 2]
+      ],
+      "zp": [
+        [4, 2],
+        [4, 4]
+      ]
+    },
+    {
+      "a": [12, 2],
+      "agree": true,
+      "c_tw": 4,
+      "castella_sano": {
+        "a_ordinary": true,
+        "d_split": false,
+        "e_not_anomalous": true,
+        "g_ramified": true
+      },
+      "curve": "389a1",
+      "d": -11,
+      "det_w": 10,
+      "digits": [303, 454],
+      "eps": [],
+      "f": {
+        "x1^2": [3],
+        "x1x2": [3],
+        "x2^2": [3]
+      },
+      "flip": false,
+      "iA": 1,
+      "id": "k1",
+      "l1": 43,
+      "l2": 109,
+      "m": 1,
+      "p": 11,
+      "predicted": 3,
+      "seconds": [10.8, 50.4],
+      "set": "cm2",
+      "sha": 1,
+      "survives": ["H2", "Hm2"],
+      "swap": false,
+      "verdict": "agree",
+      "w": [
+        [4, 2],
+        [10, 2]
+      ],
+      "z": [
+        [2, 1],
+        [8, 6]
+      ],
+      "zp": [
+        [4, 2],
+        [8, 6]
+      ]
+    },
+    {
+      "a": [-1, -8],
+      "agree": true,
+      "c_tw": 2,
+      "castella_sano": {
+        "a_ordinary": true,
+        "d_split": true,
+        "e_not_anomalous": true,
+        "g_ramified": true
+      },
+      "curve": "707a1",
+      "d": -19,
+      "det_w": 1,
+      "digits": [90, 454],
+      "eps": [],
+      "f": {
+        "x1^2": [2],
+        "x1x2": [2],
+        "x2^2": [2]
+      },
+      "flip": false,
+      "iA": 2,
+      "id": "m1",
+      "l1": 13,
+      "l2": 41,
+      "m": 2,
+      "p": 7,
+      "predicted": 2,
+      "seconds": [0.7, 24.3],
+      "set": "tamagawa",
+      "sha": 1,
+      "survives": ["H0", "Hm2"],
+      "swap": false,
+      "verdict": "agree",
+      "w": [
+        [0, 2],
+        [3, 2]
+      ],
+      "z": [
+        [0, 6],
+        [2, 6]
+      ],
+      "zp": [
+        [0, 1],
+        [5, 1]
+      ]
+    },
+    {
+      "a": [-4, 6],
+      "agree": true,
+      "c_tw": 2,
+      "castella_sano": {
+        "a_ordinary": true,
+        "d_split": true,
+        "e_not_anomalous": true,
+        "g_ramified": true
+      },
+      "curve": "707a1",
+      "d": -19,
+      "det_w": 4,
+      "digits": [454, 202],
+      "eps": [-1],
+      "f": {
+        "x1^2": [4],
+        "x1x2": [4],
+        "x2^2": [4]
+      },
+      "flip": false,
+      "iA": 2,
+      "id": "m2",
+      "l1": 29,
+      "l2": 59,
+      "m": 2,
+      "p": 5,
+      "predicted": 4,
+      "seconds": [14.3, 9.4],
+      "set": "tamagawa",
+      "sha": 1,
+      "survives": ["H0", "Hm2"],
+      "swap": false,
+      "verdict": "agree",
+      "w": [
+        [3, 0],
+        [0, 3]
+      ],
+      "z": [
+        [4, 0],
+        [0, 4]
+      ],
+      "zp": [
+        [4, 0],
+        [0, 4]
+      ]
+    },
+    {
+      "a": [-4, -1],
+      "agree": true,
+      "c_tw": 2,
+      "castella_sano": {
+        "a_ordinary": true,
+        "d_split": true,
+        "e_not_anomalous": true,
+        "g_ramified": true
+      },
+      "curve": "707a1",
+      "d": -19,
+      "det_w": 4,
+      "digits": [454, 1021],
+      "eps": [-1],
+      "f": {
+        "x1^2": [4],
+        "x1x2": [4],
+        "x2^2": [4]
+      },
+      "flip": false,
+      "iA": 2,
+      "id": "m3",
+      "l1": 29,
+      "l2": 79,
+      "m": 2,
+      "p": 5,
+      "predicted": 4,
+      "seconds": [14.8, 285.7],
+      "set": "tamagawa",
+      "sha": 1,
+      "survives": ["H0", "Hm2"],
+      "swap": false,
+      "verdict": "agree",
+      "w": [
+        [3, 0],
+        [2, 3]
+      ],
+      "z": [
+        [4, 0],
+        [4, 1]
+      ],
+      "zp": [
+        [1, 0],
+        [4, 1]
+      ]
+    },
+    {
+      "a": [-1, -24],
+      "agree": true,
+      "c_tw": 2,
+      "castella_sano": {
+        "a_ordinary": true,
+        "d_split": true,
+        "e_not_anomalous": true,
+        "g_ramified": true
+      },
+      "curve": "707a1",
+      "d": -19,
+      "det_w": 4,
+      "digits": [90, 1021],
+      "eps": [],
+      "f": {
+        "x1^2": [2],
+        "x1x2": [2],
+        "x2^2": [2]
+      },
+      "flip": false,
+      "iA": 2,
+      "id": "m4",
+      "l1": 13,
+      "l2": 167,
+      "m": 2,
+      "p": 7,
+      "predicted": 2,
+      "seconds": [0.9, 697.2],
+      "set": "tamagawa",
+      "sha": 1,
+      "survives": ["H0", "Hm2"],
+      "swap": false,
+      "verdict": "agree",
+      "w": [
+        [0, 4],
+        [6, 0]
+      ],
+      "z": [
+        [0, 5],
+        [6, 0]
+      ],
+      "zp": [
+        [0, 6],
+        [1, 0]
       ]
     }
   ],
@@ -2449,6 +3149,316 @@
       "rule": "Write tmp/widen/cases.json: every case of the widened test, by a fixed rule, before anything is computed.\n\nRule: curves 389a1, 433a1, 563a1, 571b1 (rank and generators verified with PARI); every fundamental discriminant\n-3 > D >= -100 with every prime of N split in K; kept only when the repo pipeline supports it (h_K = 1, units +-1:\nheegner.galois insists on [K_ell : Q] = 2(ell + 1) and the Heegner forms give h(D ell^2) = h_K (ell + 1) points) and\nE^D has analytic rank 1 (else there is no R); every prime ell <= 60 inert in K, ell not dividing N; every prime\np >= 3 with p | ell + 1 and p not dividing a_ell.",
       "written": "2026-12-09, before any case was computed"
     },
+    "cm": {
+      "cap_seconds": 1500,
+      "cases": [
+        {
+          "aut": 4,
+          "curve": "cm135424",
+          "d": -7,
+          "iA": 2,
+          "id": "e1",
+          "j": 1728,
+          "l1": 13,
+          "l2": 41,
+          "p": 7,
+          "pred": {
+            "H_aut": 1,
+            "H_const": 4
+          },
+          "reduction": "supersingular",
+          "sha": 4
+        },
+        {
+          "aut": 4,
+          "curve": "cm135424",
+          "d": -7,
+          "iA": 2,
+          "id": "e2",
+          "j": 1728,
+          "l1": 89,
+          "l2": 409,
+          "p": 5,
+          "pred": {
+            "H_aut": 4,
+            "H_const": 1
+          },
+          "reduction": "ordinary",
+          "sha": 4
+        },
+        {
+          "aut": 6,
+          "curve": "cm8649",
+          "d": -11,
+          "iA": 2,
+          "id": "a1",
+          "j": 0,
+          "l1": 13,
+          "l2": 139,
+          "p": 7,
+          "pred": {
+            "H_aut": 2,
+            "H_const": 4
+          },
+          "reduction": "ordinary",
+          "sha": 1
+        },
+        {
+          "aut": 6,
+          "curve": "cm8649",
+          "d": -11,
+          "iA": 2,
+          "id": "a2",
+          "j": 0,
+          "l1": 13,
+          "l2": 307,
+          "p": 7,
+          "pred": {
+            "H_aut": 2,
+            "H_const": 4
+          },
+          "reduction": "ordinary",
+          "sha": 1
+        },
+        {
+          "aut": 6,
+          "curve": "cm4761",
+          "d": -11,
+          "iA": 2,
+          "id": "a3",
+          "j": 0,
+          "l1": 139,
+          "l2": 307,
+          "p": 7,
+          "pred": {
+            "H_aut": 2,
+            "H_const": 4
+          },
+          "reduction": "ordinary",
+          "sha": 1
+        },
+        {
+          "aut": 6,
+          "curve": "cm4761",
+          "d": -11,
+          "iA": 2,
+          "id": "b1",
+          "j": 0,
+          "l1": 19,
+          "l2": 79,
+          "p": 5,
+          "pred": {
+            "H_aut": 4,
+            "H_const": 1
+          },
+          "reduction": "supersingular",
+          "sha": 1
+        },
+        {
+          "aut": 6,
+          "curve": "cm8649",
+          "d": -11,
+          "iA": 2,
+          "id": "b2",
+          "j": 0,
+          "l1": 19,
+          "l2": 79,
+          "p": 5,
+          "pred": {
+            "H_aut": 4,
+            "H_const": 1
+          },
+          "reduction": "supersingular",
+          "sha": 1
+        },
+        {
+          "amended": "added after e1, e2, a1, a2 legs hit the cap and before any b3 leg ran",
+          "aut": 6,
+          "curve": "cm4761",
+          "d": -11,
+          "iA": 2,
+          "id": "b3",
+          "j": 0,
+          "l1": 19,
+          "l2": 109,
+          "p": 5,
+          "pred": {
+            "H_aut": 4,
+            "H_const": 1
+          },
+          "reduction": "supersingular",
+          "sha": 1
+        },
+        {
+          "amended": "added after e1, e2, a1, a2 legs hit the cap and before any b4 leg ran",
+          "aut": 6,
+          "curve": "cm8649",
+          "d": -11,
+          "iA": 2,
+          "id": "b4",
+          "j": 0,
+          "l1": 19,
+          "l2": 109,
+          "p": 5,
+          "pred": {
+            "H_aut": 4,
+            "H_const": 1
+          },
+          "reduction": "supersingular",
+          "sha": 1
+        }
+      ],
+      "caveats": [
+        "j = 0 is ordinary at p = 7 (7 splits in Q(sqrt -3)) and supersingular at p = 5; j = 1728 is ordinary at p = 5 and supersingular at p = 7. Darmon's Conj. 2.3 does not assume ordinarity, nor does darmon.py; the supersingular cases are marked.",
+        "j = 1728 curves over Q all carry 2-torsion: E(K)_tors = Z/2 there, and the index iA is taken in E(K)/torsion.",
+        "No class-number-1 K satisfies the Heegner hypothesis for a j = 1728 rank-2 curve below conductor 135424; y^2 = x^3 + 46x (N = 2^8 23^2) is the first found.",
+        "Galois image at p is in the normaliser of a Cartan (CM), not GL2: Castella-Sano (c) fails; darmon.py does not use it."
+      ],
+      "chance": "A measured F uniform on F_p^x equals a given value with probability 1/(p-1): 1/6 at p = 7, 1/4 at p = 5 (ignoring that three coefficients must also agree, so this overstates luck). H_const and H_aut differ mod p in every CM case below, so at most one survives each.",
+      "controls": "t1 (scale) and c8 (apart), rerun from these legs: both reproduced, F = 2 and F = 1.",
+      "hypotheses": {
+        "H_aut": "F = 1/(|Aut E|^2 iA^2); |Aut| = 2 non-CM, 4 at j = 1728, 6 at j = 0",
+        "H_const": "F = 1/(4 iA^2), as on the non-CM curves",
+        "H_other": "any other single F; recorded, not fitted"
+      },
+      "pass_rule": "A case is valid when both legs' derived classes are determined (trace 0 at every row, unique solution, R-part 0), both pairings are robust (inert, strict majorities, additive, pi's p-part nontrivial) and p does not divide Sha; else it is 'invalid', or 'not run' past the cap. A hypothesis survives a valid case when the F measured from each of x1^2, x2^2, x1x2 is a single value and all three equal its value mod p. It survives the experiment when it survives every valid case. A valid case where the three F agree on a value neither hypothesis gives is H_other; where they disagree with one another, the conjecture fails there at any F.",
+      "question": "Darmon Conj. 2.3 at S = l1 l2 mod p on rank-2 CM curves: which F fits?",
+      "record": "Copied 2026-12-30 from the case file. The m^2 rule was formed after the p = 5 results here (b1, b3, b4 measured F = 4, which fails H_const and fits H_aut), so for these cases it is post hoc. e1, a1, a2, a3 hit the 1500 s cap; e2 ran one leg, over the cap; a1 was retried as g1 of cm2; b2 is degenerate (two coefficients fix no F).",
+      "written": "2026-12-24, before any class-side computation; iA, Sha and c_tw from the L side only"
+    },
+    "cm2": {
+      "arithmetic": "p = 7: (H_const, H_aut, H_van, H_flip) = (4, 2, 2, 3); p = 11: (9, 1, 3, 2), all four distinct; p = 13: (9, 1, 10, 4). 1/144 = 1/iA^2 * 1/36 and 36 = 1 mod 5 and mod 7, which is why p = 5, 7 cannot split aut from van.",
+      "cap_seconds": 1700,
+      "cases": [
+        {
+          "aut": 6,
+          "curve": "cm4761",
+          "d": -11,
+          "iA": 2,
+          "id": "f1",
+          "j": 0,
+          "l1": 43,
+          "l2": 109,
+          "p": 11,
+          "pred": {
+            "H_aut": 1,
+            "H_const": 9,
+            "H_flip": 2,
+            "H_van": 3
+          },
+          "reduction": "supersingular",
+          "sha": 1
+        },
+        {
+          "aut": 6,
+          "curve": "cm8649",
+          "d": -11,
+          "iA": 2,
+          "id": "f2",
+          "j": 0,
+          "l1": 43,
+          "l2": 109,
+          "p": 11,
+          "pred": {
+            "H_aut": 1,
+            "H_const": 9,
+            "H_flip": 2,
+            "H_van": 3
+          },
+          "reduction": "supersingular",
+          "sha": 1
+        },
+        {
+          "aut": 6,
+          "curve": "cm4761",
+          "d": -11,
+          "iA": 2,
+          "id": "f3",
+          "j": 0,
+          "l1": 43,
+          "l2": 307,
+          "p": 11,
+          "pred": {
+            "H_aut": 1,
+            "H_const": 9,
+            "H_flip": 2,
+            "H_van": 3
+          },
+          "reduction": "supersingular",
+          "sha": 1
+        },
+        {
+          "aut": 6,
+          "curve": "cm8649",
+          "d": -11,
+          "iA": 2,
+          "id": "f4",
+          "j": 0,
+          "l1": 43,
+          "l2": 307,
+          "p": 11,
+          "pred": {
+            "H_aut": 1,
+            "H_const": 9,
+            "H_flip": 2,
+            "H_van": 3
+          },
+          "reduction": "supersingular",
+          "sha": 1
+        },
+        {
+          "aut": 6,
+          "curve": "cm8649",
+          "d": -11,
+          "iA": 2,
+          "id": "g1",
+          "j": 0,
+          "l1": 13,
+          "l2": 139,
+          "overrun": "l = 139 leg 2676 s of CPU",
+          "p": 7,
+          "pred": {
+            "H_aut": 2,
+            "H_const": 4,
+            "H_flip": 3,
+            "H_van": 2
+          },
+          "reduction": "ordinary",
+          "sha": 1
+        },
+        {
+          "aut": 2,
+          "curve": "389a1",
+          "d": -11,
+          "iA": 1,
+          "id": "k1",
+          "j": -1,
+          "l1": 43,
+          "l2": 109,
+          "p": 11,
+          "pred": {
+            "H_aut": 3,
+            "H_const": 3,
+            "H_flip": 8,
+            "H_van": 1
+          },
+          "reduction": "control, non-CM; H_const = H_aut = 1/4",
+          "sha": 1
+        }
+      ],
+      "chance": "A uniform F hits a given value with probability 1/(p-1): 1/10 at p = 11, 1/6 at p = 7. One named hypothesis surviving every valid case here by luck: with f1, f2, g1 valid, 1/600, times (1/4)^3 for the p = 5 cases of cm, 1/38400.",
+      "hypotheses": {
+        "H_aut": "F = 1/(|Aut E|^2 iA^2) = 1/144 at j = 0, iA = 2 (|Aut| = 2 off CM: equals H_const)",
+        "H_const": "F = 1/(4 iA^2) = 1/16 at iA = 2",
+        "H_flip": "F = -1/(4 iA^2) = -1/16 at iA = 2",
+        "H_van": "F = 1/iA^2 = 1/4 at iA = 2 (the 1/4 vanishes)"
+      },
+      "pass_rule": "As cm: valid when both legs' classes are determined, both pairings robust, p does not divide Sha; a hypothesis survives a valid case when the three coefficients x1^2, x2^2, x1x2 each fix a single F and all equal its value mod p; it survives the experiment when it survives every valid case of cm and cm2 alike.",
+      "question": "Split the readings of F on the j = 0 curves 4761, 8649 (K = Q(sqrt -11), iA = 2, Sha = 1): at p = 5 the four below take only two values (1, 4).",
+      "record": "Copied 2026-12-30 from the case file. On these curves m = 2, so m^2/(4 iA^2) = 1/iA^2: the m^2 value was fixed here in advance, as H_van, though not as a Tamagawa rule. f1 and f2 first never finished: darmon.rows looped, E(F_q)'s 11-part never cyclic at a usable q; they were rerun with the non-cyclic rows fix, their fields reused, each class side under 1400 s. g1's l = 139 leg finished at 2676 s of CPU, past this cap and cm's: by the pass rule it is not run, so its result is reported, marked, and not counted. f3, f4 were never run. k1 (389a1, non-CM, m = 1) was judged on 2026-12-26 from legs computed earlier and never read before.",
+      "selection": "p = 13: the smallest non-Kolyvagin inert l is 571 on both curves, not attempted. p = 11 is supersingular for j = 0 (11 inert in Q(sqrt -3), a_11 = 0); smallest l: 43, 109, then 307. p = 7 (ordinary): cheapest pair 13, 139 on 8649 (139 went over 1500 s before; retried at 1700 s); 4761 has no l below 139 at p = 7.",
+      "written": "2026-12-25, before any class-side run of these cases; follows cm, whose valid j = 0 cases (b1, b3, b4, p = 5) all measured F = 4"
+    },
     "curves": {
       "389a1": {
         "ainvs": [0, 1, 1, -2, 0],
@@ -2481,6 +3491,41 @@
           [0, 1]
         ],
         "conductor": 571
+      },
+      "707a1": {
+        "ainvs": [0, 1, 1, -12, 12],
+        "basis": [
+          [3, -4],
+          [1, -2]
+        ],
+        "conductor": 707
+      },
+      "cm135424": {
+        "ainvs": [0, 0, 0, 46, 0],
+        "basis": [
+          [2, 10],
+          [1127, 37835]
+        ],
+        "conductor": 135424,
+        "model": "y^2 = x^3 + 46x"
+      },
+      "cm4761": {
+        "ainvs": [0, 0, 1, 0, -6],
+        "basis": [
+          [2, 1],
+          [8, 22]
+        ],
+        "conductor": 4761,
+        "model": "y^2 + y = x^3 - 6"
+      },
+      "cm8649": {
+        "ainvs": [0, 0, 1, 0, -8],
+        "basis": [
+          [4, 7],
+          [2, -1]
+        ],
+        "conductor": 8649,
+        "model": "y^2 + y = x^3 - 8"
       }
     },
     "same": {
@@ -2701,6 +3746,105 @@
       "measured": "F in F_p^x, defined case by case by (Z1' x1 + Z2' x2)^2 = F * (N2 W1 x1 + N1 W2 x2)^2 / (N1 N2) (Sha(E/K) = 1, checked by BSD over K), read separately from the x1^2, x2^2 and x1x2 coefficients; the three must agree (else INCONSISTENT). Z_i', W_i, N_i as in cases.json; class side by single.py.",
       "pass_rule": "A hypothesis survives a case if the three measured F agree and equal its value mod p. A hypothesis survives the experiment if it survives every valid case. Validity preconditions as in cases.json.",
       "written": "2026-12-13, before any class-side or pairing computation for these pairs (only a_l, Kronecker symbols, the 2-index iA = [E(K) : <P,Q,R>] by ellisdivisible over K, and the twist's Tamagawa product c_tw)"
+    },
+    "tamagawa": {
+      "arithmetic": "p = 5: 1/4 = 4, 1/16 = 1; p = 7: 1/4 = 2, 1/16 = 4. Distinct at both. H_m2 = H0 (1/iA^2) on this curve, since m^2/4 = 1, so this test cannot separate them (H0 already failed the m = 1 non-CM cases); at p = 5 H_cm = H1 = H6 = 1; at p = 7 H6 = (c_tw/2)^2 = 1, distinct from both.",
+      "cap_seconds": 1500,
+      "cases": [
+        {
+          "aut": 2,
+          "curve": "707a1",
+          "d": -19,
+          "iA": 2,
+          "id": "m1",
+          "l1": 13,
+          "l2": 41,
+          "m": 2,
+          "p": 7,
+          "pred": {
+            "H_cm": 4,
+            "H_m2": 2
+          },
+          "registered_as": "t1",
+          "sha": 1
+        },
+        {
+          "aut": 2,
+          "curve": "707a1",
+          "d": -19,
+          "iA": 2,
+          "id": "m2",
+          "l1": 29,
+          "l2": 59,
+          "m": 2,
+          "p": 5,
+          "pred": {
+            "H_cm": 1,
+            "H_m2": 4
+          },
+          "registered_as": "t2",
+          "sha": 1
+        },
+        {
+          "aut": 2,
+          "curve": "707a1",
+          "d": -19,
+          "iA": 2,
+          "id": "m3",
+          "l1": 29,
+          "l2": 79,
+          "m": 2,
+          "p": 5,
+          "pred": {
+            "H_cm": 1,
+            "H_m2": 4
+          },
+          "registered_as": "t3",
+          "sha": 1
+        },
+        {
+          "aut": 2,
+          "curve": "707a1",
+          "d": -19,
+          "iA": 2,
+          "id": "m4",
+          "l1": 13,
+          "l2": 167,
+          "m": 2,
+          "p": 7,
+          "pred": {
+            "H_cm": 4,
+            "H_m2": 2
+          },
+          "registered_as": "t4",
+          "sha": 1
+        }
+      ],
+      "chance": "A uniform F in F_p^x hits a named value with probability 1/(p-1): 1/6 at p = 7, 1/4 at p = 5. H_m2 surviving every valid case by luck: with all four valid, (1/6)^2 (1/4)^2 = 1/576 (overstating luck: the three coefficients must also agree).",
+      "control": "c8 (apart) rerun from an empty leg cache and field store: F = 1 on all three coefficients, as before.",
+      "curve_checks": {
+        "class_number": "h(-19) = 1, units +-1",
+        "conductor": "707 = 7 * 101, semistable",
+        "heegner_hypothesis": "kronecker(-19, 7) = kronecker(-19, 101) = 1",
+        "iA": 2,
+        "isogeny_class_size": 1,
+        "j": "207474688/4949, not CM",
+        "m": 2,
+        "rank": "2 (analytic 2, ellrank bounds 2 2), saturated basis (3, -4), (1, -2)",
+        "sha": "Sha(E/Q) = 1 (analytic, BSD), so Sha(E/K) = 1",
+        "torsion_E_Q": 1,
+        "twist": "E^D conductor 255227, analytic rank 1, c_tw = 2, Sha(E^D) = 1"
+      },
+      "hypotheses": {
+        "H_cm": "F = 1/(4 iA^2) = 1/16: any rule where only CM, symmetry, additive reduction or the isogeny class matters, all of which give 707a1 the factor 1",
+        "H_m2": "F = m^2/(4 iA^2) = 4/16 = 1/4 (J_S's Tamagawa part: 7 splits in K, so prod over v | N of c_v(E/K) = c_7^2 = m^2)",
+        "H_other": "any other single F; recorded, not fitted"
+      },
+      "pass_rule": "As cm: valid when both legs' classes are determined, both pairings robust and p does not divide Sha; a hypothesis survives a valid case when x1^2, x2^2, x1x2 each fix a single F and all three equal its value mod p; it survives the test when it survives every valid case. A case past the cap is 'not run', never counted.",
+      "question": "Does F carry the Tamagawa product m = prod c_q(E)? 707a1 is the first non-CM, semistable, isogeny-class-of-size-1 curve with m > 1 (c_7 = 2, I6; c_101 = 1, I5) tested; every earlier non-CM case had m = 1 and every m = 2 case was CM j = 0.",
+      "record": "Copied 2026-12-30 from the case file, where the cases are t1 to t4; renamed m1 to m4 here, t1 to t8 being scale's. Run with the non-cyclic rows fix.",
+      "selection": "l inert in Q(sqrt -19), p || l + 1, p does not divide a_l, l prime to 707; smallest: p = 5: 29, 59, 79; p = 7: 13, 41, 167. Cases in order of cost; a case over the cap is not run.",
+      "written": "2026-12-30, before any class-side run of 707a1; iA, Sha, c_tw from the L side and E(K) only"
     }
   },
   "scramble": {
@@ -2709,5 +3853,5 @@
     "other_fail": 100,
     "other_pass": 0
   },
-  "seconds": 164
+  "seconds": 71
 }
