@@ -1,6 +1,8 @@
 import copy
 import dataclasses
 import json
+import subprocess
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -17,9 +19,11 @@ SINGLE = ('433a1', -11, 5, 19, (3, 1, 1))  # the census leg at ℓ = 19 asks not
 
 
 @pytest.fixture(scope='module')
-def legs() -> tuple[darmon.Leg, darmon.Leg]:
-    label, d, p = C8
-    return darmon.leg((label, d, p, 19, PRIMES[19])), darmon.leg((label, d, p, 29, PRIMES[29]))
+def legs(tmp_path_factory: pytest.TempPathFactory) -> tuple[darmon.Leg, darmon.Leg]:
+    # by spawn, each side in a fresh child as a run computes it: ffprimroot's log base, and so each raw log, moves
+    # with PARI's random state, which the suite's earlier tests advance in this process
+    cache = tmp_path_factory.mktemp('legs')
+    return darmon.spawn((*C8, 19, PRIMES[19]), cache, 60), darmon.spawn((*C8, 29, PRIMES[29]), cache, 60)
 
 
 @pytest.fixture(scope='module')
@@ -165,13 +169,49 @@ def test_rows_read_primes_where_the_p_part_is_not_cyclic(monkeypatch: pytest.Mon
         darmon.rows(w, layer, pari.Mod(pari('t'), z), 11)
 
 
+def test_a_pairing_from_older_code_is_never_served(tmp_path: Path, legs: tuple[darmon.Leg, darmon.Leg]) -> None:
+    # before b653f7e d(T)² stood for d(T) and every log doubled; the cache, keyed by name, served those as current.
+    # Neither a pairing inside the class side's file nor one stored under another digest is read.
+    job = (*C8, 19, PRIMES[19])
+    path = tmp_path / f'{darmon.key(*job)}.json'
+    stale = copy.deepcopy(legs[0])
+    stale['pairing']['modes'] = [2 * m % 5 for m in stale['pairing']['modes']]
+    path.write_text(json.dumps(stale))
+    path.with_suffix('.pairing.json').write_text(json.dumps({'code': 'older', 'pairing': stale['pairing']}))
+    assert darmon.spawn(job, tmp_path, 60) == legs[0]
+    assert json.loads(path.with_suffix('.pairing.json').read_text()) == {
+        'code': darmon.CODE,
+        'pairing': legs[0]['pairing'],
+    }
+    assert darmon.spawn(job, tmp_path, 60) == legs[0]  # now under this digest, read back as stored
+    # the class side, uncapped here: each row's functional moves with the random state too, its class does not
+    assert darmon.klass(darmon.leg(job), 5) == darmon.klass(legs[0], 5) == (3, 4)
+
+
+def test_the_digest_covers_every_module_darmon_imports_from_learn() -> None:
+    # a fresh interpreter, so only what darmon itself imports is loaded
+    probe = 'import sys, mazurtate.darmon; print(*(getattr(m, "__file__", None) or "" for m in sys.modules.values()))'
+    found = subprocess.run([sys.executable, '-c', probe], check=True, cwd=darmon.LEARN, stdout=subprocess.PIPE)  # noqa: S603 — argv built here
+    files = [Path(f) for f in found.stdout.decode().split()]
+    ours = {
+        f.relative_to(darmon.LEARN).as_posix()
+        for f in files
+        if f.is_relative_to(darmon.LEARN) and not f.is_relative_to(sys.prefix)  # the venv, pinned by uv.lock
+    }
+    assert 'mazurtate/darmon.py' in ours
+    assert ours <= set(darmon.SOURCES)
+
+
 def test_main_writes_every_case_from_the_cache(tmp_path: Path, legs: tuple[darmon.Leg, darmon.Leg]) -> None:
     cache = tmp_path / 'cache'
     cache.mkdir()
     for ell, found in zip((19, 29), legs, strict=True):
-        (cache / f'{darmon.key(*C8, ell, PRIMES[ell])}.json').write_text(json.dumps(found))
+        path = cache / f'{darmon.key(*C8, ell, PRIMES[ell])}.json'
+        path.write_text(json.dumps({k: v for k, v in found.items() if k != 'pairing'}))
+        path.with_suffix('.pairing.json').write_text(json.dumps({'code': darmon.CODE, 'pairing': found['pairing']}))
     # a cap far past the suite's own CPU time: the limit is real, but never reached here
     darmon.main(['--leg', json.dumps(SINGLE), '--cap', '100000', '--out', str(cache / f'{darmon.key(*SINGLE)}.json')])
+    darmon.main(['--pairing', json.dumps(SINGLE), '--out', str(cache / f'{darmon.key(*SINGLE)}.pairing.json')])
     darmon.main(['--only', 'c5,c8,433a1 -11 19', '--out', str(tmp_path), '--cache', str(cache), '--workers', '2'])
     out = json.loads((tmp_path / 'darmon.json').read_text())
     assert [(c['id'], c['verdict'], c['set']) for c in out['cases']] == [
