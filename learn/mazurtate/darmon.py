@@ -47,11 +47,13 @@ spans; the prediction is that Z_ℓ lies on it, both 0 together. The cases are t
 2026-12-09 for a run on the full ring class field, with its CPU cap per case; computed here on L instead, which is
 the same class mod p.
 
-`python -m mazurtate.darmon --out <dir> --cache <dir>` writes `darmon.json`; each (curve, D, p, ℓ, π) runs in its own
-process under a CPU limit and is cached, so a stopped run resumes.
+`python -m mazurtate.darmon --out <dir> --cache <dir>` writes `darmon.json`; each (curve, D, p, ℓ, π) computes its
+class side in its own process under a CPU limit and caches it, so a stopped run resumes; its pairing side, cached
+apart, is served only under the digest of the code that computed it (`spawn`).
 """
 
 import argparse
+import hashlib
 import itertools
 import json
 import math
@@ -72,7 +74,22 @@ from kolyvagin import fp, heegner
 from kolyvagin.forms import heegner_forms
 from kolyvagin.heegner import Gen, pari
 
+LEARN = Path(__file__).parent.parent
 REGISTERED = Path(__file__).parent / 'registered.json'
+# everything a leg's pairing side reads: this module, those it imports from learn/, the cases and the pinned PARI
+SOURCES = (
+    'kolyvagin/__init__.py',
+    'kolyvagin/forms.py',
+    'kolyvagin/fp.py',
+    'kolyvagin/heegner.py',
+    'mazurtate/__init__.py',
+    'mazurtate/darmon.py',
+    'mazurtate/registered.json',
+    'uv.lock',
+)
+CODE = hashlib.sha256(
+    json.dumps([[s, hashlib.sha256((LEARN / s).read_bytes()).hexdigest()] for s in SOURCES]).encode()
+).hexdigest()
 AUX = sorted(
     ([a, b] for a in range(-4, 5) for b in range(-4, 5) if (a, b) != (0, 0)), key=lambda c: (c[0] ** 2 + c[1] ** 2, c)
 )
@@ -380,14 +397,13 @@ def pairing(w: World, ell: int, p: int, prime: Prime) -> dict[str, Any]:
 
 
 def leg(job: Job, cap: int = 0) -> Leg:
-    """One prime (curve, D, p, ℓ, π) of a case: the pairing at ℓ, then the class rows on L, π fixing σ.
+    """One prime (curve, D, p, ℓ, π) of a case, its class side: the rows on L, π fixing σ; no pairing.
 
-    With `cap`, the class side alone runs under a CPU limit of `cap` seconds, as the census registered it: E^D's
-    generator, iA and the pairing are computed before the limit is set.
+    With `cap`, the class side runs under a CPU limit of `cap` seconds, as the census registered it: E^D's generator
+    and iA are computed before the limit is set.
     """
     label, d, p, ell, prime = job
     w = world(label, d)
-    side = pairing(w, ell, p, prime)
     start = time.process_time()
     if cap:
         resource.setrlimit(resource.RLIMIT_CPU, (math.ceil(start) + cap, math.ceil(start) + cap + 5))
@@ -396,7 +412,6 @@ def leg(job: Job, cap: int = 0) -> Leg:
     layer = field(w, ell, p, labels)
     return {
         'digits': layer.digits,
-        'pairing': side,
         'rows': rows(w, layer, identify(layer), p),
         'seconds': round(time.process_time() - start, 1),
     }
@@ -408,22 +423,29 @@ def key(label: str, d: int, p: int, ell: int, prime: Prime) -> str:
 
 
 def spawn(job: Job, cache_dir: Path, cap: int) -> Leg:
-    """A leg read from the cache, else computed in a child whose class side runs under `cap` CPU seconds, and cached.
+    """A leg, each side cached apart and computed, if not, in a child: the class side under `cap` CPU seconds.
 
-    A child that hits the limit is recorded as {'cap': cap}; a later run with a larger cap tries it again.
+    The class side, `key`.json, hours of CPU over every leg, is read by name, so a change to its code clears the cache
+    by hand. The pairing side, `key`.pairing.json, half an hour, is served only under `CODE`, the digest of the code
+    it was computed by, and computed again under any other; a child that fails at it stops the run. A class child that
+    hits the limit is recorded as {'cap': cap}, with no pairing; a later run with a larger cap tries it again.
     """
     path = cache_dir / f'{key(*job)}.json'
-    if path.exists():
-        found: Leg = json.loads(path.read_text())
-        if 'cap' not in found or found['cap'] >= cap:
-            return found
-    spec = json.dumps(job)
-    child = [sys.executable, '-m', 'mazurtate.darmon', '--leg', spec, '--cap', str(cap), '--out', str(path)]
-    done = subprocess.run(child, check=False, cwd=Path(__file__).parent.parent)  # noqa: S603 — our own module, argv built here
-    if done.returncode:
-        path.write_text(json.dumps({'cap': cap, 'exit': done.returncode}))
-    leg_: Leg = json.loads(path.read_text())
-    return leg_
+    side = path.with_suffix('.pairing.json')
+    found: Leg = json.loads(path.read_text()) if path.exists() else {'cap': 0}
+    spec = ['-m', 'mazurtate.darmon', '--out']
+    if found.get('cap', cap) < cap:
+        child = [sys.executable, *spec, str(path), '--leg', json.dumps(job), '--cap', str(cap)]
+        done = subprocess.run(child, check=False, cwd=LEARN)  # noqa: S603 — our own module, argv built here
+        if done.returncode:
+            path.write_text(json.dumps({'cap': cap, 'exit': done.returncode}))
+        found = json.loads(path.read_text())
+    if 'cap' in found:
+        return found
+    if not side.exists() or json.loads(side.read_text())['code'] != CODE:
+        child = [sys.executable, *spec, str(side), '--pairing', json.dumps(job)]
+        subprocess.run(child, check=True, cwd=LEARN)  # noqa: S603 — as above
+    return found | {'pairing': json.loads(side.read_text())['pairing']}
 
 
 def solve(rows_: Sequence[dict[str, Any]], target: Callable[[dict[str, Any]], int], p: int) -> list[fp.Vector]:
@@ -680,19 +702,22 @@ def run(cache_dir: Path, workers: int, cap: int, only: set[str] | None = None) -
 
 
 def main(argv: Sequence[str] | None = None) -> None:
-    """Every case; or, with --leg, one leg into --out, as `spawn`'s child."""
+    """Every case; or, as `spawn`'s children, one leg's class side (--leg) or pairing side (--pairing) into --out."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--cache', type=Path, default=Path.home() / '.cache/maths/darmon')
     parser.add_argument('--cap', type=int, default=CAP)
     parser.add_argument('--leg')
     parser.add_argument('--only', help='case ids, or "curve D l" for single-prime cases, comma-separated')
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--pairing')
     parser.add_argument('--workers', type=int, default=8)
     args = parser.parse_args(argv)
-    if args.leg:
-        label, d, p, ell, prime = json.loads(args.leg)
+    if args.leg or args.pairing:
+        label, d, p, ell, prime = json.loads(args.leg or args.pairing)
+        job: Job = (label, d, p, ell, tuple(prime))
+        found = leg(job, args.cap) if args.leg else {'code': CODE, 'pairing': pairing(world(label, d), ell, p, job[4])}
         part = args.out.with_suffix('.part')
-        part.write_text(json.dumps(leg((label, d, p, ell, tuple(prime)), args.cap)))
+        part.write_text(json.dumps(found))
         part.replace(args.out)
         return
     args.cache.mkdir(parents=True, exist_ok=True)
