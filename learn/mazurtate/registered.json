@@ -1103,7 +1103,7 @@
   },
   "tamagawa": {
     "written": "2026-12-30, before any class-side run of 707a1; iA, Sha, c_tw from the L side and E(K) only",
-    "question": "Does F carry the Tamagawa product m = prod c_q(E)? 707a1 is the first non-CM, semistable, isogeny-class-of-size-1 curve with m > 1 (c_7 = 2, I6; c_101 = 1, I5) tested; every earlier non-CM case had m = 1 and every m = 2 case was CM j = 0.",
+    "question": "Does F carry the Tamagawa product m = prod c_q(E)? 707a1 is the first non-CM, semistable, isogeny-class-of-size-1 curve with m > 1 (c_7 = 2, I2; c_101 = 1, I1) tested; every earlier non-CM case had m = 1 and every m = 2 case was CM j = 0.",
     "curve_checks": {
       "conductor": "707 = 7 * 101, semistable",
       "j": "207474688/4949, not CM",

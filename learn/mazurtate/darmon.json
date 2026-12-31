@@ -1632,7 +1632,7 @@
       "agree": true,
       "c_tw": 2,
       "castella_sano": {
-        "a_ordinary": true,
+        "a_ordinary": false,
         "d_split": true,
         "e_not_anomalous": true,
         "g_ramified": true
@@ -1773,7 +1773,7 @@
       "agree": true,
       "c_tw": 2,
       "castella_sano": {
-        "a_ordinary": true,
+        "a_ordinary": false,
         "d_split": true,
         "e_not_anomalous": true,
         "g_ramified": true
@@ -3846,7 +3846,7 @@
         "H_other": "any other single F; recorded, not fitted"
       },
       "pass_rule": "As cm: valid when both legs' classes are determined, both pairings robust and p does not divide Sha; a hypothesis survives a valid case when x1^2, x2^2, x1x2 each fix a single F and all three equal its value mod p; it survives the test when it survives every valid case. A case past the cap is 'not run', never counted.",
-      "question": "Does F carry the Tamagawa product m = prod c_q(E)? 707a1 is the first non-CM, semistable, isogeny-class-of-size-1 curve with m > 1 (c_7 = 2, I6; c_101 = 1, I5) tested; every earlier non-CM case had m = 1 and every m = 2 case was CM j = 0.",
+      "question": "Does F carry the Tamagawa product m = prod c_q(E)? 707a1 is the first non-CM, semistable, isogeny-class-of-size-1 curve with m > 1 (c_7 = 2, I2; c_101 = 1, I1) tested; every earlier non-CM case had m = 1 and every m = 2 case was CM j = 0.",
       "record": "Copied 2026-12-30 from the case file, where the cases are t1 to t4; renamed m1 to m4 here, t1 to t8 being scale's. Run with the non-cyclic rows fix.",
       "selection": "l inert in Q(sqrt -19), p || l + 1, p does not divide a_l, l prime to 707; smallest: p = 5: 29, 59, 79; p = 7: 13, 41, 167. Cases in order of cost; a case over the cap is not run.",
       "written": "2026-12-30, before any class-side run of 707a1; iA, Sha, c_tw from the L side and E(K) only"
@@ -3858,5 +3858,5 @@
     "other_fail": 100,
     "other_pass": 0
   },
-  "seconds": 67
+  "seconds": 50
 }

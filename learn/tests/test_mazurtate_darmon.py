@@ -82,6 +82,14 @@ def test_c8_agrees_and_its_controls_fail(legs: tuple[darmon.Leg, darmon.Leg], ca
     assert darmon.scramble(case, legs) == {'affine_fail': 0, 'affine_pass': 20, 'other_fail': 100, 'other_pass': 0}
 
 
+def test_castella_sano_a_asks_good_reduction_at_p() -> None:
+    # 7 | 707, nonsplit I2 with a₇ = −1: ordinary by a_p alone, but (a) asks good ordinary reduction
+    w = darmon.world('707a1', -19)
+    rest = {'d_split': True, 'e_not_anomalous': True, 'g_ramified': True}
+    assert darmon.hypotheses(w, 7) == {'a_ordinary': False} | rest
+    assert darmon.hypotheses(w, 5)['a_ordinary']
+
+
 def test_a_case_is_invalid_capped_degenerate_or_disagrees(
     legs: tuple[darmon.Leg, darmon.Leg], case: dict[str, Any]
 ) -> None:

@@ -513,13 +513,14 @@ def scale(iA: int, c_tw: int, m: int, p: int) -> dict[str, int]:  # noqa: N803 �
 def hypotheses(w: World, p: int) -> dict[str, bool]:
     """Castella–Sano's Thm 2.6 (arXiv:2611.34704) at (E, K, p), those checked here.
 
-    (b) p ∤ h_K holds with h_K = 1, and (f) E(F_ℓ²)[p] = 0 with p ∤ a_ℓ; (c), ρ_{E,p} surjective on G_K, is not
-    checked. (g), E[p] ramified at every ℓ | N, holds when p ∤ v_ℓ(Δ), the Tate curve's criterion.
+    (a) is good ordinary reduction, p ∤ N with p ∤ a_p. (b) p ∤ h_K holds with h_K = 1, and (f) E(F_ℓ²)[p] = 0 with
+    p ∤ a_ℓ; (c), ρ_{E,p} surjective on G_K, is not checked. (g), E[p] ramified at every ℓ | N, holds when
+    p ∤ v_ℓ(Δ), the Tate curve's criterion.
     """
     a_p = int(pari.ellap(w.e, p))
     bad = pari.factor(w.conductor)[0]
     return {
-        'a_ordinary': a_p % p != 0,
+        'a_ordinary': w.conductor % p != 0 and a_p % p != 0,
         'd_split': int(pari.kronecker(w.d, p)) == 1,
         'e_not_anomalous': (p + 1 - a_p) % p != 0,
         'g_ramified': all(int(pari.valuation(w.e.disc(), q)) % p != 0 for q in bad),
